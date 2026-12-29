@@ -1,0 +1,99 @@
+.tb-dialogo__fundo {
+  z-index: 92;
+}
+
+.tb-dialogo {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 93;
+  width: min(320px, calc(100vw - 32px));
+  padding: 20px 16px 16px;
+  border-radius: 22px;
+  background: var(--fundo-elevado);
+  box-shadow: var(--sombra-lg);
+  transform: translate(-50%, -50%);
+  outline: none;
+  animation: modal-entrar var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-dialogo__titulo {
+  margin: 0;
+  padding: 0 8px;
+  color: var(--texto);
+  font-size: 16.5px;
+  font-weight: var(--peso-medio);
+  line-height: 22px;
+  overflow-wrap: anywhere;
+}
+
+.tb-dialogo__texto {
+  margin: 10px 0 0;
+  padding: 0 8px;
+  color: var(--texto-secundario);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.tb-dialogo__campo {
+  width: 100%;
+  height: 40px;
+  margin-top: 14px;
+  padding: 0 14px;
+  border: 1px solid var(--borda-campo);
+  border-radius: 12px;
+  outline: none;
+  background: var(--fundo-campo);
+  color: var(--texto);
+  font-size: 14.5px;
+}
+
+.tb-dialogo__campo:focus {
+  border-color: var(--borda-foco);
+}
+
+.tb-dialogo__acoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.tb-dialogo__botao {
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--raio-pilula);
+  background: var(--fundo-botao-suave);
+  color: var(--texto);
+  font-size: 14px;
+  font-weight: var(--peso-medio);
+  transition:
+    background-color var(--tempo-rapido) var(--curva-padrao),
+    opacity var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-dialogo__botao:hover {
+  background: var(--fundo-botao-suave-hover);
+}
+
+.tb-dialogo__botao--forte,
+.tb-dialogo__botao--forte:hover {
+  background: linear-gradient(180deg, var(--fundo-balao-voce-topo), var(--fundo-balao-voce-base));
+  color: var(--texto-inverso);
+}
+
+.tb-dialogo__botao--forte:disabled {
+  opacity: 0.4;
+}
+
+.tb-dialogo__botao--perigo,
+.tb-dialogo__botao--perigo:hover {
+  background: linear-gradient(180deg, #ec3f4b, #e22f3c);
+  color: #ffffff;
+}
+
+.tb-dialogo__botao--forte:hover:not(:disabled),
+.tb-dialogo__botao--perigo:hover {
+  opacity: 0.9;
+}

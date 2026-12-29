@@ -1,0 +1,48 @@
+.tb-pc-teclado {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  resize: none;
+  opacity: 0;
+  /* menos de 16 px faz o iPhone dar zoom na página */
+  font-size: 16px;
+  caret-color: transparent;
+  pointer-events: none;
+}
+
+.tb-pc-extras {
+  display: flex;
+  gap: 6px;
+  flex: none;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--divisor);
+  background: var(--fundo-elevado);
+}
+
+.tb-pc-extras__tecla {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--fundo-botao-suave);
+  color: var(--texto);
+  font-size: 13.5px;
+  font-weight: var(--peso-medio);
+  touch-action: manipulation;
+}
+
+.tb-pc-extras__tecla:active {
+  background: var(--fundo-botao-suave-hover);
+}
+
+.tb-pc-extras__tecla[aria-pressed="true"] {
+  background: var(--texto);
+  color: var(--texto-inverso);
+}

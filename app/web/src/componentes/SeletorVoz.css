@@ -1,0 +1,238 @@
+.tb-voz-gatilho {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid var(--borda-campo);
+  border-radius: 8px;
+  background: var(--fundo-campo);
+  color: var(--texto);
+  font-size: 12.5px;
+  font-weight: var(--peso-medio);
+}
+
+.tb-voz-gatilho:hover,
+.tb-voz-gatilho--aberto {
+  background: var(--fundo-hover);
+}
+
+.tb-voz-popover {
+  z-index: 82;
+  width: 304px;
+  height: 416px;
+  display: flex;
+  flex-direction: column;
+  background: var(--fundo-elevado);
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  box-shadow: var(--sombra-lg);
+  overflow: hidden;
+  animation: surgir-opacidade 100ms var(--curva-padrao);
+}
+
+.tb-voz-velocidade {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 52px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--divisor);
+  flex: none;
+}
+
+.tb-voz-velocidade__rotulo {
+  font-size: 13px;
+  font-weight: var(--peso-medio);
+}
+
+.tb-voz-regua {
+  position: relative;
+  flex: 1;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  background: var(--fundo-botao-suave);
+  border-radius: var(--raio-pilula);
+  overflow: hidden;
+}
+
+.tb-voz-regua__cheia {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--azul);
+  border-radius: var(--raio-pilula);
+  pointer-events: none;
+}
+
+.tb-voz-regua__ponto {
+  position: relative;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.tb-voz-regua__ponto::after {
+  content: "";
+  display: block;
+  width: 3px;
+  height: 3px;
+  margin: auto;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.tb-voz-regua__ponto--ativo::after {
+  width: 14px;
+  height: 14px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+
+.tb-voz-velocidade__valor {
+  width: 32px;
+  text-align: right;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--texto-secundario);
+}
+
+.tb-voz-grade {
+  flex: 1;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  padding: 10px;
+}
+
+.tb-voz-card {
+  display: flex;
+  flex-direction: column;
+  height: 82px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--borda);
+  background: var(--fundo-elevado);
+  cursor: pointer;
+  transition: background-color var(--tempo-rapido) var(--curva-padrao), border-color var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-voz-card:hover {
+  background: var(--fundo-hover);
+}
+
+.tb-voz-card--ativa {
+  background: var(--fundo-ativo);
+  border-color: var(--borda-forte);
+}
+
+.tb-voz-card__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: auto;
+}
+
+.tb-voz-card__ouvir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fundo-botao-suave);
+  color: var(--texto-secundario);
+}
+
+.tb-voz-card__ouvir:hover {
+  background: var(--fundo-botao-suave-hover);
+  color: var(--texto);
+}
+
+.tb-voz-card__nome {
+  font-size: 13px;
+  font-weight: var(--peso-forte);
+  color: var(--texto);
+}
+
+.tb-voz-card__desc {
+  font-size: 11.5px;
+  color: var(--texto-secundario);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb-voz-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  padding: 0 12px;
+  border-top: 1px solid var(--divisor);
+  flex: none;
+}
+
+.tb-voz-rodape__rotulo {
+  font-size: 12.5px;
+  color: var(--texto-secundario);
+}
+
+.tb-voz-idioma-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--borda-campo);
+  border-radius: 8px;
+  background: var(--fundo-campo);
+  font-size: 12px;
+  max-width: 178px;
+}
+
+.tb-voz-idioma-btn span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb-voz-idiomas {
+  z-index: 90;
+  width: 230px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 5px;
+  background: var(--fundo-elevado);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  box-shadow: var(--sombra-md);
+}
+
+.tb-voz-idioma-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  font-size: 13px;
+  text-align: left;
+}
+
+.tb-voz-idioma-item:hover,
+.tb-voz-idioma-item--ativo {
+  background: var(--fundo-hover);
+}

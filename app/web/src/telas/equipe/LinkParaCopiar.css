@@ -1,0 +1,59 @@
+.tb-link {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding-right: 5px;
+  border: 1px solid var(--borda-campo);
+  border-radius: var(--raio-md);
+  background: var(--fundo-campo);
+  transition: border-color var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-link:focus-within {
+  border-color: var(--texto);
+}
+
+.tb-link input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 8px 0 14px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--texto);
+  font-family: var(--fonte-mono);
+  font-size: 13px;
+  text-overflow: ellipsis;
+}
+
+.tb-link button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  /* a palavra muda, o botão não */
+  min-width: 106px;
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--raio-sm);
+  background: var(--fundo-botao-suave);
+  color: var(--texto);
+  font-size: 13.5px;
+  font-weight: var(--peso-medio);
+  white-space: nowrap;
+  transition: background-color var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-link button:hover {
+  background: var(--fundo-botao-suave-hover);
+}
+
+.tb-link button.tb-link__copiado {
+  background: var(--verde-suave);
+}
+
+.tb-link button.tb-link__copiado svg {
+  color: var(--verde);
+}

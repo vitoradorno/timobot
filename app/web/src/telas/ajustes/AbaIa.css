@@ -1,0 +1,52 @@
+.tb-ia__situacao {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 52px;
+  padding: 0 14px;
+}
+
+.tb-ia__situacao > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.tb-ia__situacao strong {
+  display: block;
+  font-size: 16px;
+  font-weight: var(--peso-forte);
+  line-height: 23px;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.tb-ia__situacao div > span {
+  display: block;
+  margin-top: 2px;
+  color: var(--texto-secundario);
+  font-size: 13.5px;
+  line-height: 19px;
+}
+
+.tb-ia__quem {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--fundo-lateral);
+  font-size: 13.5px;
+}
+
+.tb-ia__esqueleto i {
+  display: block;
+  flex: none;
+  border-radius: var(--raio-xs);
+  background: var(--fundo-esqueleto);
+  animation: esqueleto-pulso 1.4s ease-in-out infinite;
+}
+
+@media (max-width: 720px) {
+  .tb-ia__situacao {
+    flex-wrap: wrap;
+    padding: 0;
+  }
+}

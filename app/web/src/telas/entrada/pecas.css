@@ -1,0 +1,166 @@
+/* Campo */
+.tb-ent-campo {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.tb-ent-campo label {
+  margin-bottom: 6px;
+  color: var(--texto);
+  font-size: 13px;
+  font-weight: var(--peso-medio);
+  line-height: 18px;
+}
+
+.tb-ent-campo__caixa {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  border: 1px solid var(--borda-campo);
+  border-radius: var(--raio-md);
+  background: var(--fundo-campo);
+  transition: border-color var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-ent-campo__caixa:focus-within {
+  border-color: var(--texto);
+}
+
+.tb-ent-campo--erro .tb-ent-campo__caixa {
+  border-color: var(--vermelho);
+}
+
+.tb-ent-campo input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 14px;
+  border: 0;
+  border-radius: inherit;
+  outline: none;
+  background: transparent;
+  color: var(--texto);
+  /* 16 px: abaixo disso o iPhone aproxima a tela sozinho ao focar */
+  font-size: 16px;
+}
+
+.tb-ent-campo input::placeholder {
+  color: var(--texto-terciario);
+}
+
+.tb-ent-campo input:read-only {
+  color: var(--texto-secundario);
+}
+
+/* O preenchimento automático do Chrome pinta o campo de azul; aqui ele fica da cor do campo. */
+.tb-ent-campo input:-webkit-autofill {
+  -webkit-text-fill-color: var(--texto);
+  box-shadow: inset 0 0 0 60px var(--fundo-campo);
+  caret-color: var(--texto);
+}
+
+.tb-ent-campo__olho {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin-right: 3px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--texto-secundario);
+  transition: background-color var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-ent-campo__olho:hover {
+  background: var(--fundo-hover);
+  color: var(--texto);
+}
+
+/* O lugar do erro já existe: quando ele aparece, nada se mexe. */
+.tb-ent-campo__nota {
+  min-height: 29px;
+  padding: 4px 0 8px;
+  color: var(--texto-secundario);
+  font-size: 13px;
+  line-height: 17px;
+}
+
+.tb-ent-campo--erro .tb-ent-campo__nota {
+  color: var(--vermelho);
+}
+
+/* Botão principal */
+.tb-ent-botao.tb-botao {
+  position: relative;
+  height: 44px;
+  font-size: 15px;
+}
+
+.tb-ent-botao .tb-ent-botao__texto {
+  display: inline-block;
+}
+
+.tb-ent-botao--enviando .tb-ent-botao__texto {
+  visibility: hidden;
+}
+
+.tb-ent-botao__pontos {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.tb-ent-botao__pontos i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: ent-ponto 1s ease-in-out infinite;
+}
+
+.tb-ent-botao__pontos i:nth-child(2) {
+  animation-delay: 130ms;
+}
+
+.tb-ent-botao__pontos i:nth-child(3) {
+  animation-delay: 260ms;
+}
+
+@keyframes ent-ponto {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: none;
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+/* Botão de texto, discreto */
+.tb-ent-link {
+  min-height: 28px;
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--texto-secundario);
+  font-size: 13.5px;
+  transition: color var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-ent-link:hover {
+  color: var(--texto);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

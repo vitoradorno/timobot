@@ -1,0 +1,130 @@
+.tb-lista-ia {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.tb-lista-ia__busca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  height: 40px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--divisor);
+  color: var(--texto-secundario);
+}
+
+.tb-lista-ia__busca input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--texto);
+  font-size: 14px;
+}
+
+.tb-lista-ia__busca input::placeholder {
+  color: var(--texto-terciario);
+}
+
+.tb-lista-ia__lista {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+}
+
+.tb-lista-ia__opcoes {
+  outline: none;
+}
+
+.tb-lista-ia__fonte {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 10px 4px;
+  color: var(--texto-secundario);
+  font-size: 12.5px;
+  line-height: 16px;
+}
+
+.tb-lista-ia__fonte span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb-lista-ia__fonte span:last-child {
+  flex: none;
+}
+
+.tb-lista-ia__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  color: var(--texto);
+  cursor: pointer;
+  user-select: none;
+}
+
+.tb-lista-ia__item--cursor {
+  background: var(--fundo-hover);
+}
+
+.tb-lista-ia__item--mais {
+  min-height: 40px;
+  color: var(--texto-secundario);
+  font-size: 13.5px;
+}
+
+.tb-lista-ia__textos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tb-lista-ia__textos strong {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: var(--peso-medio);
+  line-height: 19px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb-lista-ia__textos span {
+  overflow: hidden;
+  color: var(--texto-secundario);
+  font-size: 12.5px;
+  line-height: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb-lista-ia__check {
+  display: inline-flex;
+  flex: none;
+  width: 16px;
+}
+
+.tb-lista-ia__nada {
+  margin: 0;
+  padding: 12px 10px;
+  color: var(--texto-secundario);
+  font-size: 13px;
+}
+
+/* Abaixo de 16 px o iPhone aproxima a tela sozinho ao focar. */
+@media (max-width: 720px) {
+  .tb-lista-ia__busca input {
+    font-size: 16px;
+  }
+}

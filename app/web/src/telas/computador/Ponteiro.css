@@ -1,0 +1,142 @@
+.tb-pc-ponteiros {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tb-pc-ponteiro {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: 0;
+  height: 0;
+  opacity: 0;
+  transition:
+    left 460ms var(--mola-suave),
+    top 460ms var(--mola-suave),
+    opacity 300ms var(--curva-padrao);
+}
+
+.tb-pc-ponteiro--visivel {
+  opacity: 1;
+}
+
+.tb-pc-ponteiro__seta {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  overflow: visible;
+  fill: var(--seta);
+  stroke: #ffffff;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.32));
+}
+
+.tb-pc-ponteiro__nome {
+  position: absolute;
+  top: 18px;
+  left: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 160px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 4px 11px 11px 11px;
+  background: var(--etiqueta);
+  box-shadow:
+    0 0 0 1.5px rgba(255, 255, 255, 0.92),
+    0 1px 4px rgba(0, 0, 0, 0.28);
+  color: var(--letra);
+  font-size: 12px;
+  font-weight: var(--peso-forte);
+  white-space: nowrap;
+}
+
+.tb-pc-ponteiro__nome > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tb-pc-ponteiro--a-esquerda .tb-pc-ponteiro__nome {
+  right: 2px;
+  left: auto;
+  border-radius: 11px 4px 11px 11px;
+}
+
+.tb-pc-ponteiro--acima .tb-pc-ponteiro__nome {
+  top: -26px;
+}
+
+.tb-pc-ponteiro__toque {
+  position: absolute;
+  top: -17px;
+  left: -17px;
+  width: 34px;
+  height: 34px;
+  border: 2.5px solid var(--seta);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7);
+  animation: tb-pc-toque 520ms var(--curva-padrao) both;
+}
+
+.tb-pc-ponteiro__pontos {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.tb-pc-ponteiro__pontos i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: tb-pc-ponto 1s ease-in-out infinite;
+}
+
+.tb-pc-ponteiro__pontos i:nth-child(2) {
+  animation-delay: 0.14s;
+}
+
+.tb-pc-ponteiro__pontos i:nth-child(3) {
+  animation-delay: 0.28s;
+}
+
+@keyframes tb-pc-toque {
+  from {
+    transform: scale(0.25);
+    opacity: 1;
+  }
+
+  to {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes tb-pc-ponto {
+  0%,
+  60%,
+  100% {
+    transform: none;
+    opacity: 0.55;
+  }
+
+  30% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-pc-ponteiro {
+    transition: opacity 150ms linear;
+  }
+
+  .tb-pc-ponteiro__pontos i {
+    opacity: 1;
+    animation: none;
+  }
+}

@@ -1,0 +1,166 @@
+# Numa etiqueta v*: testa, monta o pacote, publica a imagem do Docker (amd64 e arm64) e a versão com as notas.
+# Só usa o GITHUB_TOKEN. As chaves de assinatura só vão para o aplicativo correspondente.
+name: Publicar versão
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar-${{ github.ref }}
+
+jobs:
+  pacote:
+    name: Testar e montar o pacote
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22.24.0
+      - name: Conferir a etiqueta e as notas
+        run: |
+          versao=$(node -p "require('./app/package.json').version")
+          [ "v$versao" = "$GITHUB_REF_NAME" ] || { echo "A etiqueta é $GITHUB_REF_NAME e o package.json diz $versao."; exit 1; }
+          mkdir -p saida
+          awk -v v="$versao" '/^## /{p = ($2 == v); next} p' docs/novidades.md > saida/notas.md
+          grep -q . saida/notas.md || { echo "Falta a parte '## $versao' em docs/novidades.md."; exit 1; }
+      - name: Instalar as dependências
+        working-directory: app
+        run: npm ci
+      - name: Tipos
+        working-directory: app
+        run: npx tsc --noEmit -p .
+      - name: Testes
+        working-directory: app
+        run: npm run teste
+      - name: Pacote e arquivos da versão
+        run: |
+          (cd app && TIMOBOT_REPOSITORIO="$GITHUB_REPOSITORY" node ferramentas/pacote.mjs --destino ../saida)
+          imagem="ghcr.io/${GITHUB_REPOSITORY,,}-servidor"
+          sed "s|^REPOSITORIO_PADRAO=.*|REPOSITORIO_PADRAO=\"$GITHUB_REPOSITORY\"|" instalar/instalar.sh > saida/instalar.sh
+          sed "s|\${TIMOBOT_IMAGEM:?[^}]*}|\${TIMOBOT_IMAGEM:-$imagem:latest}|" compose.yml > saida/compose.yml
+          grep -q "^REPOSITORIO_PADRAO=\"$GITHUB_REPOSITORY\"$" saida/instalar.sh
+          grep -q "TIMOBOT_IMAGEM:-$imagem:latest" saida/compose.yml
+          (cd saida && sha256sum -c timobot-*.tgz.sha256)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: publicacao
+          path: saida/
+          if-no-files-found: error
+
+  # Cada processador monta a própria imagem na própria máquina: sem emulação e sem ação de terceiro.
+  imagem:
+    name: Imagem ${{ matrix.arq }}
+    needs: pacote
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      matrix:
+        include:
+          - arq: amd64
+            maquina: ubuntu-latest
+          - arq: arm64
+            maquina: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: publicacao
+          path: saida
+      - name: Montar, provar e publicar
+        env:
+          CHAVE: ${{ github.token }}
+        run: |
+          imagem="ghcr.io/${GITHUB_REPOSITORY,,}-servidor"
+          rotulo="$imagem:${GITHUB_REF_NAME#v}-${{ matrix.arq }}"
+          echo "$CHAVE" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker build -f instalar/servidor/Dockerfile --build-arg "PACOTE=$(cd saida && ls timobot-*.tgz)" \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" -t "$rotulo" saida
+          docker run -d --name prova -p 127.0.0.1:8466:8466 -e TIMOBOT_ENDERECO=http://localhost:8466 "$rotulo"
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8466/api/saude && break; sleep 2; done
+          curl -fsS http://127.0.0.1:8466/api/saude || { docker logs prova; exit 1; }
+          docker push "$rotulo"
+
+  desktop:
+    permissions: { contents: write }
+    needs: pacote
+    uses: ./.github/workflows/desktop.yml
+    secrets:
+      APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+      APPLE_ID: ${{ secrets.APPLE_ID }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      MAC_CSC_KEY_PASSWORD: ${{ secrets.MAC_CSC_KEY_PASSWORD }}
+      MAC_CSC_LINK: ${{ secrets.MAC_CSC_LINK }}
+      WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+      WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+
+  celular:
+    permissions: { contents: write }
+    needs: pacote
+    uses: ./.github/workflows/celular.yml
+    secrets:
+      ANDROID_CHAVE_APELIDO: ${{ secrets.ANDROID_CHAVE_APELIDO }}
+      ANDROID_CHAVE_BASE64: ${{ secrets.ANDROID_CHAVE_BASE64 }}
+      ANDROID_CHAVE_SENHA: ${{ secrets.ANDROID_CHAVE_SENHA }}
+      ANDROID_CHAVE_SENHA_CHAVE: ${{ secrets.ANDROID_CHAVE_SENHA_CHAVE }}
+
+  versao:
+    name: Criar a versão
+    needs: [pacote, imagem, desktop, celular]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: publicacao
+          path: saida
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          pattern: instalador-*
+          path: instaladores
+          merge-multiple: true
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: android
+          path: apk
+      - name: Juntar os dois processadores numa imagem só
+        env:
+          CHAVE: ${{ github.token }}
+        run: |
+          imagem="ghcr.io/${GITHUB_REPOSITORY,,}-servidor"
+          numero="${GITHUB_REF_NAME#v}"
+          echo "$CHAVE" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          rotulos=(-t "$imagem:$numero")
+          # Versão de ensaio (com hífen) não vira a "latest".
+          [[ "$numero" == *-* ]] || rotulos+=(-t "$imagem:latest")
+          docker buildx imagetools create "${rotulos[@]}" "$imagem:$numero-amd64" "$imagem:$numero-arm64"
+      # Um único rascunho recebe todos os arquivos. Uma repetição só completa uma versão ainda fechada.
+      - name: Publicar com as notas
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if rascunho=$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft); then
+            [ "$rascunho" = true ] || exit 0
+          else
+            gh release create "$GITHUB_REF_NAME" --verify-tag --draft --title "$GITHUB_REF_NAME" --notes ""
+          fi
+          gh release upload "$GITHUB_REF_NAME" saida/timobot-*.tgz saida/timobot-*.tgz.sha256 saida/instalar.sh saida/compose.yml instaladores/* apk/*.apk --clobber
+          ensaio=false
+          [[ "$GITHUB_REF_NAME" != *-* ]] || ensaio=true
+          gh release edit "$GITHUB_REF_NAME" --title "Timobot ${GITHUB_REF_NAME#v}" --notes-file saida/notas.md --draft=false --prerelease=$ensaio

@@ -1,0 +1,112 @@
+.tb-pergunta {
+  width: min(560px, 100%);
+  padding: 16px;
+  background: var(--fundo-elevado);
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+}
+
+.tb-pergunta--respondida {
+  opacity: 0.65;
+}
+
+.tb-pergunta__titulo {
+  font-size: 14.5px;
+  font-weight: var(--peso-forte);
+  color: var(--texto);
+  line-height: 1.4;
+}
+
+.tb-pergunta--respondida .tb-pergunta__titulo {
+  color: var(--texto-secundario);
+  font-weight: var(--peso-medio);
+}
+
+.tb-pergunta__detalhe {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--texto-secundario);
+}
+
+.tb-pergunta__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.tb-pergunta__opcao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 6px 8px;
+  margin: 0 -8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  text-align: left;
+  transition: background-color var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-pergunta__opcao:hover:not(:disabled) {
+  background: var(--fundo-hover);
+}
+
+.tb-pergunta__opcao--marcada {
+  background: var(--fundo-hover);
+}
+
+.tb-pergunta__letra {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--fundo-botao-suave);
+  color: var(--texto-secundario);
+  font-size: 12px;
+  font-weight: var(--peso-forte);
+  flex: none;
+  transition:
+    background-color var(--tempo-rapido) var(--curva-padrao),
+    color var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-pergunta__opcao--marcada .tb-pergunta__letra {
+  background: var(--texto);
+  color: var(--texto-inverso);
+}
+
+.tb-pergunta__textos {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tb-pergunta__rotulo {
+  font-size: 14px;
+  color: var(--texto);
+  line-height: 1.35;
+}
+
+.tb-pergunta--respondida .tb-pergunta__rotulo {
+  color: var(--texto-terciario);
+}
+
+.tb-pergunta--respondida .tb-pergunta__opcao--marcada .tb-pergunta__rotulo {
+  color: var(--texto);
+  font-weight: var(--peso-medio);
+}
+
+.tb-pergunta__op-detalhe {
+  font-size: 12.5px;
+  color: var(--texto-secundario);
+}
+
+.tb-pergunta__rodape {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}

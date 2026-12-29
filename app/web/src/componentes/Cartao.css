@@ -1,0 +1,24 @@
+.tb-cartao {
+  background: var(--fundo-elevado);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.tb-cartao--espacado {
+  padding: 14px 16px;
+}
+
+.tb-cartao--dividido > * + * {
+  position: relative;
+}
+
+.tb-cartao--dividido > * + *::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 13px;
+  left: 13px;
+  height: 1px;
+  background: var(--divisor);
+}

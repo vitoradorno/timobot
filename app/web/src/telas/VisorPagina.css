@@ -1,0 +1,419 @@
+.tb-visor {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--fundo-elevado);
+  animation: surgir-opacidade var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-visor__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  height: 52px;
+  padding: 0 var(--esp-4);
+  border-bottom: 1px solid var(--divisor);
+  background: var(--fundo-elevado);
+  flex: none;
+}
+
+.tb-visor__esq {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-width: 0;
+  flex: 1;
+}
+
+.tb-visor__titulo-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-width: 0;
+}
+
+.tb-visor__titulo {
+  font-size: 14px;
+  font-weight: var(--peso-medio);
+  color: var(--texto);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb-visor__bot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px var(--esp-2) 2px 4px;
+  border-radius: var(--raio-pilula);
+  background: var(--fundo-lateral);
+  border: 1px solid var(--borda);
+  color: var(--texto-secundario);
+  font-size: 12px;
+  flex: none;
+}
+
+.tb-visor__bot-nome {
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb-visor__larguras {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--raio-pilula);
+  background: var(--fundo-lateral);
+  border: 1px solid var(--borda);
+  flex: none;
+}
+
+.tb-visor__largura-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 26px;
+  border: 0;
+  border-radius: var(--raio-pilula);
+  background: transparent;
+  color: var(--texto-secundario);
+  transition:
+    background-color var(--tempo-rapido) var(--curva-padrao),
+    color var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-visor__largura-btn:hover {
+  color: var(--texto);
+}
+
+.tb-visor__largura-btn.ativa {
+  background: var(--fundo-elevado);
+  color: var(--texto);
+  box-shadow: var(--sombra-xs);
+}
+
+.tb-visor__acoes {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  flex: none;
+}
+
+/* Faixa de versão anterior */
+.tb-visor__aviso {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  flex-wrap: wrap;
+  padding: var(--esp-2) var(--esp-4);
+  background: var(--fundo-lateral);
+  border-bottom: 1px solid var(--borda);
+  font-size: 13px;
+  color: var(--texto);
+  flex: none;
+}
+
+.tb-visor__aviso-texto {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  color: var(--texto-secundario);
+}
+
+.tb-visor__aviso-acoes {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+/* Faixa de erro de JavaScript da página */
+.tb-visor__erro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  padding: var(--esp-2) var(--esp-4);
+  background: var(--vermelho-suave);
+  border-bottom: 1px solid var(--borda);
+  color: var(--texto);
+  flex: none;
+}
+
+.tb-visor__erro-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  flex-wrap: wrap;
+}
+
+.tb-visor__erro-msg {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  font-size: 13.5px;
+  color: var(--vermelho);
+  font-weight: var(--peso-medio);
+  flex-wrap: wrap;
+}
+
+.tb-visor__erro-detalhe-btn {
+  border: 0;
+  padding: 2px 6px;
+  border-radius: var(--raio-xs);
+  background: transparent;
+  color: var(--texto-secundario);
+  font-size: 12.5px;
+  text-decoration: underline;
+}
+
+.tb-visor__erro-pre {
+  margin: 0;
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: var(--raio-sm);
+  background: var(--fundo-elevado);
+  border: 1px solid var(--borda);
+  font-family: var(--fonte-mono);
+  font-size: 12px;
+  color: var(--texto);
+  white-space: pre-wrap;
+  overflow-x: auto;
+  max-height: 120px;
+}
+
+.tb-visor__corpo {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  background: var(--fundo);
+}
+
+.tb-visor__corpo--moldura {
+  background: var(--fundo-lateral);
+  padding: var(--esp-5) var(--esp-4);
+}
+
+.tb-visor__palco {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: width var(--tempo-medio) var(--curva-padrao);
+}
+
+.tb-visor__palco--tablet {
+  width: min(768px, 100%);
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio-lg);
+  overflow: hidden;
+  background: var(--fundo);
+}
+
+.tb-visor__palco--celular {
+  width: min(390px, 100%);
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio-xl);
+  overflow: hidden;
+  background: var(--fundo);
+}
+
+.tb-visor__iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--fundo);
+}
+
+.tb-visor__esqueleto-capa {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--fundo);
+  overflow: hidden;
+}
+
+.tb-visor__esqueleto {
+  width: min(700px, 100%);
+  margin: 0 auto;
+  padding: 36px 24px 120px;
+}
+
+.tb-visor__esqueleto h1 {
+  margin: 0 0 24px;
+  font-size: 26px;
+  font-weight: var(--peso-forte);
+  color: var(--texto);
+}
+
+.tb-esq-linha {
+  display: block;
+  height: 12px;
+  margin-bottom: 12px;
+  border-radius: var(--raio-xs);
+  background: var(--fundo-esqueleto);
+  animation: esqueleto-pulso 1.4s ease-in-out infinite;
+}
+
+.tb-esq-bloco {
+  height: 100px;
+  margin: 22px 0;
+  border-radius: var(--raio-md);
+  background: var(--fundo-esqueleto);
+  animation: esqueleto-pulso 1.4s ease-in-out infinite;
+}
+
+.tb-esq-tabela {
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-md);
+  overflow: hidden;
+}
+
+.tb-esq-tabela-linha {
+  display: flex;
+  gap: var(--esp-4);
+  padding: var(--esp-4);
+  border-bottom: 1px solid var(--divisor);
+}
+
+.tb-esq-tabela-linha:last-child {
+  border-bottom: 0;
+}
+
+.tb-esq-tabela-linha .tb-esq-linha {
+  margin-bottom: 0;
+}
+
+.tb-visor__midia,
+.tb-visor__arquivo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-3);
+  min-height: 60%;
+  padding: var(--esp-8);
+  text-align: center;
+}
+
+.tb-visor__midia img {
+  max-width: 100%;
+  max-height: 70vh;
+  border-radius: var(--raio-md);
+}
+
+/* Barra flutuante de conversa no rodapé da página */
+.tb-visor__flutuante {
+  position: absolute;
+  left: 50%;
+  bottom: var(--esp-4);
+  transform: translateX(-50%);
+  width: min(560px, calc(100% - 24px));
+  padding: var(--esp-2);
+  background: var(--fundo-elevado);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-modal);
+  box-shadow: var(--sombra-lg);
+  transition: border-color var(--tempo-medio) var(--curva-padrao);
+}
+
+.tb-visor__flutuante--destaque {
+  border-color: var(--azul);
+}
+
+.tb-visor__ultima {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  width: 100%;
+  height: 30px;
+  padding: 0 var(--esp-2) var(--esp-1);
+  border: 0;
+  background: transparent;
+  color: var(--texto-secundario);
+  font-size: 12.5px;
+  text-align: left;
+}
+
+.tb-visor__ultima-texto {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb-visor__historico {
+  max-height: 170px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--esp-2) 6px 10px;
+  border-top: 1px solid var(--divisor);
+  margin-bottom: var(--esp-1);
+}
+
+.tb-visor__mini-msg {
+  padding: 6px 10px;
+  border-radius: var(--raio-md);
+  background: var(--fundo-balao-bot);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.tb-visor__mini-msg--voce {
+  align-self: flex-end;
+  background: var(--fundo-balao-voce);
+  color: var(--texto-inverso);
+}
+
+.tb-visor__compositor {
+  margin-top: 2px;
+}
+
+@media (max-width: 720px) {
+  .tb-visor__topo {
+    padding: 0 var(--esp-2);
+  }
+  .tb-visor__larguras,
+  .tb-visor__bot {
+    display: none;
+  }
+}
+
+.tb-visor__documento {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+}
+
+.tb-visor__documento > * {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Num arquivo, a conversa fica embaixo dele: flutuando, ela taparia as abas e o rodapé da planilha. */
+.tb-visor--arquivo .tb-visor__flutuante {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  transform: none;
+  flex: none;
+  align-self: center;
+  margin: var(--esp-3) 0;
+  box-shadow: var(--sombra-xs);
+}

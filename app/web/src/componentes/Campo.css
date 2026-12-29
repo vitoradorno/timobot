@@ -1,0 +1,65 @@
+.tb-campo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  background: var(--fundo-campo);
+  border: 1px solid var(--borda-campo);
+  border-radius: var(--raio-md);
+  transition: border-color var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-campo-wrap:focus-within {
+  border-color: var(--azul);
+}
+
+.tb-campo-wrap--pilula {
+  height: 32px;
+  border-radius: var(--raio-pilula);
+}
+
+.tb-campo-wrap__icone {
+  display: inline-flex;
+  color: var(--texto-terciario);
+  flex: none;
+}
+
+.tb-campo {
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--texto);
+  font-size: 14px;
+}
+
+/* Quem mostra o foco é a borda da caixa. */
+.tb-campo:focus-visible,
+.tb-area-texto:focus-visible {
+  outline: none;
+}
+
+.tb-campo::placeholder,
+.tb-area-texto::placeholder {
+  color: var(--texto-terciario);
+}
+
+.tb-area-texto {
+  width: 100%;
+  min-height: 76px;
+  padding: 10px 12px;
+  background: var(--fundo-campo);
+  border: 1px solid var(--borda-campo);
+  border-radius: var(--raio-md);
+  color: var(--texto);
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+  transition: border-color var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-area-texto:focus {
+  border-color: var(--azul);
+}

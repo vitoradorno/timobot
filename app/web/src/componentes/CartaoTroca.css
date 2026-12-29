@@ -1,0 +1,22 @@
+.tb-cartao-troca {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: min(560px, 100%);
+  margin: 2px 0;
+  padding: 0 11px;
+  color: var(--texto-secundario);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.tb-cartao-troca svg {
+  flex: none;
+  transform: translateY(2px);
+}
+
+.tb-cartao-troca svg {
+  flex: none;
+  align-self: flex-start;
+  margin: 3px 7.5px 0;
+}

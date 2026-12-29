@@ -1,0 +1,241 @@
+.tb-config {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: var(--fundo);
+}
+
+.tb-config__nav {
+  width: 216px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  padding: 11px 12px;
+  border-right: 1px solid var(--divisor);
+  background: var(--fundo);
+}
+
+.tb-config__abas {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tb-config__secao {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tb-config__secao + .tb-config__secao {
+  margin-top: 14px;
+}
+
+/* O mesmo desenho dos títulos de seção da barra lateral (.tb-secao__cabeca). */
+.tb-config__secao-titulo {
+  display: flex;
+  align-items: center;
+  height: 26px;
+  margin-bottom: 2px;
+  padding: 0 11px;
+  color: var(--texto-secundario);
+  font-size: 13px;
+}
+
+.tb-config__aba {
+  display: flex;
+  flex: none;
+  white-space: nowrap;
+  align-items: center;
+  gap: 11px;
+  height: 36px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--texto);
+  font-size: 14.5px;
+  text-align: left;
+  transition: background-color var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-config__aba:hover {
+  background: var(--fundo-hover);
+}
+
+.tb-config__aba--ativa {
+  background: var(--fundo-ativo);
+}
+
+.tb-config__aba-ic {
+  display: inline-flex;
+  color: var(--texto-secundario);
+}
+
+.tb-config__painel {
+  min-height: 0; /* sem isto, no celular o painel passa da janela e o resto da aba não rola */
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.tb-config__topo {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  padding: 0 16px;
+  border-bottom: 1px solid transparent;
+  pointer-events: none;
+  transition:
+    background-color var(--tempo-rapido) var(--curva-padrao),
+    border-color var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-config__topo--encolhido {
+  background: var(--fundo);
+  border-bottom-color: var(--divisor);
+}
+
+.tb-config__topo-titulo {
+  font-size: 14.5px;
+  font-weight: var(--peso-forte);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 150ms var(--curva-padrao), transform 150ms var(--curva-padrao);
+}
+
+.tb-config__topo--encolhido .tb-config__topo-titulo {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tb-config__fechar {
+  position: absolute;
+  right: 11px;
+  pointer-events: auto;
+}
+
+.tb-config__corpo {
+  flex: 1;
+  overflow-y: auto;
+  padding: 30px 32px 36px;
+}
+
+.tb-config__miolo {
+  max-width: 618px;
+}
+
+.tb-config__h2 {
+  margin: 0 0 25px;
+  padding-left: 14px;
+  font-size: 22.5px;
+  font-weight: 460;
+  line-height: 32px;
+  letter-spacing: -0.02em;
+}
+
+.tb-config__secoes {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+}
+
+.tb-config__grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tb-config__rotulo-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tb-config__rotulo {
+  padding-left: 14px;
+  font-size: 13.5px;
+  line-height: 20px;
+  color: var(--texto-secundario);
+}
+
+.tb-config__nota {
+  margin: 0 14px;
+  font-size: 13px;
+  color: var(--texto-secundario);
+}
+
+.tb-config__perfil {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 13px;
+}
+
+.tb-config__perfil-campo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tb-config__perfil-sub {
+  font-size: 12.5px;
+  color: var(--texto-secundario);
+}
+
+.tb-status-pill {
+  padding: 3px 10px;
+  border-radius: var(--raio-pilula);
+  font-size: 12px;
+  font-weight: var(--peso-medio);
+}
+
+.tb-status-pill--ok {
+  background: var(--verde-suave);
+  color: var(--verde);
+}
+
+.tb-status-pill--aviso {
+  background: var(--ambar-suave);
+  color: var(--ambar);
+}
+
+@media (max-width: 720px) {
+  .tb-config {
+    flex-direction: column;
+  }
+
+  .tb-config__nav {
+    width: 100%;
+    padding: 10px;
+    border-right: 0;
+    border-bottom: 1px solid var(--divisor);
+    overflow-x: auto;
+  }
+
+  .tb-config__abas,
+  .tb-config__secao {
+    flex-direction: row;
+  }
+
+  .tb-config__secao + .tb-config__secao {
+    margin-top: 0;
+  }
+
+  /* Na faixa que rola de lado não cabe título; o leitor de tela continua dizendo o grupo. */
+  .tb-config__secao-titulo {
+    display: none;
+  }
+
+  .tb-config__corpo {
+    padding: 30px 16px 28px;
+  }
+}

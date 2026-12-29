@@ -1,0 +1,536 @@
+/* Cartões "Endereço" e "Cópias de segurança" da aba Instalação. */
+
+.tb-end {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+  padding: var(--esp-4);
+}
+
+.tb-end__cabeca {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+}
+
+/* Lugar fixo para o bot: trocar de humor não empurra o texto. */
+.tb-end__bot {
+  display: inline-flex;
+  flex: none;
+  align-self: flex-start;
+  width: 44px;
+  height: 44px;
+}
+
+.tb-end__textos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: 44px;
+}
+
+.tb-end__titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  font-size: 14.5px;
+  font-weight: var(--peso-forte);
+  line-height: 20px;
+}
+
+.tb-end__ponto {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--borda-foco);
+}
+
+.tb-end__ponto--verde {
+  background: var(--verde);
+}
+
+.tb-end__ponto--ambar {
+  background: var(--ambar);
+}
+
+.tb-end__ponto--vermelho {
+  background: var(--vermelho);
+}
+
+.tb-end__sobre,
+.tb-end__texto {
+  overflow-wrap: anywhere;
+  color: var(--texto-secundario);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.tb-end__sobre {
+  color: var(--texto);
+  font-family: var(--fonte-mono);
+}
+
+.tb-end__acao {
+  flex: none;
+}
+
+.tb-end__botoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+.tb-end__quando {
+  margin-left: auto;
+  color: var(--texto-secundario);
+  font-size: 12.5px;
+}
+
+.tb-end__nota {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--texto-secundario);
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.tb-end__nota strong {
+  color: var(--texto);
+  font-weight: var(--peso-medio);
+}
+
+.tb-end a {
+  color: var(--azul);
+}
+
+.tb-end__alerta {
+  margin: 0;
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: var(--raio-md);
+  background: var(--ambar-suave);
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.tb-end .tb-eq-erro {
+  margin: 0;
+}
+
+/* Formulário */
+.tb-end__campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  font-size: 13.5px;
+}
+
+/* O foco aparece na borda do campo inteiro, sem um segundo retângulo por dentro. */
+.tb-end__campo .tb-campo:focus-visible {
+  outline: none;
+}
+
+.tb-end__campo .tb-campo-wrap:focus-within {
+  border-color: var(--azul);
+}
+
+.tb-end__campo small {
+  color: var(--texto-secundario);
+  font-size: 12.5px;
+}
+
+.tb-end__conferencia {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: var(--esp-2);
+  padding-top: var(--esp-4);
+  border-top: 1px solid var(--divisor);
+  font-size: 13.5px;
+}
+
+.tb-end__conferencia strong {
+  font-weight: var(--peso-forte);
+}
+
+.tb-end__conferencia ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tb-end__conferencia li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--esp-2);
+  line-height: 19px;
+}
+
+.tb-end__conferencia li > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--verde);
+}
+
+.tb-end__conferencia li.tb-end__falta > svg {
+  color: var(--ambar);
+}
+
+.tb-end__conferencia li .tb-botao {
+  flex: none;
+  margin-top: -4px;
+}
+
+.tb-end__outro {
+  align-self: flex-start;
+  padding: var(--esp-1) 0;
+  border: 0;
+  background: none;
+  color: var(--texto-secundario);
+  font-size: 13px;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tb-end__outro:hover {
+  color: var(--texto);
+}
+
+/* Passos numerados */
+.tb-end__passos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  margin: 0;
+  padding-left: var(--esp-5);
+  font-size: 13.5px;
+  line-height: 20px;
+}
+
+.tb-end__passos li::marker {
+  color: var(--texto-secundario);
+}
+
+.tb-end__passos code,
+.tb-end__pasta {
+  overflow-wrap: anywhere;
+  font-family: var(--fonte-mono);
+  font-size: 12.5px;
+}
+
+.tb-end__comando {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--esp-2);
+  margin: var(--esp-1) 0 var(--esp-2);
+  padding: var(--esp-1) var(--esp-1) var(--esp-1) var(--esp-3);
+  border-radius: var(--raio-sm);
+  background: var(--fundo-codigo);
+}
+
+.tb-end__comando code {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 0;
+  font-family: var(--fonte-mono);
+  font-size: 12.5px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+.tb-end__comando button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--raio-xs);
+  background: transparent;
+  color: var(--texto-secundario);
+}
+
+.tb-end__comando button:hover {
+  background: var(--fundo-hover);
+  color: var(--texto);
+}
+
+.tb-end__so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Linha de DNS */
+.tb-end__dns {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+}
+
+.tb-end__registro {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.1fr) minmax(0, 1.5fr);
+  gap: var(--esp-2);
+}
+
+.tb-end__celula {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-1);
+  color: var(--texto-secundario);
+  font-size: 12.5px;
+}
+
+.tb-end__celula--inteira {
+  grid-column: 1 / -1;
+}
+
+.tb-end__celula .tb-end__comando {
+  margin: 0;
+  color: var(--texto);
+}
+
+.tb-end__onde summary {
+  width: fit-content;
+  padding: var(--esp-1) 0;
+  font-size: 13.5px;
+  font-weight: var(--peso-medio);
+  cursor: pointer;
+}
+
+.tb-end__onde[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.tb-end__onde .tb-segmentado {
+  margin: var(--esp-2) 0 var(--esp-3);
+}
+
+/* Barra sem número: não se sabe quanto falta. */
+.tb-end__andando {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--fundo-botao-suave);
+}
+
+.tb-end__andando i {
+  display: block;
+  width: 35%;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--azul);
+  animation: tb-end-andar 1.4s var(--curva-painel) infinite;
+}
+
+@keyframes tb-end-andar {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(290%);
+  }
+}
+
+/* Cópias */
+.tb-end__copia {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) auto;
+  gap: var(--esp-3);
+  padding: var(--esp-3) 13px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tb-end__copia span + span {
+  color: var(--texto-secundario);
+}
+
+.tb-end__copia span:last-child {
+  min-width: 64px;
+  text-align: right;
+}
+
+.tb-end__mais {
+  width: 100%;
+  min-height: 40px;
+  border: 0;
+  background: transparent;
+  color: var(--texto-secundario);
+  font-size: 13px;
+}
+
+.tb-end__mais:hover {
+  background: var(--fundo-hover);
+  color: var(--texto);
+}
+
+.tb-end__voltar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-1);
+  padding: var(--esp-3) 13px var(--esp-1);
+  color: var(--texto-secundario);
+  font-size: 13px;
+}
+
+.tb-end__voltar code {
+  color: var(--texto);
+}
+
+.tb-end__comando code a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .tb-end__cabeca {
+    flex-wrap: wrap;
+  }
+
+  .tb-end__acao,
+  .tb-end__acao .tb-botao {
+    width: 100%;
+  }
+
+  .tb-end__registro {
+    grid-template-columns: 1fr;
+  }
+
+  .tb-end__quando {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .tb-end__copia {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: var(--esp-1);
+  }
+
+  .tb-end__copia span:nth-child(2) {
+    grid-row: 2;
+  }
+
+  /* Um embaixo do outro: quebrando no meio, o último parece solto. */
+  .tb-end__botoes {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tb-end .tb-botao {
+    min-height: 40px;
+  }
+
+  .tb-end__comando button,
+  .tb-end__outro {
+    min-height: 40px;
+  }
+
+  .tb-end__comando button {
+    width: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-end__andando i {
+    width: 100%;
+    opacity: 0.5;
+    animation: none;
+  }
+}
+
+/* Versão nova e conferência. */
+.tb-end__mudou,
+.tb-end__chave {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  padding: var(--esp-3) 13px;
+  font-size: 13px;
+}
+
+.tb-end__notas {
+  display: block;
+  max-height: 180px;
+  overflow-y: auto;
+  color: var(--texto-secundario);
+  line-height: 19px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.tb-end__chave > div {
+  display: flex;
+  gap: var(--esp-2);
+}
+
+.tb-end__chave > div > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Sem número para mostrar: a barra anda de um lado ao outro. */
+.tb-eq-andamento.tb-end__indo i {
+  width: 35%;
+  animation: tb-end-indo 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes tb-end-indo {
+  to {
+    transform: translateX(185%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-eq-andamento.tb-end__indo i {
+    animation: none;
+  }
+}
+
+.tb-end__exame {
+  display: flex;
+  gap: var(--esp-3);
+  padding: 10px 13px;
+}
+
+.tb-end__exame > i {
+  margin-top: 6px;
+}
+
+.tb-end__exame > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tb-end__exame strong {
+  font-size: 13.5px;
+  font-weight: var(--peso-forte);
+}
+
+.tb-end__exame span {
+  color: var(--texto-secundario);
+  font-size: 13px;
+}
+
+.tb-end__exame small {
+  margin-top: 3px;
+  font-size: 12.5px;
+  line-height: 17px;
+}

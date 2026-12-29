@@ -1,0 +1,45 @@
+.tb-chave-ia {
+  margin-top: 12px;
+  animation: pagina-subir var(--tempo-medio) var(--curva-padrao);
+}
+
+.tb-chave-ia__acoes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tb-chave-ia__acoes a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--texto);
+  font-size: 13px;
+  text-decoration: underline;
+  text-decoration-color: var(--borda-forte);
+  text-underline-offset: 3px;
+}
+
+.tb-chave-ia__acoes .tb-botao--fantasma {
+  margin-left: auto;
+}
+
+/* Largura da frase maior: não muda quando vira "Testando…". */
+.tb-chave-ia__testar {
+  min-width: 140px;
+}
+
+@media (max-width: 720px) {
+  .tb-chave-ia__acoes {
+    flex-wrap: wrap;
+  }
+
+  .tb-chave-ia__acoes a {
+    width: 100%;
+    height: 32px;
+  }
+
+  .tb-chave-ia__acoes .tb-botao {
+    height: 40px;
+  }
+}

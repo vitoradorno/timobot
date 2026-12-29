@@ -1,0 +1,98 @@
+.tb-pc-mesa {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--fundo-palco);
+}
+
+.tb-pc-mesa--no-alto {
+  justify-content: flex-start;
+}
+
+.tb-pc-mesa__tela {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  background: var(--fundo-esqueleto);
+}
+
+.tb-pc-mesa--no-alto .tb-pc-mesa__tela {
+  box-shadow: 0 1px 0 var(--divisor);
+}
+
+.tb-pc-mesa--solta .tb-pc-mesa__tela {
+  border-radius: 10px;
+}
+
+/* Por cima do que a tela mostrar: contorno por fora sumiria atrás da borda do quadro. */
+.tb-pc-mesa__tela--controle::after {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px var(--cor-do-bot);
+  pointer-events: none;
+  content: "";
+  animation: surgir-opacidade var(--tempo-medio) var(--curva-padrao);
+}
+
+.tb-pc-mesa__vigia {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  overflow: visible;
+  transform: translateX(-50%);
+  animation: tb-pc-vigia-subir 520ms var(--mola-suave) backwards;
+  animation-delay: 260ms;
+}
+
+/* Com os passos, a lista para acima do personagem: nenhuma frase passa por trás dele. */
+.tb-pc-mesa--com-passos .tb-pc-passos {
+  margin-bottom: calc(var(--vigia) * 0.74 + var(--esp-2));
+}
+
+/* Com o personagem no pé, o recado fica logo abaixo da tela, e não por cima dele. */
+.tb-pc-mesa--no-alto .tb-pc-mesa__nota {
+  position: static;
+  max-width: 460px;
+  margin: 20px 24px 0;
+}
+
+/* Ensinando, o personagem já está na coluna do lado: dois dele na mesma tela seria demais. */
+.tb-pc__corpo:has(> .tb-pc-ensinar) .tb-pc-mesa--no-alto {
+  justify-content: center;
+}
+
+.tb-pc__corpo:has(> .tb-pc-ensinar) .tb-pc-mesa__vigia {
+  display: none;
+}
+
+.tb-pc-mesa__nota {
+  position: absolute;
+  z-index: 1;
+  right: 16px;
+  bottom: 12px;
+  left: 16px;
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 12.5px;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+}
+
+@keyframes tb-pc-vigia-subir {
+  from {
+    transform: translate(-50%, 110%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-pc-mesa__vigia {
+    animation: none;
+  }
+}

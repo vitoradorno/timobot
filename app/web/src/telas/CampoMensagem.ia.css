@@ -1,0 +1,202 @@
+/* A IA da conversa, ao lado do campo. Encolhe até a marca quando a caixa é estreita. */
+.tb-compositor {
+  container: compositor / inline-size;
+}
+
+.tb-ia-pilula {
+  grid-area: ia;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  min-width: 30px;
+  padding: 0 10px 0 8px;
+  border: 0;
+  border-radius: var(--raio-pilula);
+  background: transparent;
+  color: var(--texto-secundario);
+  font-size: 13px;
+  line-height: 18px;
+  transition:
+    background-color var(--tempo-rapido) var(--curva-padrao),
+    color var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-ia-pilula:hover,
+.tb-ia-pilula[data-state="open"] {
+  background: var(--fundo-hover);
+  color: var(--texto);
+}
+
+.tb-ia-pilula__marca {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+}
+
+.tb-ia-pilula[data-atencao] .tb-ia-pilula__marca::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--fundo-campo);
+  border-radius: 50%;
+  background: var(--vermelho);
+}
+
+.tb-ia-pilula__resto {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-width: 0;
+  transition: grid-template-columns var(--tempo-medio) var(--curva-padrao);
+}
+
+.tb-ia-pilula__resto > span {
+  min-width: 0;
+  max-width: 190px;
+  overflow: hidden;
+  padding-left: 6px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb-ia-pilula__resto .tb-escolher-ia__osso {
+  display: block;
+  width: 64px;
+  height: 10px;
+}
+
+@container compositor (max-width: 480px) {
+  .tb-ia-pilula {
+    justify-content: center;
+    width: 30px;
+    padding: 0;
+  }
+
+  .tb-ia-pilula__resto {
+    grid-template-columns: 0fr;
+    width: 0;
+  }
+
+  .tb-ia-pilula__resto > span {
+    padding-left: 0;
+  }
+}
+
+.tb-ia-painel {
+  max-height: min(520px, var(--radix-popover-content-available-height));
+}
+
+.tb-ia-grupo {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.tb-ia-grupo ul {
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.tb-ia-grupo li button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--texto);
+  text-align: left;
+}
+
+.tb-ia-grupo li button:hover {
+  background: var(--fundo-hover);
+}
+
+.tb-ia-grupo__textos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tb-ia-grupo li strong,
+.tb-ia-grupo li strong + span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb-ia-grupo li strong {
+  font-size: 14px;
+  font-weight: var(--peso-medio);
+  line-height: 19px;
+}
+
+.tb-ia-grupo li strong + span {
+  color: var(--texto-secundario);
+  font-size: 12.5px;
+  line-height: 17px;
+}
+
+.tb-ia-grupo li strong + .tb-menu-ia__problema {
+  color: var(--vermelho);
+}
+
+.tb-ia-grupo li svg:last-child {
+  flex: none;
+  color: var(--texto-terciario);
+}
+
+.tb-ia-troca {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.tb-ia-troca > span {
+  min-width: 0;
+  text-wrap: pretty;
+}
+
+.tb-ia-troca--erro {
+  color: var(--vermelho);
+}
+
+.tb-compositor__aviso.tb-compositor__aviso--calmo {
+  background: var(--fundo-botao-suave);
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .tb-ia-pilula {
+    height: 32px;
+    min-width: 32px;
+  }
+
+  .tb-ia-pilula::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-ia-pilula__resto {
+    transition: none;
+  }
+}

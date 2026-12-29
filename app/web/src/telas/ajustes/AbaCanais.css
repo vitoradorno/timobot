@@ -1,0 +1,206 @@
+.tb-canais { display: flex; flex-direction: column; gap: var(--esp-5); }
+.tb-canais__topo { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--esp-6); padding-left: var(--esp-3); }
+.tb-canais__topo p { margin: 0; color: var(--texto-secundario); font-size: 13.5px; line-height: 1.5; }
+.tb-canais__voltar { padding-left: var(--esp-1); }
+
+/* Estado vazio e escolha de serviço */
+.tb-canais__heroi { display: flex; flex-direction: column; align-items: center; gap: var(--esp-4); padding: var(--esp-5) var(--esp-4) var(--esp-2); text-align: center; }
+.tb-canais__cena { display: inline-flex; align-items: center; gap: var(--esp-4); }
+.tb-canais__celular {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px; border-radius: var(--raio-md);
+  background: var(--fundo-elevado); border: 1px solid var(--borda); color: var(--texto);
+}
+.tb-canais__balao-mini {
+  position: absolute; top: 8px; right: 8px; width: 8px; height: 8px;
+  border-radius: var(--raio-pilula); background: var(--azul);
+}
+.tb-canais__pontos { display: inline-flex; gap: var(--esp-1); }
+.tb-canais__pontos > span { width: 4px; height: 4px; border-radius: var(--raio-pilula); background: var(--borda-forte); }
+.tb-canais__resumo { max-width: 460px; margin: 0; color: var(--texto-secundario); font-size: 14px; line-height: 1.55; }
+
+.tb-canais__opcoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--esp-3); }
+.tb-canal-escolha {
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--esp-2); padding: var(--esp-5);
+  border: 1px solid var(--borda); border-radius: var(--raio-lg); background: var(--fundo-elevado); text-align: left;
+  transition: background-color var(--tempo-rapido) var(--curva-padrao), border-color var(--tempo-rapido) var(--curva-padrao);
+}
+.tb-canal-escolha:hover { background: var(--fundo-lateral); border-color: var(--borda-forte); }
+.tb-canal-escolha strong { font-size: 15.5px; font-weight: var(--peso-forte); color: var(--texto); }
+.tb-canal-escolha > span:not(.tb-canal-escolha__ic):not(.tb-canal-escolha__cta) {
+  color: var(--texto-secundario); font-size: 13.5px; line-height: 1.48;
+}
+.tb-canal-escolha__cta { margin-top: auto; padding-top: var(--esp-2); font-size: 13px; font-weight: var(--peso-medio); color: var(--texto); }
+.tb-canal-escolha__ic {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: var(--raio-md); flex: none;
+}
+.tb-canal-escolha__ic--tg { background: var(--azul-suave); color: var(--azul); }
+.tb-canal-escolha__ic--wa { background: var(--verde-suave); color: var(--verde); }
+
+/* Fluxos de conexão */
+.tb-canais__fluxo-cabeca { display: flex; align-items: flex-start; gap: var(--esp-3); margin-bottom: var(--esp-4); }
+.tb-canais__fluxo-cabeca h3 { margin: 0 0 var(--esp-1); font-size: 16px; font-weight: var(--peso-forte); }
+.tb-canais__fluxo-cabeca p { margin: 0; color: var(--texto-secundario); font-size: 13.5px; }
+.tb-canais__passos {
+  margin: 0 0 var(--esp-4); padding: var(--esp-3) var(--esp-4) var(--esp-3) var(--esp-8); border-radius: var(--raio-md);
+  background: var(--fundo-lateral); color: var(--texto); font-size: 13.5px; line-height: 1.65;
+}
+.tb-canais__lista-avisos {
+  margin: 0 0 var(--esp-4); padding: var(--esp-4) var(--esp-4) var(--esp-4) var(--esp-8); border-radius: var(--raio-md);
+  background: var(--ambar-suave); color: var(--texto); font-size: 13.5px; line-height: 1.55;
+  display: flex; flex-direction: column; gap: var(--esp-2);
+}
+.tb-canais__form { display: flex; flex-direction: column; gap: var(--esp-4); }
+.tb-canais__campo { display: flex; flex-direction: column; gap: var(--esp-2); }
+.tb-canais__campo label { font-size: 13px; font-weight: var(--peso-medio); color: var(--texto-secundario); }
+.tb-canais__bot-select { display: flex; align-items: center; gap: var(--esp-3); }
+.tb-canais__senha-wrap { display: flex; align-items: center; gap: var(--esp-2); }
+.tb-canais__senha-wrap .tb-campo-wrap { flex: 1; min-width: 0; }
+.tb-canais__erro-campo { min-height: 20px; margin: 0; color: var(--vermelho); font-size: 13px; }
+.tb-canais__nota-seguranca { margin: 0; color: var(--texto-secundario); font-size: 13px; line-height: 1.48; }
+.tb-canais__acoes { display: flex; justify-content: flex-end; gap: var(--esp-2); margin-top: var(--esp-2); }
+.tb-canais__confirmacao {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--esp-3); padding: var(--esp-8) var(--esp-6);
+}
+.tb-canais__confirmacao h3 { margin: var(--esp-1) 0 0; font-size: 18px; font-weight: var(--peso-forte); }
+.tb-canais__confirmacao p { max-width: 440px; margin: 0 0 var(--esp-2); color: var(--texto-secundario); font-size: 14px; line-height: 1.5; }
+.tb-canais__mono { font-family: var(--fonte-mono); font-size: 0.92em; }
+
+/* Lista de canais ativos */
+.tb-canais__lista { display: flex; flex-direction: column; gap: var(--esp-4); }
+.tb-canal-card__cabeca { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-3); padding: var(--esp-4); }
+.tb-canal-card__id { display: flex; align-items: center; gap: var(--esp-3); min-width: 0; flex: 1; }
+.tb-canal-card__meta { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: var(--esp-1); }
+.tb-canal-card__linha-titulo { display: flex; align-items: flex-start; gap: var(--esp-2); min-width: 0; }
+.tb-canal-card__linha-titulo strong {
+  font-size: 14.5px; font-weight: var(--peso-forte); min-width: 0; overflow-wrap: anywhere;
+}
+.tb-canal-card__sub {
+  display: flex; flex-wrap: wrap; gap: var(--esp-1) var(--esp-3); color: var(--texto-secundario); font-size: 12.5px;
+  min-width: 0; overflow-wrap: anywhere;
+}
+.tb-canal-card__controles { display: flex; align-items: center; gap: var(--esp-2); flex: none; }
+
+.tb-canal-pill {
+  flex: none; padding: 2px 8px; border-radius: var(--raio-pilula);
+  font-size: 12px; font-weight: var(--peso-medio); line-height: 18px;
+}
+.tb-canal-pill--ok { background: var(--verde-suave); color: var(--verde); }
+.tb-canal-pill--aviso { background: var(--ambar-suave); color: var(--ambar); }
+.tb-canal-pill--erro { background: var(--vermelho-suave); color: var(--vermelho); }
+.tb-canal-pill--neutro { background: var(--fundo-botao-suave); color: var(--texto-secundario); }
+
+/* QR do WhatsApp */
+.tb-canal-qr { display: flex; align-items: center; gap: var(--esp-5); padding: var(--esp-5) var(--esp-4); background: var(--fundo-lateral); }
+.tb-canal-qr__quadro {
+  flex: none; width: 196px; height: 196px; padding: var(--esp-3); border-radius: var(--raio-md);
+  /* Fundo branco fixo para a câmera conseguir ler o código QR também no tema escuro. */
+  background: #ffffff; border: 1px solid var(--borda); display: flex; align-items: center; justify-content: center;
+}
+.tb-canal-qr__img { width: 100%; height: 100%; display: block; }
+.tb-canal-qr__carregando {
+  width: 100%; height: 100%; border-radius: var(--raio-sm);
+  background: var(--fundo-esqueleto); animation: esqueleto-pulso 1.4s ease-in-out infinite;
+}
+.tb-canal-qr__texto { display: flex; flex-direction: column; gap: var(--esp-2); }
+.tb-canal-qr__texto strong { font-size: 15px; font-weight: var(--peso-forte); }
+.tb-canal-qr__texto p { margin: 0; color: var(--texto-secundario); font-size: 13.5px; line-height: 1.45; }
+.tb-canal-qr__contagem { font-size: 12.5px; font-weight: var(--peso-medio); color: var(--texto-secundario); }
+
+/* Alerta de queda e troca de bot */
+.tb-canal-card__alerta { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-3); padding: var(--esp-3) var(--esp-4); background: var(--vermelho-suave); color: var(--texto); }
+.tb-canal-card__alerta-corpo { display: flex; align-items: flex-start; gap: var(--esp-3); flex: 1; min-width: 0; }
+.tb-canal-card__alerta-corpo > svg { flex: none; margin-top: 2px; color: var(--vermelho); }
+.tb-canal-card__alerta-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--esp-1); }
+.tb-canal-card__alerta-texto strong { font-size: 13.5px; font-weight: var(--peso-forte); }
+.tb-canal-card__alerta-texto span { font-size: 13px; color: var(--texto-secundario); }
+.tb-canal-card__bot-linha { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-3); padding: var(--esp-3) var(--esp-4); }
+.tb-canal-card__bot-rotulo { font-size: 13.5px; color: var(--texto-secundario); }
+
+/* Contatos e pareamento */
+.tb-canal-card__contatos { display: flex; flex-direction: column; gap: var(--esp-3); padding: var(--esp-4); }
+.tb-canal-secao-topo {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--esp-3);
+  font-size: 13px; font-weight: var(--peso-medio); color: var(--texto-secundario);
+}
+.tb-canal-busca { width: 216px; }
+.tb-canal-pedidos { display: flex; flex-direction: column; gap: var(--esp-2); padding: var(--esp-3); border-radius: var(--raio-md); background: var(--fundo-lateral); }
+.tb-canal-pedidos__aviso { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--texto-secundario); }
+.tb-canal-pedidos__lista { display: flex; flex-direction: column; gap: var(--esp-2); }
+.tb-canal-pedido {
+  display: flex; flex-direction: column; gap: var(--esp-3); padding: var(--esp-3);
+  border-radius: var(--raio-md); background: var(--fundo-elevado); border: 1px solid var(--borda); overflow: hidden;
+}
+.tb-canal-pedido__info { width: 100%; min-width: 0; display: flex; flex-direction: column; gap: var(--esp-1); }
+.tb-canal-pedido__nome { display: flex; align-items: center; gap: var(--esp-2); min-width: 0; }
+.tb-canal-pedido__nome > svg { flex: none; color: var(--texto-secundario); }
+.tb-canal-pedido__nome strong {
+  font-size: 13.5px; font-weight: var(--peso-forte); min-width: 0; overflow-wrap: anywhere;
+}
+.tb-canal-pedido__meta { font-size: 12px; color: var(--texto-secundario); }
+.tb-canal-pedido__rodape { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--esp-3); }
+.tb-canal-pedido__codigo {
+  flex: none; padding: var(--esp-1) var(--esp-3); border-radius: var(--raio-sm); background: var(--fundo-lateral); border: 1px solid var(--borda-forte);
+  font-family: var(--fonte-mono); font-size: 17px; font-weight: var(--peso-forte); letter-spacing: 0.16em; color: var(--texto);
+}
+.tb-canal-pedido__acoes { display: flex; align-items: center; gap: var(--esp-2); flex: none; }
+.tb-canal-sem-contatos { margin: 0; font-size: 13px; color: var(--texto-secundario); line-height: 1.45; }
+
+.tb-canal-contatos-lista {
+  display: flex; flex-direction: column; border: 1px solid var(--divisor); border-radius: var(--raio-md); overflow: hidden;
+}
+.tb-canal-contato { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--esp-3); padding: var(--esp-3); }
+.tb-canal-contato + .tb-canal-contato { border-top: 1px solid var(--divisor); }
+.tb-canal-contato--bloqueado .tb-canal-contato__nome > span:first-of-type { color: var(--texto-secundario); }
+.tb-canal-contato__texto { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.tb-canal-contato__nome { display: flex; align-items: center; gap: var(--esp-2); min-width: 0; font-size: 13.5px; font-weight: var(--peso-medio); }
+.tb-canal-contato__nome > svg { flex: none; color: var(--texto-secundario); }
+.tb-canal-contato__nome > span:first-of-type { min-width: 0; overflow-wrap: anywhere; }
+.tb-canal-tag-bloq {
+  flex: none; padding: 2px 8px; border-radius: var(--raio-pilula);
+  background: var(--fundo-botao-suave); color: var(--texto-secundario); font-size: 11px;
+}
+.tb-canal-contato__sub { font-size: 12px; color: var(--texto-secundario); }
+.tb-canal-contato__acao { flex: none; padding-top: 2px; }
+.tb-canal-contato__aprova { display: inline-flex; align-items: center; gap: var(--esp-2); margin-top: 6px; font-size: 12.5px; color: var(--texto-secundario); cursor: pointer; align-self: flex-start; }
+
+/* Bloqueio, erro e esqueleto */
+.tb-canais__bloqueio { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--esp-2); padding: 72px var(--esp-6); }
+.tb-canais__bloqueio-ic {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: var(--raio-pilula); background: var(--fundo-lateral); color: var(--texto-secundario); margin-bottom: var(--esp-1);
+}
+.tb-canais__bloqueio strong { font-size: 15px; font-weight: var(--peso-forte); }
+.tb-canais__bloqueio p { max-width: 380px; margin: 0; font-size: 13.5px; color: var(--texto-secundario); }
+.tb-canais__erro-geral, .tb-canais__aviso-inline {
+  display: flex; align-items: center; gap: var(--esp-3); padding: var(--esp-3) var(--esp-4); border-radius: var(--raio-md); background: var(--vermelho-suave); font-size: 13.5px;
+}
+.tb-canais__erro-geral > svg, .tb-canais__aviso-inline > svg { flex: none; color: var(--vermelho); }
+.tb-canais__erro-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.tb-canais__erro-texto span { font-size: 13px; color: var(--texto-secundario); }
+.tb-canais__esqueleto { display: flex; flex-direction: column; gap: var(--esp-4); }
+.tb-canais__sq-bloco { border-radius: var(--raio-lg); background: var(--fundo-esqueleto); animation: esqueleto-pulso 1.4s ease-in-out infinite; }
+.tb-canais__sq-topo { height: 112px; }
+.tb-canais__sq-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--esp-3); }
+.tb-canais__sq-card { height: 156px; }
+
+@media (max-width: 640px) {
+  .tb-canais__topo { flex-direction: column; gap: var(--esp-3); padding-left: 0; }
+  .tb-canais__opcoes, .tb-canais__sq-grade { grid-template-columns: minmax(0, 1fr); }
+  .tb-canal-card__cabeca { flex-wrap: wrap; }
+  .tb-canal-card__id { flex-basis: 100%; }
+  .tb-canal-contato--bloqueado .tb-canal-contato__nome { flex-wrap: wrap; row-gap: var(--esp-1); }
+  .tb-canal-card__controles { margin-left: auto; }
+  .tb-canal-card__linha-titulo { flex-direction: column; gap: var(--esp-1); }
+  .tb-canal-qr { flex-direction: column; text-align: center; }
+  .tb-canal-card__alerta { flex-direction: column; align-items: flex-start; }
+  .tb-canais__erro-geral { flex-wrap: wrap; }
+  .tb-canais__erro-texto { flex-basis: 200px; }
+  .tb-canais__erro-geral > .tb-botao { margin-left: var(--esp-8); }
+  .tb-canal-pedido__rodape { width: 100%; }
+  .tb-canal-secao-topo { flex-direction: column; align-items: stretch; }
+  .tb-canal-busca { width: 100%; }
+  .tb-canais .tb-botao, .tb-canais .tb-icone-btn { min-height: 40px; }
+  .tb-canal-contato__aprova { min-height: 36px; padding: 4px 0; }
+}

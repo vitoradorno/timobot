@@ -1,0 +1,393 @@
+.tb-conversa {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background: var(--fundo);
+  overflow: hidden;
+}
+
+.tb-conversa--vazia {
+  align-items: center;
+  justify-content: center;
+}
+
+.tb-conversa__vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  padding: 24px;
+}
+
+.tb-conversa__vazio h2 {
+  margin: 4px 0 0;
+  font-size: 20px;
+  font-weight: var(--peso-forte);
+}
+
+.tb-conversa__vazio p {
+  margin: 0 0 6px;
+  color: var(--texto-secundario);
+  max-width: 340px;
+}
+
+/* Barra do topo transparente flutuante */
+.tb-conversa__topo {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  height: var(--altura-topo);
+  display: grid;
+  grid-template-columns: 1fr minmax(0, auto) 1fr;
+  gap: var(--esp-2);
+  align-items: center;
+  padding: 0 18px;
+  pointer-events: none;
+}
+
+.tb-conversa__topo-esq,
+.tb-conversa__topo-centro,
+.tb-conversa__topo-dir {
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.tb-conversa__topo-centro {
+  justify-content: center;
+  min-width: 0;
+}
+
+.tb-pilula-bot {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tb-pilula-bot > :not(.tb-pilula-bot__nome) {
+  flex: none;
+}
+
+.tb-pilula-bot__nome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb-conversa__topo-dir {
+  justify-content: flex-end;
+}
+
+.tb-conversa__flutuantes {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tb-so-movel {
+  display: none;
+}
+
+/* Cápsula do bot no topo */
+.tb-pilula-bot {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 39px;
+  padding: 0 14px 0 8px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pilula);
+  background: var(--fundo-elevado);
+  box-shadow: var(--sombra-pilula);
+  color: var(--texto);
+  font-size: 14.5px;
+  transition:
+    background-color var(--tempo-rapido) var(--curva-padrao),
+    padding-right var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-pilula-bot:hover:not(.tb-pilula-bot--estatica) {
+  background: var(--fundo-hover);
+}
+
+.tb-pilula-bot__seta {
+  width: 0;
+  opacity: 0;
+  margin-left: -6px;
+  color: var(--texto-secundario);
+  transition:
+    width var(--tempo-rapido) var(--curva-padrao),
+    opacity var(--tempo-rapido) var(--curva-padrao),
+    margin-left var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-pilula-bot:hover .tb-pilula-bot__seta {
+  width: 14px;
+  opacity: 1;
+  margin-left: 0;
+}
+
+.tb-pilula-bot--estatica {
+  cursor: default;
+  padding-left: 12px;
+}
+
+.tb-btn-compartilhar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pilula);
+  background: var(--fundo-elevado);
+  color: var(--texto);
+  font-size: 14.5px;
+  box-shadow: var(--sombra-xs);
+  transition: background-color var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-btn-compartilhar:hover {
+  background: var(--fundo-hover);
+}
+
+/* Sumiço suave superior e inferior */
+.tb-conversa__fade-topo {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  height: 62px;
+  background: linear-gradient(180deg, var(--fundo) 18%, transparent 100%);
+  pointer-events: none;
+}
+
+.tb-conversa__fade-base {
+  position: absolute;
+  inset: -20px 0 auto 0;
+  height: 20px;
+  background: linear-gradient(0deg, var(--fundo) 15%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Lista rolável */
+.tb-conversa__lista {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 64px 16px 0;
+}
+
+.tb-conversa__coluna {
+  width: min(var(--largura-coluna), 100%);
+  margin: 0 auto;
+  padding: 0 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Buscando mais mensagens: flutua, para não empurrar nada. */
+.tb-conversa__coluna {
+  position: relative;
+}
+
+.tb-conversa__buscando {
+  position: absolute;
+  inset: -12px 0 auto 0;
+  display: flex;
+  justify-content: center;
+  color: var(--texto-terciario);
+}
+
+.tb-conversa__esqueleto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+  padding-top: var(--esp-8);
+}
+
+.tb-conversa__esqueleto i {
+  display: block;
+  width: 46%;
+  height: 38px;
+  border-radius: var(--raio-xl);
+  background: var(--fundo-esqueleto);
+  animation: esqueleto-pulso 1.2s ease-in-out infinite;
+}
+
+.tb-conversa__esqueleto i:nth-of-type(2) {
+  align-self: flex-end;
+  width: 32%;
+}
+
+.tb-conversa__esqueleto i:nth-of-type(3) {
+  width: 68%;
+  height: 96px;
+}
+
+.tb-conversa__esqueleto i:nth-of-type(4) {
+  width: 38%;
+}
+
+/* Conversa que ainda não começou */
+.tb-comeco-de-conversa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(32px, 9vh, 96px) var(--esp-4) var(--esp-4);
+  text-align: center;
+}
+
+.tb-comeco-de-conversa h2 {
+  margin: var(--esp-5) 0 var(--esp-2);
+  font: var(--titulo-pagina);
+  letter-spacing: var(--aperto-titulo);
+  text-wrap: balance;
+}
+
+.tb-comeco-de-conversa p {
+  max-width: 420px;
+  margin: 0;
+  color: var(--texto-secundario);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.tb-comeco-de-conversa ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  width: min(420px, 100%);
+  margin: var(--esp-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tb-comeco-de-conversa li button {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--esp-3) var(--esp-4);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-md);
+  background: var(--fundo-elevado);
+  color: var(--texto);
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+  text-wrap: pretty;
+  transition:
+    background-color var(--tempo-rapido) var(--curva-padrao),
+    border-color var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-comeco-de-conversa li button:hover {
+  background: var(--fundo-hover);
+  border-color: var(--borda-forte);
+}
+
+.tb-conversa__espaco-final {
+  height: 22px;
+  flex: none;
+}
+
+/* Arquivo arrastado por cima da conversa: o bot aparece no meio e abre espaço. */
+/* Caixinha de seleção "Adicionar ao chat" */
+.tb-selecao-flutuante {
+  position: fixed;
+  transform: translate(-50%, -100%);
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: var(--fundo-elevado);
+  box-shadow: var(--sombra-md);
+  color: var(--texto);
+  font-size: 12.5px;
+  font-weight: var(--peso-medio);
+  animation: surgir-opacidade 90ms var(--curva-padrao);
+}
+
+.tb-selecao-flutuante:hover {
+  background: var(--fundo-hover);
+}
+
+/* Rodapé com o botão de ir para o fim e o campo */
+.tb-conversa__rodape {
+  position: relative;
+  flex: none;
+  padding: 0 16px 13px;
+  background: var(--fundo);
+}
+
+.tb-descer-btn {
+  position: absolute;
+  left: 50%;
+  top: -44px;
+  transform: translateX(-50%);
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px 0 12px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pilula);
+  background: var(--fundo-elevado);
+  color: var(--texto);
+  font-size: 13px;
+  font-weight: var(--peso-medio);
+  white-space: nowrap;
+  box-shadow: var(--sombra-sm);
+  animation: surgir-opacidade var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-descer-btn:hover {
+  background: var(--fundo-hover);
+}
+
+.tb-so-mesa {
+  display: inline-flex;
+}
+
+@media (max-width: 768px) {
+  .tb-so-movel {
+    display: inline-flex;
+  }
+
+  .tb-so-mesa {
+    display: none;
+  }
+
+  .tb-conversa__topo {
+    padding: 0 12px;
+  }
+
+  .tb-conversa__lista {
+    padding: 60px 8px 0;
+  }
+
+  /* No celular os botões do topo cobrem a largura toda: o texto some antes de passar por baixo deles. */
+  .tb-conversa__fade-topo {
+    height: 68px;
+    background: linear-gradient(180deg, var(--fundo) 62%, transparent 100%);
+  }
+
+  .tb-conversa__coluna {
+    padding: 0 4px;
+  }
+
+  .tb-conversa__rodape {
+    padding: 0 10px max(10px, env(safe-area-inset-bottom));
+  }
+
+  .tb-descer-btn {
+    height: 40px;
+    top: -50px;
+  }
+}

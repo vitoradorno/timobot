@@ -1,0 +1,43 @@
+.tb-pc-colar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tb-pc-colar p {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.tb-pc-colar textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--borda-campo);
+  border-radius: 10px;
+  outline: none;
+  background: var(--fundo-campo, var(--fundo-elevado));
+  color: var(--texto);
+  font-size: 13.5px;
+  line-height: 1.5;
+  resize: none;
+}
+
+.tb-pc-colar textarea:focus {
+  border-color: var(--borda-foco);
+}
+
+.tb-pc-colar__acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+@media (max-width: 768px) {
+  /* Abaixo de 16 px o iPhone aproxima a tela ao tocar no campo. */
+  .tb-pc-colar textarea {
+    font-size: 16px;
+  }
+}

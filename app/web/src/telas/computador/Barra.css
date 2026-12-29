@@ -1,0 +1,139 @@
+.tb-pc-barra {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  height: 44px;
+  padding: 0 8px 0 10px;
+  border-bottom: 1px solid var(--divisor);
+}
+
+/* Sem lugar para o meio ficar no meio: as abas encostam nos botões e o nome fica com o resto. */
+.tb-pc-barra--curta,
+.tb-pc-barra--minima {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 8px;
+}
+
+.tb-pc-barra__quem {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.tb-pc-barra__textos {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tb-pc-barra__nome,
+.tb-pc-barra__frase {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb-pc-barra__nome {
+  font-size: 13px;
+  font-weight: var(--peso-medio);
+  line-height: 16px;
+}
+
+.tb-pc-barra__frase {
+  color: var(--texto-secundario);
+  font-size: 12px;
+  line-height: 15px;
+}
+
+.tb-pc-barra__gravando {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--vermelho);
+  vertical-align: 1px;
+  animation: esqueleto-pulso 1.6s ease-in-out infinite;
+}
+
+.tb-pc-barra__acoes {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.tb-pc-barra__botao {
+  height: 28px;
+  margin-right: 2px;
+}
+
+.tb-pc-abas {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--raio-pilula);
+  background: var(--fundo-botao-suave);
+}
+
+.tb-pc-abas__aba {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 24px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--raio-pilula);
+  background: transparent;
+  color: var(--texto-secundario);
+  font-size: 12.5px;
+  font-weight: var(--peso-medio);
+  transition:
+    background-color var(--tempo-rapido) var(--curva-padrao),
+    color var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-pc-barra:not(.tb-pc-barra--larga) .tb-pc-abas__aba {
+  padding: 0 8px;
+}
+
+.tb-pc-abas__aba:hover {
+  color: var(--texto);
+}
+
+.tb-pc-abas__aba--ativa {
+  background: var(--fundo-elevado);
+  box-shadow: var(--sombra-xs);
+  color: var(--texto);
+}
+
+:root[data-tema="escuro"] .tb-pc-abas__aba--ativa {
+  background: var(--borda-forte);
+}
+
+.tb-pc-abas__aba:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 1px;
+}
+
+@media (max-width: 768px) {
+  .tb-pc-barra {
+    height: 52px;
+    padding-top: env(safe-area-inset-top);
+    box-sizing: content-box;
+  }
+
+  .tb-pc-abas__aba {
+    min-width: 38px;
+    height: 30px;
+  }
+
+  .tb-pc-barra__acoes .tb-icone-btn {
+    width: 34px !important;
+    height: 34px !important;
+  }
+}

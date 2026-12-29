@@ -1,0 +1,135 @@
+# Aplicativo Android. Roda a pedido ou em etiqueta de versão. O passo a passo da chave está em celular/LEIAME.md.
+name: Aplicativo Android
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    secrets:
+      ANDROID_CHAVE_APELIDO: { required: false }
+      ANDROID_CHAVE_BASE64: { required: false }
+      ANDROID_CHAVE_SENHA: { required: false }
+      ANDROID_CHAVE_SENHA_CHAVE: { required: false }
+
+permissions:
+  contents: read
+
+jobs:
+  montar:
+    name: Testar e montar
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Testar as regras e montar a versão de teste
+        working-directory: celular/android
+        run: ./gradlew --no-daemon testDebugUnitTest assembleDebug
+      # Só existe quando os quatro segredos da chave foram criados.
+      - name: Montar a versão assinada
+        working-directory: celular/android
+        env:
+          CHAVE_BASE64: ${{ secrets.ANDROID_CHAVE_BASE64 }}
+          TIMOBOT_ANDROID_SENHA: ${{ secrets.ANDROID_CHAVE_SENHA }}
+          TIMOBOT_ANDROID_APELIDO: ${{ secrets.ANDROID_CHAVE_APELIDO }}
+          TIMOBOT_ANDROID_SENHA_CHAVE: ${{ secrets.ANDROID_CHAVE_SENHA_CHAVE }}
+        run: |
+          if [ -z "$CHAVE_BASE64" ]; then echo "Sem chave: sai só a versão de teste."; exit 0; fi
+          umask 077
+          chave="$RUNNER_TEMP/timobot.jks"
+          trap 'rm -f "$chave"' EXIT
+          printf '%s' "$CHAVE_BASE64" | base64 -d > "$chave"
+          TIMOBOT_ANDROID_CHAVE="$chave" ./gradlew --no-daemon assembleRelease
+      - name: Separar o .apk
+        run: |
+          versao=$(node -p "require('./app/package.json').version")
+          mkdir -p saida
+          assinado=celular/android/app/build/outputs/apk/release/app-release.apk
+          if [ -f "$assinado" ]; then cp "$assinado" "saida/Timobot-$versao.apk"
+          else cp celular/android/app/build/outputs/apk/debug/app-debug.apk "saida/Timobot-$versao-teste.apk"; fi
+          # A prova usa o mesmo arquivo que vai para as pessoas.
+          cp saida/*.apk prova.apk
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android
+          path: saida/*.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android-prova
+          path: prova.apk
+          if-no-files-found: error
+
+  provar:
+    name: Provar no emulador
+    needs: montar
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PORTA: "18611"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22.24.0
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: android-prova
+      - name: Ligar um Timobot de teste, com uma conta inventada
+        working-directory: app
+        run: |
+          npm ci
+          npx vite build
+          TIMOBOT_DADOS="$RUNNER_TEMP/dados" TIMOBOT_PORTA="$PORTA" TIMOBOT_SIMULADO=1 \
+            nohup node --import tsx servidor/index.ts > "$RUNNER_TEMP/servidor.log" 2>&1 &
+          for _ in $(seq 1 60); do curl -sf "http://127.0.0.1:$PORTA/api/saude" && break; sleep 1; done
+          codigo=$(sed -n 's/.*#codigo=\([^ ]*\).*/\1/p' "$RUNNER_TEMP/servidor.log" | head -1)
+          curl -sf -X POST "http://127.0.0.1:$PORTA/api/configurar" -H 'Content-Type: application/json' \
+            -d "{\"nome\":\"Pessoa de Prova\",\"email\":\"prova@exemplo.test\",\"senha\":\"senha-de-prova-123\",\"codigo\":\"$codigo\"}" -c "$RUNNER_TEMP/conta" > /dev/null
+          curl -sf -X PATCH "http://127.0.0.1:$PORTA/api/conta/comeco" -b "$RUNNER_TEMP/conta" -H 'Content-Type: application/json' -d '{"etapa":"pronto"}' > /dev/null
+      - name: Liberar o KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: bash celular/android/prova.sh prova.apk "$PORTA" "$GITHUB_WORKSPACE/fotos"
+      - name: Registro do servidor
+        if: failure()
+        run: cat "$RUNNER_TEMP/servidor.log" || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: android-fotos
+          path: fotos/
+          if-no-files-found: warn
+
+  # A montagem manual em uma etiqueta pode acrescentar arquivos a uma versão existente.
+  anexar:
+    name: Anexar à versão
+    if: github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/tags/v')
+    needs: [montar, provar]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: android
+          path: apk
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release upload "$GITHUB_REF_NAME" apk/*.apk --clobber

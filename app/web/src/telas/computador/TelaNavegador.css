@@ -1,0 +1,51 @@
+.tb-pc-navegador__barra {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  height: 40px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--divisor);
+}
+
+.tb-pc-navegador__barra input {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  margin-left: 6px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--raio-pilula);
+  background: var(--fundo-botao-suave);
+  color: var(--texto-secundario);
+  font-size: 13px;
+  text-overflow: ellipsis;
+}
+
+.tb-pc-navegador__barra input:not(:read-only):focus {
+  color: var(--texto);
+  outline: 2px solid var(--azul);
+  outline-offset: -1px;
+}
+
+.tb-pc-navegador__vazio {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px;
+  background: var(--fundo-elevado);
+}
+
+.tb-pc-navegador__vazio p {
+  max-width: 300px;
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}

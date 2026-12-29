@@ -1,0 +1,352 @@
+.tb-email-secao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+  padding-top: var(--esp-5);
+  border-top: 1px solid var(--divisor);
+}
+
+.tb-email-secao__topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--esp-4);
+}
+
+.tb-email-secao__topo h3 {
+  margin: 0 0 var(--esp-1);
+  font-size: 15.5px;
+  font-weight: var(--peso-forte);
+  color: var(--texto);
+}
+
+.tb-email-secao__topo p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--texto-secundario);
+}
+
+.tb-email-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--raio-md);
+  background: var(--fundo-lateral);
+  border: 1px solid var(--borda);
+  color: var(--texto);
+  flex: none;
+}
+
+.tb-email-vazio {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--esp-3);
+  padding: var(--esp-4);
+  border-radius: var(--raio-lg);
+  border: 1px solid var(--borda);
+  background: var(--fundo-elevado);
+}
+
+.tb-email-vazio strong {
+  display: block;
+  font-size: 14px;
+  font-weight: var(--peso-forte);
+  margin-bottom: 2px;
+}
+
+.tb-email-vazio p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.48;
+  color: var(--texto-secundario);
+}
+
+.tb-email-esqueleto {
+  height: 92px;
+  border-radius: var(--raio-lg);
+  background: var(--fundo-esqueleto);
+  animation: esqueleto-pulso 1.4s ease-in-out infinite;
+}
+
+.tb-email-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+}
+
+.tb-email-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.tb-email-card__cabeca {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  padding: var(--esp-4);
+  flex-wrap: wrap;
+}
+
+.tb-email-card__id {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.tb-email-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.tb-email-card__titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.tb-email-card__titulo strong {
+  font-size: 14px;
+  font-weight: var(--peso-forte);
+  overflow-wrap: anywhere;
+}
+
+.tb-email-card__sub {
+  font-size: 12.5px;
+  color: var(--texto-secundario);
+  font-family: var(--fonte-mono);
+  overflow-wrap: anywhere;
+}
+
+.tb-email-card__acoes {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  flex-wrap: wrap;
+}
+
+.tb-email-card__alerta {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--esp-2);
+  padding: var(--esp-3) var(--esp-4);
+  background: var(--vermelho-suave);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--texto);
+}
+
+.tb-email-card__alerta svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--vermelho);
+}
+
+.tb-email-card__retorno {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  padding: var(--esp-2) var(--esp-4);
+  font-size: 13px;
+}
+
+.tb-email-card__retorno--ok {
+  background: var(--verde-suave);
+  color: var(--texto);
+}
+
+.tb-email-card__retorno--ok svg {
+  color: var(--verde);
+  flex: none;
+}
+
+.tb-email-card__retorno--erro {
+  background: var(--vermelho-suave);
+  color: var(--texto);
+}
+
+.tb-email-card__retorno--erro svg {
+  color: var(--vermelho);
+  flex: none;
+}
+
+.tb-email-card__rotinas {
+  display: flex;
+  align-items: baseline;
+  gap: var(--esp-2);
+  flex-wrap: wrap;
+  padding: var(--esp-3) var(--esp-4);
+  border-top: 1px solid var(--divisor);
+  font-size: 12.5px;
+}
+
+.tb-email-card__rotinas-rotulo {
+  color: var(--texto-secundario);
+}
+
+.tb-email-card__rotinas-lista {
+  color: var(--texto);
+  font-weight: var(--peso-medio);
+  overflow-wrap: anywhere;
+}
+
+/* Formulário de conta */
+.tb-email-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+}
+
+.tb-email-form--compacto {
+  gap: var(--esp-3);
+  padding: var(--esp-4);
+  border-radius: var(--raio-md);
+  border: 1px solid var(--borda);
+  background: var(--fundo-elevado);
+}
+
+.tb-email-form__cabeca {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--esp-3);
+}
+
+.tb-email-form__cabeca h3 {
+  margin: 0 0 2px;
+  font-size: 15.5px;
+  font-weight: var(--peso-forte);
+}
+
+.tb-email-form__cabeca p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--texto-secundario);
+}
+
+.tb-email-ajuda {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-1);
+  padding: var(--esp-3);
+  border-radius: var(--raio-md);
+  background: var(--fundo-lateral);
+  font-size: 13px;
+}
+
+.tb-email-ajuda__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-2);
+  flex-wrap: wrap;
+}
+
+.tb-email-ajuda p {
+  margin: 0;
+  color: var(--texto-secundario);
+  line-height: 1.45;
+}
+
+.tb-email-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--azul);
+  font-weight: var(--peso-medio);
+  text-decoration: none;
+}
+
+.tb-email-link:hover {
+  text-decoration: underline;
+}
+
+.tb-email-aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--esp-2);
+  padding: var(--esp-3);
+  border-radius: var(--raio-md);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.tb-email-aviso--ambar {
+  background: var(--ambar-suave);
+  color: var(--texto);
+}
+
+.tb-email-aviso--ambar svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--ambar);
+}
+
+.tb-email-aviso p {
+  margin: 2px 0 0;
+  color: var(--texto-secundario);
+}
+
+.tb-email-avancado-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--texto-secundario);
+  font-size: 12.5px;
+  font-weight: var(--peso-medio);
+}
+
+.tb-email-avancado-btn:hover {
+  color: var(--texto);
+}
+
+.tb-email-avancado {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+  padding: var(--esp-3);
+  border-radius: var(--raio-md);
+  border: 1px solid var(--borda);
+  background: var(--fundo-lateral);
+}
+
+.tb-email-avancado__linha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 110px;
+  gap: var(--esp-3);
+}
+
+@media (max-width: 640px) {
+  .tb-email-secao__topo {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tb-email-card__acoes {
+    width: 100%;
+  }
+
+  .tb-email-avancado__linha {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-email-esqueleto {
+    animation: none;
+  }
+}

@@ -1,0 +1,231 @@
+.tb-anexos {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.tb-markdown:empty + .tb-anexos,
+.tb-anexos:first-child {
+  margin-top: 0;
+}
+
+.tb-anexos__imagens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tb-anexos__imagem {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(128, 128, 128, 0.16);
+  cursor: zoom-in;
+}
+
+.tb-anexos__imagem img {
+  display: block;
+  max-width: min(320px, 100%);
+  max-height: 240px;
+  object-fit: cover;
+}
+
+/* Várias imagens dividem a largura do balão em quadrados iguais, sem sobra do lado. */
+.tb-anexos__imagens--varias {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 504px;
+}
+
+.tb-anexos__imagens--duas {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 336px;
+}
+
+.tb-anexos__imagens--varias .tb-anexos__imagem img {
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  aspect-ratio: 1;
+}
+
+.tb-anexos__imagem:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 2px;
+}
+
+.tb-anexos__arquivo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* No celular o balão é mais estreito que 320px: a ficha para na largura dele e o nome ganha reticências. */
+  max-width: min(320px, 100%);
+  padding: 7px 11px;
+  border-radius: 11px;
+  background: rgba(128, 128, 128, 0.18);
+  color: inherit;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+button.tb-anexos__arquivo {
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tb-anexos__arquivo:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 2px;
+}
+
+.tb-anexos__arquivo:hover {
+  background: rgba(128, 128, 128, 0.28);
+}
+
+.tb-anexos__arquivo svg {
+  flex: none;
+}
+
+.tb-anexos__nome {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb-anexos__tamanho {
+  flex: none;
+  opacity: 0.65;
+  font-size: 12px;
+}
+
+/* Imagem aberta em tela cheia */
+.tb-ampliada__fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(0, 0, 0, 0.82);
+  animation: surgir-opacidade var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-ampliada {
+  position: fixed;
+  inset: 0;
+  z-index: 91;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 24px 24px;
+  outline: none;
+  cursor: zoom-out;
+}
+
+.tb-ampliada > img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 10px;
+  cursor: default;
+}
+
+.tb-ampliada__acoes {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  display: flex;
+  gap: 6px;
+  cursor: default;
+}
+
+.tb-ampliada__acoes > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.tb-ampliada__acoes > *:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+/* Documento anexado, aberto por cima da conversa */
+.tb-anexo-visor {
+  position: fixed;
+  inset: var(--esp-6);
+  z-index: 91;
+  display: flex;
+  flex-direction: column;
+  max-width: 1120px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--fundo-elevado);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-lg);
+  box-shadow: var(--sombra-lg);
+  outline: none;
+}
+
+.tb-anexo-visor__topo {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-1);
+  padding: var(--esp-2) var(--esp-2) var(--esp-2) var(--esp-4);
+  border-bottom: 1px solid var(--divisor);
+}
+
+.tb-anexo-visor__nome {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: var(--peso-medio);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb-anexo-visor__topo > a,
+.tb-anexo-visor__topo > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: var(--raio-sm);
+  background: transparent;
+  color: var(--texto);
+}
+
+.tb-anexo-visor__topo > a:hover,
+.tb-anexo-visor__topo > button:hover {
+  background: var(--fundo-hover);
+}
+
+.tb-anexo-visor__corpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.tb-anexo-visor__corpo > * {
+  flex: 1;
+  min-height: 0;
+}
+
+@media (max-width: 600px) {
+  .tb-anexo-visor {
+    inset: 0;
+    border: 0;
+    border-radius: 0;
+  }
+}

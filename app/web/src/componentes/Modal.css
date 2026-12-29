@@ -1,0 +1,63 @@
+.tb-modal__fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--fundo-backdrop);
+  animation: surgir-opacidade var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-modal__caixa {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 61;
+  transform: translate(-50%, -50%);
+  max-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-modal);
+  box-shadow: var(--sombra-lg);
+  padding: 24px;
+  overflow: hidden;
+  outline: none;
+  animation: modal-entrar var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-modal__caixa--sem-padding {
+  padding: 0;
+}
+
+.tb-modal__caixa--topo {
+  top: min(88px, 10vh);
+  transform: translate(-50%, 0);
+  animation: surgir-opacidade var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-modal__cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex: none;
+}
+
+.tb-modal__titulo {
+  margin: 0;
+  font-size: 16px;
+  font-weight: var(--peso-forte);
+  color: var(--texto);
+}
+
+.tb-modal__descricao {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--texto-secundario);
+}
+
+.tb-modal__fechar {
+  margin-left: auto;
+  color: var(--texto-secundario);
+}

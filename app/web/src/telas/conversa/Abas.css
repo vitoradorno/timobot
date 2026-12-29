@@ -1,0 +1,235 @@
+/* A faixa flutua sob o topo. As larguras casam com MEDIDAS_DA_FAIXA e não dependem do título. */
+.tb-abas {
+  position: absolute;
+  inset: 54px 0 auto 0;
+  z-index: 19;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+.tb-abas__faixa {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--esp-1);
+  width: min(var(--largura-coluna), 100%);
+  min-width: 0;
+}
+
+.tb-abas__lista {
+  display: flex;
+  justify-content: center;
+  gap: var(--esp-1);
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.tb-aba,
+.tb-abas__mais {
+  height: 30px;
+  border-radius: var(--raio-pilula);
+  color: var(--texto-secundario);
+  font-size: 13px;
+  pointer-events: auto;
+  transition:
+    background-color var(--tempo-rapido) var(--curva-padrao),
+    color var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-aba {
+  display: flex;
+  align-items: center;
+  flex: 0 1 168px;
+  width: 168px;
+  min-width: 0;
+}
+
+.tb-aba--principal {
+  flex: none;
+  width: 104px;
+}
+
+.tb-aba:hover,
+.tb-abas__mais:hover {
+  background: var(--fundo-hover);
+  color: var(--texto);
+}
+
+.tb-aba--aberta,
+.tb-aba--aberta:hover {
+  background: var(--fundo-ativo);
+  color: var(--texto);
+  font-weight: var(--peso-medio);
+}
+
+.tb-aba__botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 12px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.tb-aba--aberta .tb-aba__botao {
+  padding-right: 4px;
+}
+
+.tb-aba__titulo {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb-aba__pin,
+.tb-sinal {
+  flex: none;
+}
+
+.tb-aba__opcoes {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-right: 3px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--texto-secundario);
+}
+
+.tb-aba__opcoes:hover,
+.tb-aba__opcoes[data-state="open"] {
+  background: var(--fundo-hover);
+  color: var(--texto);
+}
+
+.tb-abas__mais {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: none;
+  width: 76px;
+  border: 0;
+  background: transparent;
+}
+
+.tb-sinal {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.tb-sinal--nao-lida {
+  background: var(--azul);
+}
+
+.tb-sinal--esperando {
+  background: var(--ambar);
+}
+
+.tb-sinal--trabalhando {
+  width: 10px;
+  height: 10px;
+  border: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-top-color: currentColor;
+  animation: tb-sinal-girar 0.9s linear infinite;
+}
+
+@keyframes tb-sinal-girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tb-sinal-vaga {
+  display: inline-flex;
+  justify-content: center;
+  width: 14px;
+}
+
+.tb-abas__situacao {
+  color: var(--texto-terciario);
+  font-size: 12px;
+}
+
+.tb-nome-conversa {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 12px;
+  border: 1px solid var(--azul);
+  border-radius: var(--raio-pilula);
+  background: var(--fundo-elevado);
+  color: var(--texto);
+  font: inherit;
+  outline: none;
+}
+
+/* Muitas conversas, ou títulos de 120 letras: o menu rola e corta, sem tomar a tela. */
+.tb-abas__menu-topo {
+  padding: 2px 8px;
+  color: var(--texto-terciario);
+  font-size: 12px;
+}
+
+.tb-menu__conteudo:has(.tb-abas__menu-topo) {
+  max-height: min(420px, var(--radix-dropdown-menu-content-available-height));
+  overflow-y: auto;
+}
+
+.tb-menu__conteudo:has(.tb-abas__menu-topo) .tb-menu__rotulo {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Com a faixa, a conversa começa mais embaixo. */
+.tb-conversa--com-abas .tb-conversa__lista {
+  padding-top: 94px;
+}
+
+.tb-conversa--com-abas .tb-conversa__fade-topo {
+  height: 98px;
+  background: linear-gradient(180deg, var(--fundo) 80%, transparent 100%);
+}
+
+@media (min-width: 769px) {
+  /* Os avisos flutuantes descem para não taparem as abas. */
+  body:has(.tb-conversa--com-abas) .tb-notificacoes {
+    top: calc(var(--altura-topo) + 28px);
+  }
+}
+
+@media (max-width: 768px) {
+  .tb-abas {
+    display: none;
+  }
+
+  /* O título da conversa precisa do espaço que sobra: a cápsula deixa de ficar no centro exato. */
+  .tb-conversa--com-abas .tb-conversa__topo {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .tb-conversa--com-abas .tb-conversa__lista {
+    padding-top: 60px;
+  }
+
+  .tb-conversa--com-abas .tb-conversa__fade-topo {
+    height: 68px;
+  }
+}

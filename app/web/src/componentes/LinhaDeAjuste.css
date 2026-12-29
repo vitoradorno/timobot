@@ -1,0 +1,77 @@
+.tb-ajuste {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 11px 13px;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  text-align: left;
+}
+
+.tb-ajuste--clicavel {
+  transition: background-color var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-ajuste--clicavel:hover {
+  background: var(--fundo-hover);
+}
+
+.tb-ajuste__esquerda {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.tb-ajuste__icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--texto-secundario);
+  flex: none;
+}
+
+.tb-ajuste__textos {
+  min-width: 0;
+  /* E-mail e endereço não têm espaço para quebrar: sem isto, passam por cima dos botões. */
+  overflow-wrap: anywhere;
+}
+
+.tb-ajuste__titulo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 14.5px;
+  color: var(--texto);
+  line-height: 1.35;
+}
+
+.tb-ajuste__teclas {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.tb-ajuste__descricao {
+  margin-top: 1px;
+  font-size: 13.5px;
+  color: var(--texto-secundario);
+  line-height: 1.4;
+}
+
+.tb-ajuste__aviso {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--ambar);
+}
+
+.tb-ajuste__controle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}

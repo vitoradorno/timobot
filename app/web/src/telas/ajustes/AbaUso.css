@@ -1,0 +1,194 @@
+.tb-uso__cartao.tb-cartao {
+  /* a dica do gráfico passa por cima da borda */
+  overflow: visible;
+  padding: 16px;
+}
+
+.tb-uso--velho {
+  opacity: 0.55;
+  transition: opacity var(--tempo-rapido) var(--curva-padrao) 200ms;
+}
+
+.tb-uso__numeros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px 24px;
+}
+
+.tb-uso__numeros > div {
+  min-width: 0;
+}
+
+.tb-uso__numeros span {
+  display: block;
+  color: var(--texto-secundario);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.tb-uso__numeros strong {
+  display: block;
+  margin: 2px 0;
+  font-size: 24px;
+  font-weight: var(--peso-forte);
+  letter-spacing: var(--aperto-titulo);
+  line-height: 30px;
+}
+
+.tb-uso__legenda {
+  margin: 20px 0 0;
+  color: var(--texto-secundario);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.tb-uso__formas {
+  overflow-x: auto;
+  padding: 0 2px;
+}
+
+.tb-uso__formas .tb-segmentado__item {
+  white-space: nowrap;
+}
+
+.tb-uso__tabela table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.tb-uso__tabela th,
+.tb-uso__tabela td {
+  padding: 8px 16px;
+  font-size: 13.5px;
+  font-weight: 400;
+  text-align: left;
+}
+
+.tb-uso__tabela thead th {
+  color: var(--texto-secundario);
+  font-size: 12.5px;
+}
+
+.tb-uso__tabela tr > :nth-child(n + 2) {
+  width: 104px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.tb-uso__tabela tr > :nth-child(3) {
+  width: 120px;
+}
+
+.tb-uso__tabela tbody tr {
+  height: 48px;
+  border-top: 1px solid var(--divisor);
+}
+
+.tb-uso__quem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tb-uso__nome {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.tb-uso__nome > span:first-child {
+  overflow: hidden;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb-uso__trilho {
+  display: flex;
+  gap: 2px;
+  height: 4px;
+}
+
+.tb-uso__trilho i {
+  flex-basis: 0;
+  min-width: 2px;
+  border-radius: 2px;
+}
+
+.tb-uso__aviso.tb-cartao {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 240px;
+  padding: 24px;
+  text-align: center;
+}
+
+.tb-uso__aviso strong {
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: var(--peso-forte);
+}
+
+.tb-uso__aviso span + strong + span {
+  margin-top: 2px;
+  color: var(--texto-secundario);
+  font-size: 13.5px;
+}
+
+.tb-uso__aviso .tb-botao {
+  margin-top: 16px;
+}
+
+.tb-uso__esqueleto i {
+  display: block;
+  border-radius: var(--raio-xs);
+  background: var(--fundo-esqueleto);
+  animation: esqueleto-pulso 1.4s ease-in-out infinite;
+}
+
+.tb-uso__resta {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  height: 32px;
+  margin-left: 6px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--texto-secundario);
+  font-size: 13.5px;
+  transition:
+    background-color var(--tempo-rapido) var(--curva-padrao),
+    color var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-uso__resta:hover {
+  background: var(--fundo-hover);
+  color: var(--texto);
+}
+
+@media (max-width: 720px) {
+  .tb-uso__tabela th,
+  .tb-uso__tabela td {
+    padding: 8px 12px;
+  }
+
+  .tb-uso__tabela tr > :nth-child(n + 2) {
+    width: 72px;
+  }
+
+  .tb-uso__tabela tr > :nth-child(3) {
+    width: 88px;
+  }
+
+  .tb-uso__resta {
+    height: 40px;
+  }
+}

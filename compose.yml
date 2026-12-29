@@ -1,0 +1,81 @@
+# O Timobot em Docker, com a imagem já publicada: não precisa de pacote nem de código ao lado.
+# Passo a passo em instalar/LEIAME.md, "Com Docker". Para montar a partir de um pacote na mão, sem a imagem
+# publicada, use instalar/servidor/docker-compose.yml.
+#
+#   docker compose up -d                      só nesta máquina, em http://localhost:8466
+#   docker compose pull && docker compose up -d      atualizar
+#
+# Com domínio e HTTPS automático, ponha no arquivo .env ao lado:
+#   TIMOBOT_ENDERECO=https://bots.suaempresa.com.br
+#   COMPOSE_PROFILES=dominio
+name: timobot
+
+services:
+  timobot:
+    image: ${TIMOBOT_IMAGEM:?diga no .env a imagem publicada, como ghcr.io/dono/timobot:latest}
+    restart: unless-stopped
+    environment:
+      TIMOBOT_ENDERECO: ${TIMOBOT_ENDERECO:-http://localhost:${TIMOBOT_PORTA:-8466}}
+      # Só o Caddy conta de onde a pessoa vem. Sem isto, todo mundo pareceria o mesmo endereço.
+      TIMOBOT_PROXY: 172.31.85.250
+      TIMOBOT_COMPUTADOR: navegador
+    # Só a própria máquina alcança esta porta. De fora, entra pelo Caddy.
+    ports:
+      - "127.0.0.1:${TIMOBOT_PORTA:-8466}:8466"
+    volumes:
+      - dados:/dados
+    networks: [frente]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8466/api/saude').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges]
+    init: true
+    shm_size: 512m
+    mem_limit: ${TIMOBOT_MEMORIA:-3g}
+    pids_limit: 1024
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: "3" }
+
+  caddy:
+    profiles: [dominio]
+    image: caddy:2
+    restart: unless-stopped
+    command: ["caddy", "reverse-proxy", "--from", "${TIMOBOT_ENDERECO:-http://localhost}", "--to", "timobot:8466"]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy_dados:/data
+      - caddy_config:/config
+    networks:
+      frente:
+        ipv4_address: 172.31.85.250
+    depends_on:
+      timobot:
+        condition: service_healthy
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: [no-new-privileges]
+    mem_limit: 256m
+    pids_limit: 200
+    logging:
+      driver: json-file
+      options: { max-size: 1m, max-file: "2" }
+
+networks:
+  # Se esta faixa já existir na máquina, troque aqui e em TIMOBOT_PROXY.
+  frente:
+    ipam:
+      config:
+        - subnet: 172.31.85.0/24
+
+volumes:
+  dados:
+  caddy_dados:
+  caddy_config:

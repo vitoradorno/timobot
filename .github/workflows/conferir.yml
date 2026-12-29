@@ -1,0 +1,40 @@
+# A cada envio: tipos, testes e pacote. Nada é publicado.
+name: Conferir
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: conferir-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  conferir:
+    name: Tipos, testes e pacote
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22.24.0
+      - name: Instalar as dependências
+        working-directory: app
+        run: npm ci
+      - name: Tipos
+        working-directory: app
+        run: npx tsc --noEmit -p .
+      - name: Testes
+        working-directory: app
+        run: npm run teste
+      - name: Pacote
+        working-directory: app
+        run: node ferramentas/pacote.mjs --destino "$RUNNER_TEMP/pacote"

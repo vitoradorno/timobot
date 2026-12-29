@@ -1,0 +1,68 @@
+.tb-falta {
+  flex: none;
+  margin-top: 8px;
+  padding: 10px 6px 6px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-lg);
+  background: var(--fundo-elevado);
+}
+
+.tb-falta header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 4px 10px;
+}
+
+.tb-falta strong {
+  font-size: 14px;
+  font-weight: var(--peso-forte);
+}
+
+.tb-falta ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tb-falta button {
+  border: 0;
+  background: transparent;
+  color: var(--texto);
+}
+
+.tb-falta li button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  padding: 0 8px 0 10px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  text-align: left;
+  transition: background-color var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-falta li button:hover {
+  background: var(--fundo-hover);
+}
+
+.tb-falta svg {
+  flex: none;
+  color: var(--texto-secundario);
+}
+
+.tb-falta .tb-falta__fechar {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.tb-falta .tb-falta__fechar:hover {
+  background: var(--fundo-hover);
+}

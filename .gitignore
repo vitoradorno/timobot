@@ -1,0 +1,5 @@
+# O pacote pronto para instalar (28 MB): sai de `npm run pacote`, dentro de app/
+pacotes/
+# Estudos e planos de trabalho: ficam só na máquina
+docs/interno/
+.DS_Store

@@ -1,0 +1,80 @@
+.tb-grafico {
+  position: relative;
+  width: 100%;
+  border-radius: var(--raio-xs);
+  touch-action: pan-y;
+}
+
+.tb-grafico svg {
+  display: block;
+}
+
+.tb-grafico text {
+  fill: var(--texto-secundario);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tb-grafico .tb-grafico__maior {
+  fill: var(--texto);
+  font-weight: var(--peso-medio);
+}
+
+.tb-grafico__linha {
+  stroke: var(--divisor);
+}
+
+.tb-grafico__chao {
+  stroke: var(--borda-forte);
+}
+
+.tb-grafico__coluna {
+  fill: var(--fundo-hover);
+}
+
+/* O que já está pago fica em cinza; a cor é para o que sai do bolso. */
+.tb-grafico__plano {
+  fill: var(--texto-terciario);
+}
+
+.tb-grafico__chave {
+  fill: var(--azul);
+}
+
+.tb-grafico__dica {
+  position: absolute;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: var(--fundo-elevado);
+  box-shadow: var(--sombra-md);
+  font-size: 12.5px;
+  line-height: 18px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tb-grafico__dica strong {
+  font-weight: var(--peso-forte);
+}
+
+.tb-uso__cor {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 3px;
+}
+
+.tb-uso__cor--plano {
+  background: var(--texto-terciario);
+}
+
+.tb-uso__cor--chave {
+  background: var(--azul);
+}

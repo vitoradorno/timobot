@@ -1,0 +1,114 @@
+# Aplicativo de computador. Só roda a pedido ou em etiqueta de versão: minuto de Windows e de Mac custa caro.
+name: Aplicativo de computador
+
+on:
+  workflow_dispatch:
+    inputs:
+      outras:
+        description: Montar também Windows ARM, Mac Intel e Linux ARM
+        type: boolean
+        default: false
+  workflow_call:
+    secrets:
+      APPLE_APP_SPECIFIC_PASSWORD: { required: false }
+      APPLE_ID: { required: false }
+      APPLE_TEAM_ID: { required: false }
+      MAC_CSC_KEY_PASSWORD: { required: false }
+      MAC_CSC_LINK: { required: false }
+      WIN_CSC_KEY_PASSWORD: { required: false }
+      WIN_CSC_LINK: { required: false }
+    inputs:
+      outras: { type: boolean, default: false }
+
+permissions:
+  contents: read
+
+jobs:
+  montar:
+    name: ${{ matrix.nome }}
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include: >-
+          ${{ fromJSON(inputs.outras
+          && '[{"nome":"windows-x64","maquina":"windows-latest","arq":"x64"},{"nome":"mac-arm64","maquina":"macos-latest","arq":"arm64"},{"nome":"linux-x64","maquina":"ubuntu-latest","arq":"x64"},{"nome":"windows-arm64","maquina":"windows-11-arm","arq":"arm64"},{"nome":"mac-x64","maquina":"macos-15-intel","arq":"x64"},{"nome":"linux-arm64","maquina":"ubuntu-24.04-arm","arq":"arm64"}]'
+          || '[{"nome":"windows-x64","maquina":"windows-latest","arq":"x64"},{"nome":"mac-arm64","maquina":"macos-latest","arq":"arm64"},{"nome":"linux-x64","maquina":"ubuntu-latest","arq":"x64"}]') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22.24.0
+      - name: Tela virtual (Linux)
+        if: runner.os == 'Linux'
+        run: command -v xvfb-run || (sudo apt-get update && sudo apt-get install -y xvfb)
+      - name: Instalar o que a montagem usa
+        shell: bash
+        run: (cd app && npm ci) && (cd desktop && npm ci)
+      - name: Testar as regras
+        working-directory: desktop
+        run: npm test
+      - name: Preparar (tela, servidor e Node oficial)
+        working-directory: desktop
+        env:
+          # O aplicativo sabe de onde vêm as versões novas.
+          TIMOBOT_REPOSITORIO: ${{ github.repository }}
+        run: node preparar.mjs --arquitetura ${{ matrix.arq }}
+      - name: Montar os instaladores
+        working-directory: desktop
+        shell: bash
+        env:
+          TIMOBOT_ATUALIZACAO: ${{ vars.TIMOBOT_ATUALIZACAO }}
+          CSC_LINK: ${{ runner.os == 'macOS' && secrets.MAC_CSC_LINK || '' }}
+          CSC_KEY_PASSWORD: ${{ runner.os == 'macOS' && secrets.MAC_CSC_KEY_PASSWORD || '' }}
+          APPLE_ID: ${{ runner.os == 'macOS' && secrets.APPLE_ID || '' }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ runner.os == 'macOS' && secrets.APPLE_APP_SPECIFIC_PASSWORD || '' }}
+          APPLE_TEAM_ID: ${{ runner.os == 'macOS' && secrets.APPLE_TEAM_ID || '' }}
+          WIN_CSC_LINK: ${{ runner.os == 'Windows' && secrets.WIN_CSC_LINK || '' }}
+          WIN_CSC_KEY_PASSWORD: ${{ runner.os == 'Windows' && secrets.WIN_CSC_KEY_PASSWORD || '' }}
+        run: |
+          # O montador espera que uma chave ausente não exista no ambiente.
+          for v in CSC_LINK CSC_KEY_PASSWORD APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID WIN_CSC_LINK WIN_CSC_KEY_PASSWORD; do
+            if [ -z "${!v}" ]; then unset "$v"; fi
+          done
+          npx electron-builder --config construcao.cjs --publish never --${{ matrix.arq }}
+      - name: Provar o programa montado
+        working-directory: desktop
+        run: node provar.mjs --fotos prova
+      - name: Guardar as fotos da prova
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: prova-${{ matrix.nome }}
+          path: desktop/prova/
+          if-no-files-found: warn
+      - name: Guardar os instaladores
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: instalador-${{ matrix.nome }}
+          path: |
+            desktop/dist/Timobot-*
+            desktop/dist/latest*.yml
+          if-no-files-found: error
+
+  # A montagem manual em uma etiqueta pode acrescentar arquivos a uma versão existente.
+  anexar:
+    name: Anexar à versão
+    if: github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/tags/v')
+    needs: montar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          pattern: instalador-*
+          path: instaladores
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release upload "$GITHUB_REF_NAME" instaladores/* --clobber

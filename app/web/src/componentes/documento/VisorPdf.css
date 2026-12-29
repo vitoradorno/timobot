@@ -1,0 +1,179 @@
+/* Regras de .textLayer adaptadas de OpenMausBot / pdf.js (Apache-2.0): src/components/file-viewers/pdf-viewer.css. */
+
+.tb-pdf {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: var(--fundo-lateral);
+  color: var(--texto);
+}
+
+.tb-pdf--estado {
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-4);
+  padding: var(--esp-8);
+  text-align: center;
+}
+
+.tb-pdf__mensagem {
+  margin: 0;
+  max-width: 380px;
+  font-size: 14px;
+  color: var(--texto-secundario);
+}
+
+.tb-pdf__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  height: 42px;
+  padding: 0 var(--esp-4);
+  border-bottom: 1px solid var(--borda);
+  background: var(--fundo-elevado);
+  flex-shrink: 0;
+}
+
+.tb-pdf__ir,
+.tb-pdf__zoom {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  font-size: 13px;
+  color: var(--texto-secundario);
+}
+
+.tb-pdf__rotulo {
+  color: var(--texto-terciario);
+}
+
+.tb-pdf__campo {
+  width: 44px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: var(--raio-xs);
+  border: 1px solid var(--borda-campo);
+  background: var(--fundo-campo);
+  color: var(--texto);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.tb-pdf__total {
+  font-variant-numeric: tabular-nums;
+}
+
+.tb-pdf__zoom-valor {
+  min-width: 48px;
+  height: 28px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--raio-xs);
+  background: transparent;
+  color: var(--texto);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tb-pdf__zoom-valor:hover {
+  background: var(--fundo-hover);
+}
+
+.tb-pdf__area {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--esp-4);
+}
+
+.tb-pdf__carregando {
+  display: flex;
+  justify-content: center;
+}
+
+.tb-pdf__esqueleto-folha {
+  border-radius: var(--raio-sm);
+  background: var(--fundo-esqueleto);
+  animation: esqueleto-pulso 1.4s ease-in-out infinite;
+}
+
+.tb-pdf__lista {
+  position: relative;
+  margin: 0 auto;
+}
+
+.tb-pdf__slot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.tb-pdf__pagina {
+  position: relative;
+  background: #ffffff;
+  border-radius: 4px;
+  box-shadow: var(--sombra-sm);
+  overflow: hidden;
+}
+
+.tb-pdf__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+[data-pdf-viewer] .textLayer {
+  position: absolute;
+  text-align: initial;
+  inset: 0;
+  overflow: clip;
+  opacity: 1;
+  line-height: 1;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  z-index: 1;
+}
+
+[data-pdf-viewer] .textLayer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+
+[data-pdf-viewer] .textLayer ::selection {
+  background: rgba(1, 110, 228, 0.28);
+}
+
+@media (max-width: 640px) {
+  .tb-pdf__barra {
+    height: 48px;
+    padding: 0 var(--esp-2);
+  }
+  .tb-pdf__barra .tb-icone-btn {
+    min-width: 40px;
+    min-height: 40px;
+  }
+  .tb-pdf__campo {
+    height: 36px;
+    width: 48px;
+  }
+  .tb-pdf__zoom-valor {
+    min-height: 36px;
+  }
+  .tb-pdf__rotulo {
+    display: none;
+  }
+  .tb-pdf__area {
+    padding: var(--esp-2);
+  }
+}

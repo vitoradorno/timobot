@@ -1,0 +1,9 @@
+# O certificado sai e se renova sozinho. O domínio vem do .env.
+{
+	admin off
+}
+
+{$TIMOBOT_DOMINIO} {
+	encode zstd gzip
+	reverse_proxy timobot:8466
+}

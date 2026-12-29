@@ -1,0 +1,24 @@
+.tb-avatar-grupo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--texto-secundario);
+}
+
+.tb-avatar-grupo__membro {
+  position: absolute;
+  display: inline-flex;
+  border-radius: 50%;
+}
+
+.tb-avatar-grupo__membro:first-child {
+  top: 0;
+  left: 0;
+}
+
+.tb-avatar-grupo__membro:nth-child(2) {
+  right: 0;
+  bottom: 0;
+}

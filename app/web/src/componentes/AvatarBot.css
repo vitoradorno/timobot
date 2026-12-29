@@ -1,0 +1,30 @@
+.tb-avatar-bot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.tb-avatar-bot__selo {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--laranja);
+  border: 2px solid var(--fundo-lateral);
+}
+
+.tb-avatar-bot__nao-lida {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--azul);
+  border: 2px solid var(--fundo-lateral);
+}

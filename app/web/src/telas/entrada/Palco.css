@@ -1,0 +1,340 @@
+.tb-palco {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* A turma na borda de baixo da janela inteira. */
+.tb-palco--janela {
+  position: fixed;
+  inset: auto 0 0;
+  height: min(46vh, 400px);
+}
+
+/* Teclado do celular aberto: a janela encolhe e o formulário fica com o espaço todo. */
+@media (max-height: 480px) {
+  .tb-palco--janela {
+    display: none;
+  }
+}
+
+.tb-palco--painel {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--raio-modal);
+  background: var(--fundo-palco);
+}
+
+.tb-palco__lugar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  transition: transform var(--tempo-mola) var(--mola);
+}
+
+.tb-palco__lugar--saindo {
+  transition: transform 340ms cubic-bezier(0.5, 0, 0.75, 0);
+}
+
+.tb-palco__pulo {
+  transform-origin: 50% 100%;
+  animation: palco-pulo 780ms both;
+}
+
+@keyframes palco-pulo {
+  0%,
+  100% {
+    transform: none;
+  }
+  14% {
+    transform: scale(1.09, 0.88);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  46% {
+    transform: translateY(-34%) scale(0.96, 1.06);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3);
+  }
+  72% {
+    transform: scale(1.08, 0.9);
+  }
+  86% {
+    transform: translateY(-3%) scale(0.99, 1.02);
+  }
+}
+
+/* Nome em cima da cabeça */
+.tb-palco__nome {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  width: 0;
+  transition: transform var(--tempo-mola) var(--mola);
+}
+
+.tb-palco__nome > span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 4px 11px 5px;
+  border-radius: var(--raio-pilula);
+  background: var(--fundo-elevado);
+  box-shadow: var(--sombra-pilula);
+  color: var(--texto);
+  font-size: 13px;
+  font-weight: var(--peso-medio);
+  line-height: 1.35;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-50%) translateY(10px) scale(0.9);
+  transition:
+    opacity var(--tempo-medio) var(--curva-padrao),
+    transform var(--tempo-mola-suave) var(--mola-suave);
+}
+
+.tb-palco__nome--dentro > span {
+  opacity: 1;
+  transform: translateX(-50%);
+  transition-delay: 260ms;
+}
+
+/* Balão de quem fala */
+.tb-palco__fala {
+  position: absolute;
+  z-index: 21;
+  max-width: min(320px, 74%);
+  padding: 10px 16px 11px;
+  border-radius: 20px 20px 20px 6px;
+  background: var(--fundo-elevado);
+  box-shadow: var(--sombra-pilula);
+  color: var(--texto);
+  font-size: 16px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  opacity: 0;
+  transform: translateX(-12%) translateY(8px) scale(0.92);
+  transform-origin: 12% 100%;
+  transition:
+    opacity var(--tempo-rapido) var(--curva-padrao),
+    transform var(--tempo-rapido) var(--curva-padrao),
+    left var(--tempo-mola) var(--mola),
+    bottom var(--tempo-mola) var(--mola);
+}
+
+.tb-palco__fala--dentro {
+  opacity: 1;
+  transform: translateX(-12%);
+  transition:
+    opacity var(--tempo-medio) var(--curva-padrao),
+    transform var(--tempo-mola-suave) var(--mola-suave),
+    left var(--tempo-mola) var(--mola),
+    bottom var(--tempo-mola) var(--mola);
+}
+
+:root[data-tema="escuro"] .tb-palco__nome > span,
+:root[data-tema="escuro"] .tb-palco__fala {
+  background: var(--fundo-ativo);
+}
+
+/* Dormindo */
+.tb-palco__sono {
+  position: absolute;
+  z-index: 22;
+  color: var(--texto-terciario);
+  font-weight: var(--peso-forte);
+  line-height: 1;
+}
+
+.tb-palco__sono i {
+  position: absolute;
+  font-style: normal;
+  opacity: 0;
+  animation: palco-sono 3.6s ease-in-out infinite;
+}
+
+.tb-palco__sono i:nth-child(2) {
+  font-size: 1.35em;
+  animation-delay: 1.2s;
+}
+
+.tb-palco__sono i:nth-child(3) {
+  font-size: 1.75em;
+  animation-delay: 2.4s;
+}
+
+@keyframes palco-sono {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-8deg);
+  }
+  22% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(1.7em, -2.9em) rotate(12deg);
+  }
+}
+
+/* Gente do time */
+.tb-palco__gente {
+  position: absolute;
+  top: 17%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 0 10%;
+}
+
+.tb-palco__pessoa,
+.tb-palco__vaga {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.tb-palco__vaga {
+  border: 1.5px dashed var(--texto-desabilitado);
+}
+
+:root[data-tema="escuro"] .tb-palco__vaga {
+  border-color: var(--texto-terciario);
+}
+
+.tb-palco__pessoa {
+  overflow: hidden;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: var(--peso-forte);
+  letter-spacing: -0.02em;
+  animation: palco-chegar var(--tempo-mola) var(--mola) both;
+}
+
+.tb-palco__pessoa img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes palco-chegar {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+/* O computador com a cara do dono */
+.tb-palco__computador {
+  position: absolute;
+  left: 50%;
+  padding: 7px;
+  border-radius: 20px;
+  background: var(--fundo-elevado);
+  box-shadow: var(--sombra-janela);
+  transform: translateX(-50%);
+  animation: palco-computador var(--tempo-mola) var(--mola) both;
+}
+
+@keyframes palco-computador {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(24px) scale(0.86);
+  }
+}
+
+.tb-palco__tela {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  transition: background-color 400ms var(--curva-padrao);
+}
+
+.tb-palco__tela > svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+
+.tb-palco__apagado {
+  position: absolute;
+  inset: 0;
+  background: #000000;
+  transition: opacity 700ms var(--curva-padrao);
+}
+
+.tb-palco__andamento {
+  position: absolute;
+  bottom: 15%;
+  width: 46%;
+  height: 5px;
+  overflow: hidden;
+  border-radius: var(--raio-pilula);
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.tb-palco__andamento i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: #ffffff;
+  transform-origin: 0 50%;
+  transition: transform 600ms var(--curva-padrao);
+}
+
+.tb-palco__andamento--sem-fim i {
+  width: 34%;
+  animation: palco-andando 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes palco-andando {
+  to {
+    transform: translateX(194%);
+  }
+}
+
+.tb-palco__doca {
+  position: absolute;
+  bottom: 6%;
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  animation: palco-doca var(--tempo-mola) var(--mola) 180ms both;
+}
+
+.tb-palco__doca i {
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.tb-palco__doca i:first-child {
+  background: rgba(0, 0, 0, 0.72);
+}
+
+@keyframes palco-doca {
+  from {
+    opacity: 0;
+    transform: translateY(140%);
+  }
+}

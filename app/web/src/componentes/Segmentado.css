@@ -1,0 +1,41 @@
+.tb-segmentado {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tb-segmentado--caixa {
+  padding: 2px;
+  background: var(--fundo-lateral);
+  border-radius: var(--raio-pilula);
+}
+
+.tb-segmentado__item {
+  min-height: 28px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: var(--raio-pilula);
+  background: transparent;
+  color: var(--texto-secundario);
+  font-size: 14px;
+  line-height: 1.25;
+  transition:
+    background-color var(--tempo-instantaneo) var(--curva-padrao),
+    color var(--tempo-instantaneo) var(--curva-padrao);
+}
+
+.tb-segmentado__item:hover {
+  background: var(--fundo-hover);
+  color: var(--texto);
+}
+
+.tb-segmentado__item--ativo,
+.tb-segmentado__item--ativo:hover {
+  background: var(--fundo-ativo);
+  color: var(--texto);
+}
+
+.tb-segmentado--caixa .tb-segmentado__item--ativo {
+  background: var(--fundo-elevado);
+  box-shadow: var(--sombra-xs);
+}

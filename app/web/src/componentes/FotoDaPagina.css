@@ -1,0 +1,46 @@
+.tb-foto-pagina {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 0;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-md);
+  overflow: hidden;
+  background: var(--fundo-esqueleto);
+}
+
+/* Sem nada marcado a foto só diz onde ele está: não precisa da altura toda. */
+.tb-foto-pagina--baixa {
+  aspect-ratio: 16 / 7;
+}
+
+.tb-foto-pagina:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 2px;
+}
+
+.tb-foto-pagina__img {
+  position: absolute;
+  height: auto;
+  max-width: none;
+  opacity: 0;
+  transition: opacity var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-foto-pagina__img--pronta {
+  opacity: 1;
+}
+
+/* O contorno passa um pouco para fora do botão, e o resto da página escurece em volta dele. */
+.tb-foto-pagina__alvo {
+  position: absolute;
+  box-sizing: content-box;
+  margin: -3px;
+  padding: 3px;
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 2px var(--ambar),
+    0 0 0 1000px rgba(0, 0, 0, 0.14);
+}

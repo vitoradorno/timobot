@@ -1,0 +1,40 @@
+.tb-pc-terminal {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--fundo-terminal);
+}
+
+.tb-pc-terminal[hidden] {
+  display: none;
+}
+
+.tb-pc-terminal__lugar {
+  flex: 1;
+  min-height: 0;
+  margin: 14px 6px 10px 18px;
+}
+
+.tb-pc-terminal__lugar .xterm {
+  height: 100%;
+}
+
+.tb-pc-terminal__lugar .xterm-viewport,
+.tb-pc-terminal__lugar .xterm-scrollable-element {
+  background: transparent !important;
+}
+
+.tb-pc-terminal__fim {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: none;
+  margin: 0 12px 12px;
+  padding: 8px 8px 8px 16px;
+  border-radius: 14px;
+  background: var(--fundo-elevado);
+  box-shadow: var(--sombra-sm);
+  font-size: 13.5px;
+}

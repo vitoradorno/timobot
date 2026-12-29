@@ -1,0 +1,93 @@
+.tb-menu__conteudo {
+  z-index: 80;
+  min-width: 196px;
+  padding: 6px;
+  background: var(--fundo-elevado);
+  border: 1px solid var(--borda);
+  border-radius: 15px;
+  box-shadow: var(--sombra-md);
+  animation: menu-entrar 120ms var(--curva-padrao);
+  outline: none;
+}
+
+.tb-menu__topo {
+  padding: 2px 2px 6px;
+}
+
+.tb-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--texto);
+  user-select: none;
+  cursor: pointer;
+  outline: none;
+  transition: background-color var(--tempo-instantaneo) var(--curva-padrao);
+}
+
+.tb-menu__item[data-highlighted],
+.tb-menu__item[data-state="open"] {
+  background: var(--fundo-hover);
+}
+
+.tb-menu__item[data-disabled] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.tb-menu__item--perigo {
+  color: var(--vermelho);
+}
+
+.tb-menu__item--perigo[data-highlighted] {
+  background: var(--vermelho-suave);
+}
+
+.tb-menu__icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  color: var(--texto-secundario);
+  flex: none;
+}
+
+.tb-menu__item--perigo .tb-menu__icone {
+  color: var(--vermelho);
+}
+
+.tb-menu__rotulo {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb-menu__direita {
+  font-size: 13.5px;
+  color: var(--texto-terciario);
+}
+
+.tb-menu__seta,
+.tb-menu__check {
+  color: var(--texto-terciario);
+  flex: none;
+}
+
+.tb-menu__divisor {
+  height: 1px;
+  margin: 5px 8px;
+  background: var(--divisor);
+}
+
+/* Sem teclado não há o que apertar. */
+@media (hover: none) and (pointer: coarse) {
+  .tb-menu__direita:has(.tecla) {
+    display: none;
+  }
+}

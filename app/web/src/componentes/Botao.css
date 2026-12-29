@@ -1,0 +1,116 @@
+.tb-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: var(--raio-sm);
+  font-weight: var(--peso-medio);
+  white-space: nowrap;
+  user-select: none;
+  transition:
+    background-color var(--tempo-rapido) var(--curva-padrao),
+    border-color var(--tempo-rapido) var(--curva-padrao),
+    color var(--tempo-rapido) var(--curva-padrao),
+    opacity var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-botao--pilula {
+  border-radius: var(--raio-pilula);
+}
+
+.tb-botao--total {
+  width: 100%;
+}
+
+.tb-botao--sm {
+  height: 26px;
+  padding: 0 11px;
+  font-size: 12.5px;
+}
+
+.tb-botao--md {
+  height: 32px;
+  padding: 0 14px;
+  font-size: 13.5px;
+}
+
+.tb-botao--lg {
+  height: 36px;
+  padding: 0 17px;
+  font-size: 14px;
+}
+
+.tb-botao__icone {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+.tb-botao--primario {
+  background: linear-gradient(180deg, var(--fundo-balao-voce-topo), var(--fundo-balao-voce-base));
+  color: var(--texto-inverso);
+}
+
+.tb-botao--primario:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.tb-botao--primario:disabled {
+  background: var(--texto-terciario);
+  color: #ffffff;
+  opacity: 0.78;
+}
+
+.tb-botao--secundario {
+  background: var(--fundo-botao-suave);
+  color: var(--texto);
+}
+
+.tb-botao--secundario:hover:not(:disabled) {
+  background: var(--fundo-botao-suave-hover);
+}
+
+.tb-botao--contorno {
+  background: var(--fundo-elevado);
+  border-color: var(--borda-campo);
+  color: var(--texto);
+}
+
+.tb-botao--contorno:hover:not(:disabled) {
+  background: var(--fundo-hover);
+}
+
+.tb-botao--fantasma {
+  background: transparent;
+  color: var(--texto-secundario);
+}
+
+.tb-botao--fantasma:hover:not(:disabled) {
+  background: var(--fundo-hover);
+  color: var(--texto);
+}
+
+.tb-botao--perigo {
+  background: transparent;
+  color: var(--vermelho);
+}
+
+.tb-botao--perigo:hover:not(:disabled) {
+  background: var(--vermelho-suave);
+}
+
+.tb-botao--azul {
+  background: var(--azul);
+  color: #ffffff;
+}
+
+.tb-botao--azul:hover:not(:disabled) {
+  background: var(--azul-hover);
+}
+
+.tb-botao--secundario:disabled,
+.tb-botao--fantasma:disabled,
+.tb-botao--perigo:disabled {
+  color: var(--texto-terciario);
+}

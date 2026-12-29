@@ -1,0 +1,27 @@
+.tb-com__experimental {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 7px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  color: var(--texto-secundario);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+/* Linha estreita: a ação desce, alinhada ao texto */
+@media (max-width: 480px) {
+  .tb-com__ia--acao {
+    flex-wrap: wrap;
+  }
+
+  .tb-com__ia--acao .tb-com__ia-textos {
+    flex-basis: calc(100% - 30px);
+  }
+
+  .tb-com__ia--acao .tb-botao {
+    margin-left: 30px;
+  }
+}

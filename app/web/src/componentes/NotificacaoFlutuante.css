@@ -1,0 +1,49 @@
+.tb-notificacoes {
+  position: fixed;
+  right: calc(var(--esp-4) + var(--encosto));
+  top: var(--altura-topo);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  width: min(calc(var(--largura-painel) + 2 * var(--esp-6)), calc(100vw - 2 * var(--esp-3)));
+  max-height: max(0px, calc(var(--altura-visivel, 100dvh) - var(--altura-topo) - var(--rodape) - var(--esp-4)));
+  overflow: auto;
+  padding: var(--esp-2);
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.tb-notificacao, .tb-notificacao-pilha {
+  padding: var(--esp-3); background: var(--fundo-elevado);
+  border-radius: var(--raio-lg); box-shadow: var(--sombra-sm);
+  animation: balao-subir var(--tempo-rapido) var(--curva-padrao);
+  overflow-wrap: anywhere;
+}
+.tb-notificacao, .tb-notificacao-pilha__topo, .tb-notificacao-pilha__gatilho {
+  display: flex; gap: var(--esp-2); align-items: center;
+}
+.tb-notificacao__corpo, .tb-notificacao-pilha__gatilho, .tb-notificacao-pilha__todos {
+  flex: 1; min-width: 0; padding: 0; text-align: left;
+  border: 0; background: transparent; color: var(--texto);
+}
+.tb-notificacao__corpo:disabled { cursor: default; }
+.tb-notificacao-pilha__gatilho > span:nth-child(2) { min-width: 0; flex: 1; }
+.tb-notificacao-pilha__gatilho > svg { flex: none; }
+.tb-notificacao-pilha strong, .tb-notificacao__titulo {
+  display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: var(--peso-forte);
+}
+.tb-notificacao__texto {
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: .93em; color: var(--texto-secundario);
+}
+.tb-notificacao-pilha__todos {
+  width: 100%; padding-top: var(--esp-2); margin-top: var(--esp-2); border-top: thin solid var(--borda);
+  text-align: center; font-size: .93em;
+}
+.tb-notificacao-pilha :is(.tb-aprovacao, .tb-pergunta, .tb-cartao-ajuda) {
+  border: 0; box-shadow: none; padding: var(--esp-3) 0 0;
+}
+@media (max-width: 960px) {
+  .tb-notificacoes { right: var(--esp-3); }
+  .tb-notificacoes button { min-height: calc(2 * var(--esp-5)); min-width: calc(2 * var(--esp-5)); }
+}

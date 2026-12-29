@@ -1,0 +1,566 @@
+/*
+ * O ritmo da conversa mora no item: pouco respiro dentro do mesmo assunto, bastante entre um e outro.
+ * flow-root impede que as margens de dentro escapem e desmanchem a medida.
+ */
+.tb-item {
+  display: flow-root;
+}
+
+.tb-item--junto {
+  margin-top: 4px;
+}
+
+.tb-item--assunto {
+  margin-top: 20px;
+}
+
+.tb-item:first-child {
+  margin-top: 0;
+}
+
+.tb-item--junto:has(> .tb-linha-msg--cartao, > .tb-linha-msg--leitura),
+.tb-item:has(> .tb-linha-msg--cartao) + .tb-item--junto {
+  margin-top: 10px;
+}
+
+/* Numa conversa comprida, o que está longe só é desenhado quando aparece. Ao toque ou foco, volta inteiro. */
+.tb-item--longe:not(:hover, :focus-within, .tb-item--destaque) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 72px;
+}
+
+/* A mensagem que foi pedida (busca, citação, link) acende e apaga. */
+.tb-item--destaque {
+  border-radius: var(--raio-lg);
+  animation: tb-destacar 2.4s var(--curva-padrao);
+}
+
+@keyframes tb-destacar {
+  0%,
+  100% {
+    background: transparent;
+    box-shadow: 0 0 0 6px transparent;
+  }
+
+  12%,
+  60% {
+    background: color-mix(in srgb, var(--azul) 14%, transparent);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--azul) 14%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-item--destaque {
+    animation: none;
+    background: color-mix(in srgb, var(--azul) 14%, transparent);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--azul) 14%, transparent);
+  }
+}
+
+/* Separadores */
+.tb-data-sep {
+  text-align: center;
+  padding: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--texto-terciario);
+  user-select: none;
+}
+
+.tb-nao-lida-div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--destaque-texto);
+  font-size: 12.5px;
+}
+
+.tb-nao-lida-div::before,
+.tb-nao-lida-div::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: color-mix(in srgb, currentColor 24%, transparent);
+}
+
+/* Evento centralizado */
+.tb-evento-linha {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--texto-terciario);
+}
+
+.tb-evento-linha__e {
+  color: var(--texto-terciario);
+}
+
+.tb-evento-linha__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border: 0;
+  border-radius: var(--raio-pilula);
+  background: transparent;
+  color: var(--texto-secundario);
+  font-size: 12.5px;
+  font-weight: var(--peso-medio);
+  transition: background-color var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-evento-linha__chip:hover {
+  background: var(--fundo-hover);
+  color: var(--texto);
+}
+
+.tb-evento-linha__chip--parado,
+.tb-evento-linha__chip--parado:hover {
+  background: transparent;
+  color: var(--texto-secundario);
+}
+
+.tb-evento-linha__rotulo {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Linhas de mensagem */
+.tb-linha-msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+/* A reação fica meio para fora do balão: a linha abre espaço para ela. */
+.tb-linha-msg--reagida {
+  padding-bottom: 12px;
+}
+
+.tb-linha-msg--meio {
+  justify-content: center;
+  text-align: center;
+}
+
+.tb-linha-msg--colega {
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.tb-linha-msg__quem {
+  flex: none;
+  width: 28px;
+  padding-top: 2px;
+}
+
+/* A resposta lida como texto: sem balão, na largura da coluna. */
+.tb-linha-msg--leitura {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.tb-leitura {
+  position: relative;
+  min-width: 0;
+  padding: 2px 2px 0;
+  font-size: 15px;
+  line-height: 1.62;
+  overflow-wrap: break-word;
+  user-select: text;
+}
+
+.tb-leitura .tb-balao__reacao {
+  position: static;
+  margin-top: var(--esp-2);
+}
+
+.tb-leitura__autor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: var(--peso-medio);
+  color: var(--texto-secundario);
+}
+
+.tb-linha-msg--leitura .tb-citacao-pilula {
+  align-self: flex-start;
+  margin-bottom: 0;
+}
+
+/* Os cartões têm a mesma largura máxima: um embaixo do outro, as bordas batem. */
+.tb-cartao-coluna {
+  flex: 0 1 560px;
+  min-width: 0;
+}
+
+.tb-linha-msg--cartao > .tb-acoes-msg {
+  align-self: flex-end;
+}
+
+.tb-linha-msg--voce {
+  justify-content: flex-end;
+  animation: balao-subir 200ms var(--curva-padrao);
+}
+
+.tb-linha-msg--bot {
+  justify-content: flex-start;
+}
+
+.tb-balao-coluna {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tb-linha-msg--voce .tb-balao-coluna {
+  align-items: flex-end;
+}
+
+.tb-balao-linha {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  max-width: 100%;
+}
+
+.tb-grupo-autor {
+  max-width: min(320px, 100%);
+  margin: 0 0 3px 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: var(--peso-medio);
+  color: var(--texto-terciario);
+}
+
+/* Citação acima do balão */
+.tb-citacao-pilula {
+  flex: none;
+  align-self: flex-start;
+  max-width: min(360px, 75vw, 100%);
+  height: 27px;
+  line-height: 25px;
+  padding: 0 12px;
+  margin-bottom: 5px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pilula);
+  background: var(--fundo-elevado);
+  color: var(--texto-secundario);
+  font-size: 12.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+button.tb-citacao-pilula {
+  cursor: pointer;
+}
+
+.tb-linha-msg--voce .tb-citacao-pilula {
+  align-self: flex-end;
+}
+
+button.tb-citacao-pilula:hover {
+  background: var(--fundo-hover);
+  color: var(--texto);
+}
+
+/* Balões */
+.tb-balao {
+  position: relative;
+  min-width: 0;
+  max-width: min(560px, 80vw);
+  padding: 8px 14px;
+  font-size: 15px;
+  line-height: 22px;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.tb-balao--bot {
+  background: linear-gradient(180deg, var(--fundo-balao-bot-topo), var(--fundo-balao-bot-base));
+  color: var(--texto);
+  border-radius: 20px;
+}
+
+.tb-balao--bot.tb-balao--inicio {
+  border-bottom-left-radius: 5px;
+}
+
+.tb-balao--bot.tb-balao--meio {
+  border-top-left-radius: 5px;
+  border-bottom-left-radius: 5px;
+}
+
+.tb-balao--bot.tb-balao--fim {
+  border-top-left-radius: 5px;
+}
+
+.tb-balao--voce {
+  background: linear-gradient(180deg, var(--fundo-balao-voce-topo), var(--fundo-balao-voce-base));
+  color: var(--texto-inverso);
+  border-radius: 20px;
+}
+
+.tb-balao--voce.tb-balao--inicio {
+  border-bottom-right-radius: 5px;
+}
+
+.tb-balao--voce.tb-balao--meio {
+  border-top-right-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+
+.tb-balao--voce.tb-balao--fim {
+  border-top-right-radius: 5px;
+}
+
+/* Colega: à esquerda, branco com contorno, para não se confundir nem com o bot nem comigo. */
+.tb-balao--colega {
+  background: var(--fundo-elevado);
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  color: var(--texto);
+  padding: 7px 13px;
+}
+
+.tb-balao--colega.tb-balao--inicio {
+  border-bottom-left-radius: 5px;
+}
+
+.tb-balao--colega.tb-balao--meio {
+  border-top-left-radius: 5px;
+  border-bottom-left-radius: 5px;
+}
+
+.tb-balao--colega.tb-balao--fim {
+  border-top-left-radius: 5px;
+}
+
+.tb-balao--erro {
+  background: var(--vermelho-suave);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  color: var(--texto);
+}
+
+.tb-balao:has(.tb-codigo, .tb-tabela) {
+  width: min(560px, 80vw);
+}
+
+.tb-balao--voce .tb-markdown :not(pre) > code {
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.tb-balao__erro-topo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-size: 12.5px;
+  font-weight: var(--peso-forte);
+  color: var(--vermelho);
+}
+
+.tb-balao__reacao {
+  position: absolute;
+  right: 10px;
+  bottom: -11px;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pilula);
+  background: var(--fundo-elevado);
+  box-shadow: var(--sombra-xs);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+/* Linha de atividade (pensando / trabalhando) */
+.tb-atividade-linha {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  min-height: 28px;
+  animation: surgir-opacidade 140ms var(--curva-padrao);
+}
+
+.tb-atividade-linha__texto {
+  font-size: 14px;
+  font-weight: var(--peso-medio);
+}
+
+/* Linha de atividade (pensando, trabalhando, colega digitando) */
+.tb-atividade-linha {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  min-height: 28px;
+  animation: surgir-opacidade 140ms var(--curva-padrao);
+}
+
+.tb-atividade-linha__texto {
+  min-width: 0;
+  font-size: 14px;
+  font-weight: var(--peso-medio);
+}
+
+.tb-atividade-linha--pessoas {
+  color: var(--texto-secundario);
+}
+
+.tb-atividade-linha__pessoas {
+  display: inline-flex;
+}
+
+.tb-atividade-linha__pessoas > * + * {
+  margin-left: -8px;
+}
+
+/* Três pontinhos de quem está escrevendo ou buscando */
+.tb-pontinhos {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.tb-pontinhos i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: tb-pontinho 1.1s ease-in-out infinite;
+}
+
+.tb-pontinhos i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.tb-pontinhos i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes tb-pontinho {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+  }
+
+  30% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .tb-balao,
+  .tb-balao:has(.tb-codigo, .tb-tabela) {
+    max-width: 86vw;
+  }
+
+  .tb-linha-msg--colega .tb-balao {
+    max-width: 76vw;
+  }
+}
+
+/* O trabalho de uma resposta, recolhido */
+.tb-trabalho {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--esp-2);
+  width: 100%;
+}
+
+.tb-trabalho__linha {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  min-height: 32px;
+  padding: 0 var(--esp-3) 0 11px;
+  border: 0;
+  border-radius: var(--raio-sm);
+  background: none;
+  color: var(--texto-secundario);
+  font: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.tb-trabalho__marca {
+  display: grid;
+  place-items: center;
+  width: 28px;
+}
+
+.tb-trabalho__linha:hover {
+  background: var(--fundo-hover);
+}
+
+.tb-trabalho__linha--falhou {
+  color: var(--vermelho);
+}
+
+.tb-trabalho__seta {
+  transition: transform var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-trabalho__linha[aria-expanded="true"] .tb-trabalho__seta {
+  transform: rotate(180deg);
+}
+
+.tb-trabalho__lista {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--esp-2);
+  width: 100%;
+  animation: surgir-opacidade var(--tempo-rapido) var(--curva-padrao);
+}
+
+@media (pointer: coarse) {
+  .tb-trabalho__linha {
+    min-height: 40px;
+  }
+}
+
+/* A linha de "no meio da tarefa" mora no respiro abaixo do balão: aparecer e sumir não move nada. */
+.tb-balao-coluna--no-meio {
+  position: relative;
+}
+
+.tb-balao__no-meio {
+  position: absolute;
+  top: 100%;
+  right: 2px;
+  margin-top: 2px;
+  color: var(--texto-terciario);
+  font-size: 11.5px;
+  line-height: 15px;
+  white-space: nowrap;
+  animation: surgir-opacidade var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-linha-msg--reagida .tb-balao__no-meio {
+  right: 44px;
+}
+
+.tb-balao__erro-acao {
+  margin-top: var(--esp-2);
+}
+
+.tb-balao--voce .tb-skill-chamada {
+  background: color-mix(in srgb, currentColor 20%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, currentColor 20%, transparent);
+}

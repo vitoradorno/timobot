@@ -1,0 +1,78 @@
+.tb-pc-ajuda {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--divisor);
+  background: var(--ambar-suave);
+}
+
+.tb-pc-ajuda__pedido {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.tb-pc-ajuda__pedido--erro {
+  color: var(--vermelho);
+}
+
+.tb-pc-ajuda__acoes {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+
+.tb-pc-ajuda__recado {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tb-pc-ajuda__recado input {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--borda-campo);
+  border-radius: 10px;
+  background: var(--fundo-elevado);
+  color: var(--texto);
+  font-size: 13.5px;
+}
+
+.tb-pc-ajuda .tb-botao {
+  height: 28px;
+}
+
+@media (max-width: 768px) {
+  .tb-pc-ajuda {
+    flex-wrap: wrap;
+    padding: 10px 12px 12px;
+  }
+
+  .tb-pc-ajuda__pedido {
+    flex-basis: calc(100% - 60px);
+  }
+
+  .tb-pc-ajuda__acoes {
+    flex-basis: 100%;
+    justify-content: flex-end;
+  }
+
+  .tb-pc-ajuda .tb-botao {
+    height: 34px;
+  }
+
+  .tb-pc-ajuda__recado input {
+    height: 36px;
+    font-size: 16px;
+  }
+}

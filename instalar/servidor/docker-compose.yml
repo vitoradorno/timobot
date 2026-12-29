@@ -1,0 +1,76 @@
+# Timobot para o time, com HTTPS automático pelo Caddy, montado a partir do pacote na mão.
+# Havendo imagem publicada, prefira o compose.yml da raiz, que não precisa de pacote ao lado.
+# Copie .env.exemplo para .env, preencha e rode:  docker compose up -d --build
+name: timobot
+
+services:
+  timobot:
+    build:
+      context: .
+      args:
+        PACOTE: ${TIMOBOT_PACOTE:?diga no .env o arquivo do pacote, como timobot-1.0.0.tgz}
+    image: timobot-servidor
+    restart: unless-stopped
+    environment:
+      TIMOBOT_ENDERECO: https://${TIMOBOT_DOMINIO:?diga no .env o seu domínio, como bots.suaempresa.com.br}
+      # Só o Caddy conta de onde a pessoa vem. Sem isto, todo mundo pareceria o mesmo endereço.
+      TIMOBOT_PROXY: 172.31.84.250
+      TIMOBOT_COMPUTADOR: navegador
+    volumes:
+      - dados:/dados
+    networks: [frente]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8466/api/saude').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges]
+    init: true
+    shm_size: 512m
+    mem_limit: ${TIMOBOT_MEMORIA:-3g}
+    pids_limit: 1024
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: "3" }
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      TIMOBOT_DOMINIO: ${TIMOBOT_DOMINIO}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_dados:/data
+      - caddy_config:/config
+    networks:
+      frente:
+        ipv4_address: 172.31.84.250
+    depends_on:
+      timobot:
+        condition: service_healthy
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: [no-new-privileges]
+    mem_limit: 256m
+    pids_limit: 200
+    logging:
+      driver: json-file
+      options: { max-size: 1m, max-file: "2" }
+
+networks:
+  # Se esta faixa já existir na máquina, troque aqui e em TIMOBOT_PROXY.
+  frente:
+    ipam:
+      config:
+        - subnet: 172.31.84.0/24
+
+volumes:
+  dados:
+  caddy_dados:
+  caddy_config:

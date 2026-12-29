@@ -1,0 +1,3 @@
+# A montagem só precisa do pacote: o .env e o resto ficam fora da imagem.
+*
+!*.tgz

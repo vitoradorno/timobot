@@ -1,0 +1,105 @@
+.tb-pc {
+  --canto-do-quadro: 14px;
+  z-index: 20;
+  flex: none;
+}
+
+.tb-pc--lado {
+  position: relative;
+  height: 100%;
+}
+
+.tb-pc--cheia {
+  --canto-do-quadro: 0px;
+  position: fixed;
+  z-index: 55;
+  inset: 0;
+}
+
+.tb-pc__quadro,
+.tb-pc__sombra {
+  position: absolute;
+  inset: 12px 12px 12px 12px;
+  border-radius: var(--canto-do-quadro);
+}
+
+.tb-pc--cheia .tb-pc__quadro,
+.tb-pc--cheia .tb-pc__sombra {
+  inset: 0;
+}
+
+/* A sombra mora fora do quadro: o recorte da abertura cortaria a dele. */
+.tb-pc__sombra {
+  box-shadow: var(--sombra-janela);
+  pointer-events: none;
+}
+
+.tb-pc--cheia .tb-pc__sombra {
+  display: none;
+}
+
+.tb-pc__quadro {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  outline: none;
+  background: var(--fundo-elevado);
+}
+
+.tb-pc__corpo {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+.tb-pc__area {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.tb-pc__divisoria {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: -4px;
+  outline: none;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.tb-pc__divisoria::after {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  width: 4px;
+  height: 40px;
+  margin-top: -20px;
+  border-radius: 4px;
+  background: var(--borda-forte);
+  opacity: 0;
+  transition:
+    opacity var(--tempo-rapido) var(--curva-padrao),
+    height var(--tempo-rapido) var(--curva-padrao),
+    margin var(--tempo-rapido) var(--curva-padrao);
+  content: "";
+}
+
+.tb-pc__divisoria:hover::after,
+.tb-pc__divisoria:focus-visible::after,
+.tb-pc__divisoria--ativa::after {
+  opacity: 1;
+}
+
+.tb-pc__divisoria:focus-visible::after {
+  background: var(--azul);
+}
+
+.tb-pc__divisoria--ativa::after {
+  height: 64px;
+  margin-top: -32px;
+  background: var(--texto-terciario);
+}

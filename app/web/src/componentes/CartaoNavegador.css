@@ -1,0 +1,172 @@
+.tb-navegador {
+  width: min(560px, 100%);
+  background: var(--fundo-elevado);
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  overflow: hidden;
+  animation: surgir-opacidade var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-navegador__topo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 10px;
+}
+
+.tb-navegador__selo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  color: var(--texto-secundario);
+}
+
+/* Terminada e sem sites para listar, é uma linha só, da altura das outras. */
+.tb-navegador--concluido .tb-navegador__topo:not(:has(.tb-navegador__embaixo)),
+.tb-navegador--parado .tb-navegador__topo:not(:has(.tb-navegador__embaixo)),
+.tb-navegador--erro .tb-navegador__topo:not(:has(.tb-navegador__embaixo)) {
+  min-height: 44px;
+}
+
+.tb-navegador__textos {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 1px;
+  min-width: 0;
+}
+
+.tb-navegador__frase,
+.tb-navegador__embaixo {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb-navegador__frase {
+  font-size: 14px;
+  font-weight: var(--peso-medio);
+  line-height: 19px;
+}
+
+.tb-navegador__embaixo {
+  font-size: 12.5px;
+  line-height: 17px;
+  color: var(--texto-secundario);
+}
+
+.tb-navegador--esperando .tb-navegador__frase {
+  color: var(--ambar);
+}
+
+/* A tela abre e fecha no lugar, sem empurrar a conversa de uma vez. */
+.tb-navegador__dobra {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--tempo-medio) var(--curva-padrao);
+}
+
+.tb-navegador__dobra--aberta {
+  grid-template-rows: 1fr;
+}
+
+.tb-navegador__miolo {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.tb-navegador__tela {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-height: 52dvh;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--borda);
+  background: var(--fundo-lateral);
+  overflow: hidden;
+}
+
+.tb-navegador__tela:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: -2px;
+  border-radius: 0 0 17px 17px;
+}
+
+.tb-navegador__foto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: opacity var(--tempo-medio) var(--curva-padrao);
+}
+
+/* O que o bot diz entre um clique e outro, como legenda de vídeo. */
+.tb-navegador__legenda {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  display: -webkit-box;
+  width: max-content;
+  max-width: min(420px, calc(100% - 32px));
+  margin: 0;
+  padding: 5px 10px 6px;
+  border-radius: 10px;
+  background: rgb(0 0 0 / 88%);
+  color: #fff;
+  font-size: 13px;
+  line-height: 18px;
+  text-align: center;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: surgir-opacidade var(--tempo-rapido) var(--curva-padrao);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* A tela de verdade está aberta ao lado: aqui fica só a lembrança dela. */
+.tb-navegador--no-painel .tb-navegador__foto {
+  opacity: 0.35;
+}
+
+.tb-navegador__esqueleto {
+  position: absolute;
+  inset: 0;
+  background: var(--fundo-esqueleto);
+  animation: esqueleto-pulso 1.4s ease-in-out infinite;
+}
+
+.tb-navegador__sem-tela {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 32px;
+  color: var(--texto-secundario);
+  font-size: 13.5px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  /* No celular o nome do botão não cabe ao lado do que ele está fazendo; o ícone e o toque na tela fazem o mesmo. */
+  .tb-navegador__abrir {
+    width: 32px;
+    padding: 0;
+  }
+
+  .tb-navegador__abrir > span:last-child {
+    display: none;
+  }
+}

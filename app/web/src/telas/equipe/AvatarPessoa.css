@@ -1,0 +1,28 @@
+.tb-pessoa {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--tam);
+  height: var(--tam);
+  overflow: hidden;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--cor) 16%, var(--fundo-elevado));
+  color: color-mix(in srgb, var(--cor) 56%, var(--texto));
+  font-size: calc(var(--tam) * 0.37);
+  font-weight: var(--peso-forte);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  user-select: none;
+}
+
+.tb-pessoa img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tb-pessoa--espaco {
+  border-radius: 29%;
+  font-size: calc(var(--tam) * 0.5);
+}

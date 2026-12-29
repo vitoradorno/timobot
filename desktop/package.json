@@ -1,0 +1,26 @@
+{
+  "name": "timobot-desktop",
+  "productName": "Timobot",
+  "version": "1.2.0",
+  "license": "AGPL-3.0-only",
+  "description": "Timobot no seu computador",
+  "author": "Timobot <contato@timobot.invalid>",
+  "private": true,
+  "main": "principal.mjs",
+  "desktopName": "timobot.desktop",
+  "scripts": {
+    "test": "node --test regras.test.mjs",
+    "preparar": "node preparar.mjs",
+    "montar": "npm run preparar && electron-builder --config construcao.cjs --publish never",
+    "provar": "node provar.mjs",
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  },
+  "homepage": "https://timobot.invalid"
+}

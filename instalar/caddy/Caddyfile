@@ -1,0 +1,9 @@
+# HTTPS na frente do Timobot instalado direto na máquina. O domínio vem da variável TIMOBOT_DOMINIO.
+{
+	admin off
+}
+
+{$TIMOBOT_DOMINIO} {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8466
+}

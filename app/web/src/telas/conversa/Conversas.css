@@ -1,0 +1,218 @@
+/* A folha do celular e a lista de arquivadas. */
+.tb-folha-conversas__titulo {
+  margin: 0 var(--esp-2) var(--esp-2);
+  font-size: 15px;
+  font-weight: var(--peso-forte);
+}
+
+/* Com muitas conversas quem rola é a lista: o título e o que dá para fazer ficam à vista. */
+.tb-folha-conversas {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.tb-folha-conversas__lista {
+  flex: 0 1 auto;
+  min-height: 96px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.tb-folha-conversas__linha {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 48px;
+  border-radius: var(--raio-md);
+}
+
+.tb-folha-conversas__linha--aberta {
+  background: var(--fundo-ativo);
+}
+
+.tb-folha-conversas__abrir {
+  flex: 1;
+  min-width: 0;
+}
+
+.tb-folha-conversas__nome {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.tb-folha-conversas__nome > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb-folha-conversas__opcoes {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--texto-secundario);
+}
+
+.tb-folha-conversas__pe {
+  flex: none;
+  margin-top: var(--esp-2);
+  border-top: 1px solid var(--divisor);
+}
+
+/* A folha rola inteira: o menu de cada linha precisa abrir por cima dela. */
+.tb-folha-conversas ~ [data-radix-popper-content-wrapper],
+body:has(.tb-folha-conversas) [data-radix-popper-content-wrapper] {
+  z-index: 90 !important;
+}
+
+.tb-arquivadas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+  min-height: 0;
+  flex: 1;
+}
+
+.tb-arquivadas__busca {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  height: 36px;
+  flex: none;
+  padding: 0 var(--esp-3);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pilula);
+  color: var(--texto-secundario);
+}
+
+.tb-arquivadas__busca:focus-within {
+  border-color: var(--azul);
+}
+
+.tb-arquivadas__busca input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--texto);
+  font-size: 14px;
+}
+
+.tb-arquivadas__rolagem {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.tb-arquivadas ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tb-arquivadas__linha {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: 52px;
+  border-bottom: 1px solid var(--divisor);
+}
+
+.tb-arquivadas__linha:last-child {
+  border-bottom: 0;
+}
+
+.tb-arquivadas__linha .tb-nome-conversa {
+  height: 32px;
+}
+
+.tb-arquivadas__abrir {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding: var(--esp-2) 0;
+  border: 0;
+  background: transparent;
+  color: var(--texto);
+  font-size: 14px;
+  text-align: left;
+}
+
+.tb-arquivadas__abrir span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb-arquivadas__abrir small {
+  color: var(--texto-terciario);
+  font-size: 12px;
+}
+
+.tb-arquivadas__recado {
+  padding: var(--esp-6) var(--esp-4);
+  color: var(--texto-secundario);
+  text-align: center;
+}
+
+.tb-arquivada {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2) var(--esp-3);
+  width: min(var(--largura-coluna), 100%);
+  margin: 0 auto var(--esp-2);
+  color: var(--texto-secundario);
+  font-size: 13px;
+}
+
+/* Topo: o botão de conversa nova e a cápsula que abre a folha. */
+.tb-conversa__topo-esq,
+.tb-conversa__topo-dir {
+  gap: 6px;
+}
+
+.tb-pilula-caixa {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tb-pilula-caixa:not(.tb-so-mesa):not(.tb-so-movel),
+.tb-conversa__topo-centro > .tb-pilula-caixa.tb-so-mesa {
+  display: inline-flex;
+}
+
+@media (max-width: 768px) {
+  .tb-conversa__topo-centro > .tb-pilula-caixa.tb-so-mesa {
+    display: none;
+  }
+}
+
+/* No celular sobra pouco para o título: menos respiro, e o ponto das outras conversas sobre o rosto do bot. */
+.tb-pilula-bot--conversas {
+  position: relative;
+  gap: 6px;
+  padding: 0 10px 0 6px;
+}
+
+.tb-pilula-bot--conversas .tb-sinal {
+  position: absolute;
+  top: 5px;
+  left: 23px;
+}

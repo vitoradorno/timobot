@@ -1,0 +1,147 @@
+.tb-cartao-pagina {
+  display: flex;
+  flex-direction: column;
+  width: min(560px, 100%);
+  padding: 0;
+  text-align: left;
+  background: var(--fundo-elevado);
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  overflow: hidden;
+  transition:
+    border-color var(--tempo-rapido) var(--curva-padrao),
+    background-color var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-cartao-pagina:hover {
+  border-color: var(--borda-forte);
+  background: var(--fundo-hover);
+}
+
+.tb-cartao-pagina__previa {
+  position: relative;
+  width: 100%;
+  height: 256px;
+  background: var(--fundo);
+  overflow: hidden;
+  border-bottom: 1px solid var(--divisor);
+}
+
+.tb-cartao-pagina__thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.tb-cartao-pagina__iframe {
+  width: 145%;
+  height: 145%;
+  border: 0;
+  transform: scale(0.69);
+  transform-origin: top left;
+  pointer-events: none;
+  background: var(--fundo);
+}
+
+.tb-cartao-pagina__degrade {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 68px;
+  background: linear-gradient(180deg, transparent 0%, var(--fundo-elevado) 96%);
+  pointer-events: none;
+}
+
+/* A imagem entregue aparece inteira, num quadro que já nasce no tamanho: nada pula quando ela chega. */
+.tb-cartao-pagina__imagem {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 360px;
+  border-bottom: 1px solid var(--divisor);
+}
+
+.tb-cartao-pagina__imagem img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: scale-down;
+}
+
+.tb-cartao-pagina__rodape {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: var(--esp-2) 10px;
+  background: var(--fundo-elevado);
+}
+
+.tb-cartao-pagina__icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: var(--texto);
+  flex: none;
+}
+
+.tb-cartao-pagina__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.tb-cartao-pagina__linha-nome {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tb-cartao-pagina__nome {
+  font-size: 14.5px;
+  font-weight: var(--peso-medio);
+  color: var(--texto);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb-cartao-pagina__fixado {
+  display: inline-flex;
+  color: var(--texto-terciario);
+  flex: none;
+}
+
+.tb-cartao-pagina__tipo {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  font-size: 12.5px;
+  color: var(--texto-secundario);
+  flex-wrap: wrap;
+}
+
+.tb-cartao-pagina__selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border-radius: var(--raio-pilula);
+  background: var(--azul-suave);
+  color: var(--azul);
+  font-size: 11.5px;
+  font-weight: var(--peso-medio);
+}
+
+.tb-cartao-pagina__documento {
+  height: 232px;
+  background: var(--fundo-lateral);
+  border-bottom: 1px solid var(--divisor);
+}

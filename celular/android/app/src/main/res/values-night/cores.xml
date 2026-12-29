@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fundo">#121212</color>
+    <color name="campo">#1e1e1e</color>
+    <color name="texto">#f2f2f2</color>
+    <color name="texto_secundario">#a3a3a3</color>
+    <color name="texto_apagado">#868686</color>
+    <color name="linha">#2a2a2a</color>
+    <color name="botao_suave">#272727</color>
+    <color name="toque">#33ffffff</color>
+    <color name="erro">#ff8a80</color>
+    <color name="atencao">#f2b84b</color>
+    <color name="marca">#f2f2f2</color>
+</resources>

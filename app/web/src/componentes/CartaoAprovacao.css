@@ -1,0 +1,415 @@
+.tb-aprovacao {
+  width: min(560px, 100%);
+  padding: 16px;
+  background: var(--fundo-elevado);
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+}
+
+.tb-aprovacao--resolvida {
+  opacity: 0.78;
+}
+
+.tb-aprovacao--segunda-ia {
+  padding: 12px 14px;
+  background: var(--fundo-elevado);
+}
+
+.tb-aprovacao__liberada-topo {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tb-aprovacao__liberada-icone {
+  flex: none;
+  margin-top: 2px;
+  color: var(--verde);
+}
+
+.tb-aprovacao__liberada-texto {
+  flex: 1 1 220px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tb-aprovacao__liberada-titulo {
+  font-size: 13.5px;
+  font-weight: var(--peso-forte);
+  color: var(--texto);
+  overflow-wrap: anywhere;
+}
+
+.tb-aprovacao__liberada-motivo {
+  font-size: 12.5px;
+  color: var(--texto-secundario);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.tb-aprovacao__erro {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: var(--vermelho);
+}
+
+.tb-aprovacao__topo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: -6px;
+}
+
+.tb-aprovacao__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+
+.tb-aprovacao__titulo {
+  flex: 1;
+  min-width: 0;
+  font-size: 14.5px;
+  font-weight: var(--peso-forte);
+  color: var(--texto);
+  overflow-wrap: anywhere;
+}
+
+.tb-aprovacao__quem-respondeu {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--texto-secundario);
+  overflow-wrap: anywhere;
+}
+
+.tb-aprovacao__estado {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: var(--raio-pilula);
+  font-size: 12px;
+  font-weight: var(--peso-medio);
+}
+
+.tb-aprovacao__estado--permitida {
+  background: var(--verde-suave);
+  color: var(--verde);
+}
+
+.tb-aprovacao__estado--negada {
+  background: var(--vermelho-suave);
+  color: var(--vermelho);
+}
+
+.tb-aprovacao__estado--expirada {
+  background: var(--fundo-lateral);
+  color: var(--texto-secundario);
+}
+
+.tb-aprovacao__detalhe {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--texto-secundario);
+  line-height: 1.45;
+}
+
+/* Uma regra, uma rotina ou um guia cabe inteiro: rola aqui dentro em vez de esticar a conversa. */
+.tb-aprovacao__detalhe {
+  max-height: 320px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rolagem) transparent;
+  background:
+    linear-gradient(var(--fundo-elevado) 30%, transparent),
+    linear-gradient(transparent, var(--fundo-elevado) 70%) 0 100%,
+    linear-gradient(color-mix(in srgb, var(--fundo-backdrop) 24%, transparent), transparent),
+    linear-gradient(transparent, color-mix(in srgb, var(--fundo-backdrop) 24%, transparent)) 0 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 24px, 100% 24px, 100% 12px, 100% 12px;
+  background-attachment: local, local, scroll, scroll;
+}
+
+.tb-aprovacao__detalhe::-webkit-scrollbar,
+.tb-aprovacao__conferir::-webkit-scrollbar,
+.tb-aprovacao__campos dd::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tb-aprovacao__detalhe::-webkit-scrollbar-thumb,
+.tb-aprovacao__conferir::-webkit-scrollbar-thumb,
+.tb-aprovacao__campos dd::-webkit-scrollbar-thumb {
+  background: var(--rolagem);
+  border-radius: var(--raio-pilula);
+}
+
+.tb-aprovacao--resolvida .tb-aprovacao__detalhe {
+  display: -webkit-box;
+  overflow: hidden;
+  background: none;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+/* Faixa da segunda IA: altura mínima reservada para o cartão não pular quando a opinião chega. */
+.tb-aprovacao__opiniao {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 58px;
+  margin: 12px 0 0;
+  padding: 9px 12px;
+  border-radius: var(--raio-md);
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--texto);
+}
+
+.tb-aprovacao__opiniao-icone {
+  flex: none;
+  margin-top: 2px;
+}
+
+.tb-aprovacao__opiniao-corpo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tb-aprovacao__opiniao-texto {
+  overflow-wrap: anywhere;
+}
+
+.tb-aprovacao__opiniao-ia {
+  font-size: 12px;
+  color: var(--texto-secundario);
+  white-space: nowrap;
+}
+
+.tb-aprovacao__opiniao--segura {
+  background: var(--verde-suave);
+}
+
+.tb-aprovacao__opiniao--segura .tb-aprovacao__opiniao-icone {
+  color: var(--verde);
+}
+
+.tb-aprovacao__opiniao--duvidosa {
+  background: var(--ambar-suave);
+}
+
+.tb-aprovacao__opiniao--duvidosa .tb-aprovacao__opiniao-icone {
+  color: var(--ambar);
+}
+
+.tb-aprovacao__opiniao--perigosa {
+  background: var(--vermelho-suave);
+}
+
+.tb-aprovacao__opiniao--perigosa .tb-aprovacao__opiniao-icone {
+  color: var(--vermelho);
+}
+
+.tb-aprovacao__opiniao--esperando,
+.tb-aprovacao__opiniao--indisponivel {
+  background: var(--fundo-lateral);
+  color: var(--texto-secundario);
+}
+
+.tb-aprovacao__opiniao--esperando .tb-aprovacao__opiniao-icone {
+  color: var(--texto-secundario);
+  animation: tb-opiniao-pulso 1.6s ease-in-out infinite;
+}
+
+@keyframes tb-opiniao-pulso {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-aprovacao__opiniao--esperando .tb-aprovacao__opiniao-icone {
+    animation: none;
+  }
+}
+
+.tb-aprovacao__conferir {
+  max-height: 220px;
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  overflow-y: auto;
+  border: 1px solid var(--divisor);
+  border-radius: var(--raio-md);
+  background:
+    linear-gradient(var(--fundo-lateral) 30%, transparent),
+    linear-gradient(transparent, var(--fundo-lateral) 70%) 0 100%,
+    linear-gradient(color-mix(in srgb, var(--fundo-backdrop) 26%, transparent), transparent),
+    linear-gradient(transparent, color-mix(in srgb, var(--fundo-backdrop) 26%, transparent)) 0 100%,
+    var(--fundo-lateral);
+  background-repeat: no-repeat;
+  background-size: 100% 26px, 100% 26px, 100% 14px, 100% 14px, 100% 100%;
+  background-attachment: local, local, scroll, scroll, local;
+  color: var(--texto);
+  font-family: var(--fonte-mono);
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rolagem) transparent;
+}
+
+:root[data-tema="escuro"] .tb-aprovacao__detalhe {
+  background:
+    linear-gradient(var(--fundo-elevado) 30%, transparent),
+    linear-gradient(transparent, var(--fundo-elevado) 70%) 0 100%,
+    linear-gradient(color-mix(in srgb, var(--fundo-backdrop) 65%, transparent), transparent),
+    linear-gradient(transparent, color-mix(in srgb, var(--fundo-backdrop) 65%, transparent)) 0 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 24px, 100% 24px, 100% 12px, 100% 12px;
+  background-attachment: local, local, scroll, scroll;
+}
+
+:root[data-tema="escuro"] .tb-aprovacao__conferir {
+  background:
+    linear-gradient(var(--fundo-lateral) 30%, transparent),
+    linear-gradient(transparent, var(--fundo-lateral) 70%) 0 100%,
+    linear-gradient(color-mix(in srgb, var(--fundo-backdrop) 72%, transparent), transparent),
+    linear-gradient(transparent, color-mix(in srgb, var(--fundo-backdrop) 72%, transparent)) 0 100%,
+    var(--fundo-lateral);
+  background-repeat: no-repeat;
+  background-size: 100% 26px, 100% 26px, 100% 14px, 100% 14px, 100% 100%;
+  background-attachment: local, local, scroll, scroll, local;
+}
+
+.tb-aprovacao--resolvida .tb-aprovacao__conferir {
+  max-height: 76px;
+}
+
+.tb-aprovacao__quem {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 13.5px;
+}
+
+/* Por que está perguntando, quando a razão não está na própria ação. */
+.tb-aprovacao__motivo {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: var(--raio-md);
+  background: var(--ambar-suave);
+  color: var(--texto);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.tb-aprovacao__motivo > svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--ambar);
+}
+
+.tb-aprovacao__campos {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--fundo-lateral);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.tb-aprovacao__campos > div {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.tb-aprovacao__campos dt {
+  color: var(--texto-secundario);
+}
+
+.tb-aprovacao__campos dd {
+  max-height: 140px;
+  margin: 0;
+  overflow-y: auto;
+  color: var(--texto);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rolagem) transparent;
+}
+
+.tb-aprovacao__dados {
+  margin-top: 10px;
+}
+
+.tb-aprovacao__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--texto-terciario);
+  font-size: 12.5px;
+}
+
+.tb-aprovacao__toggle:hover {
+  color: var(--texto);
+}
+
+.tb-aprovacao__pre {
+  margin: 6px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--fundo-lateral);
+  font-family: var(--fonte-mono);
+  font-size: 12px;
+  overflow-x: auto;
+  color: var(--texto-secundario);
+}
+
+.tb-aprovacao__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.tb-aprovacao__negar-forte {
+  background: var(--vermelho);
+  color: var(--texto-inverso);
+}
+
+.tb-aprovacao__negar-forte:hover:not(:disabled) {
+  background: var(--vermelho);
+  opacity: 0.9;
+}
+
+@media (max-width: 640px) {
+  .tb-aprovacao__detalhe {
+    max-height: min(220px, 32dvh);
+  }
+
+  .tb-aprovacao__conferir {
+    max-height: min(170px, 26dvh);
+  }
+}

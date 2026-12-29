@@ -1,0 +1,58 @@
+/* ---------- arquivo sobre a conversa ---------- */
+
+.tb-arquivo-sobre {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  display: grid;
+  padding: var(--esp-3);
+  /* Opaco: a conversa sai da frente e sobra lugar para o arquivo. */
+  background: var(--fundo);
+  pointer-events: none;
+  animation: surgir-opacidade var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-arquivo-sobre__quadro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--esp-6);
+  border: 2px dashed var(--borda-forte);
+  border-radius: var(--raio-xl);
+  text-align: center;
+}
+
+/* O personagem sobe e abre espaço para o que vem. */
+.tb-arquivo-sobre__boneco {
+  display: grid;
+  place-items: center;
+  min-height: 128px;
+  color: var(--texto-terciario);
+  animation: arquivo-sobre-subir var(--tempo-mola-suave) var(--mola-suave);
+}
+
+@keyframes arquivo-sobre-subir {
+  from {
+    transform: translateY(24px) scale(0.85);
+  }
+}
+
+.tb-arquivo-sobre__frase {
+  max-width: 320px;
+  margin: var(--esp-4) 0 0;
+  font-size: 17px;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.tb-arquivo-sobre__frase strong {
+  font-weight: var(--peso-forte);
+}
+
+.tb-arquivo-sobre__nota {
+  margin: var(--esp-1) 0 0;
+  font-size: 13px;
+  color: var(--texto-terciario);
+}

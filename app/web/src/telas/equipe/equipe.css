@@ -1,0 +1,499 @@
+/* Abas Conta, Equipe, Espaço e Instalação. O que é de toda aba está em `ajustes/comum.css`. */
+
+.tb-eq-titulo {
+  margin: 0;
+  font-weight: inherit;
+}
+
+.tb-config__rotulo-linha:has(.tb-eq-titulo) {
+  min-height: 32px;
+}
+
+.tb-eq-linha {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 11px 13px;
+}
+
+.tb-eq-linha--apagada .tb-pessoa,
+.tb-eq-linha--apagada .tb-eq-linha__textos {
+  opacity: 0.6;
+}
+
+.tb-eq-linha__textos {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 1px;
+}
+
+.tb-eq-linha__nome,
+.tb-eq-linha__sub {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.tb-eq-linha__nome {
+  gap: 7px;
+  color: var(--texto);
+  font-size: 14.5px;
+  line-height: 20px;
+}
+
+.tb-eq-linha__nome small {
+  flex: none;
+  color: var(--texto-secundario);
+  font-size: 12.5px;
+}
+
+.tb-eq-linha__sub {
+  color: var(--texto-secundario);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.tb-eq-linha__nome > span,
+.tb-eq-linha__sub > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* O e-mail encurta; quando a pessoa apareceu, não. */
+.tb-eq-linha__visto {
+  flex: none;
+  white-space: nowrap;
+}
+
+.tb-eq-linha__visto::before {
+  content: "·";
+  margin: 0 5px;
+}
+
+.tb-eq-papel {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 5px;
+  height: 32px;
+  padding: 0 8px 0 11px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--texto);
+  font-size: 13.5px;
+  transition: background-color var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-eq-papel svg {
+  color: var(--texto-secundario);
+}
+
+button.tb-eq-papel:hover,
+button.tb-eq-papel[data-state="open"] {
+  background: var(--fundo-hover);
+}
+
+/* A palavra fica alinhada com as que têm setinha. */
+.tb-eq-papel--fixo {
+  padding-right: 27px;
+  color: var(--texto-secundario);
+}
+
+.tb-eq-perfil {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 16px;
+}
+
+.tb-eq-perfil__campos {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 12px;
+}
+
+.tb-eq-perfil__pe {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tb-eq-perfil__foto {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.tb-eq-perfil__nome {
+  padding-top: 13px;
+  font-size: 16px;
+  font-weight: var(--peso-medio);
+  overflow-wrap: anywhere;
+}
+
+.tb-eq-perfil__sub {
+  margin-top: -8px;
+  color: var(--texto-secundario);
+  font-size: 13.5px;
+}
+
+.tb-eq-nome {
+  position: relative;
+}
+
+.tb-eq-nome__nota {
+  position: absolute;
+  top: 0;
+  right: 12px;
+  line-height: 36px;
+  color: var(--texto-secundario);
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.tb-eq-nome:has(.tb-eq-nome__nota:not(:empty):not(.tb-eq-nome__nota--erro)) input {
+  padding-right: 48px;
+}
+
+.tb-eq-nome__nota--erro {
+  position: static;
+  display: block;
+  margin-top: 6px;
+  color: var(--vermelho);
+  line-height: 18px;
+}
+
+.tb-eq-cores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tb-eq-cores button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #ffffff;
+}
+
+/* O alvo do toque é maior que a bolinha. */
+.tb-eq-cores button::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+
+.tb-eq-erro {
+  margin: 0;
+  padding: 0 2px;
+  color: var(--vermelho);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.tb-dialogo .tb-eq-erro {
+  margin-top: 8px;
+  padding: 0 8px;
+}
+
+.tb-eq-apagar strong {
+  color: var(--texto);
+  font-weight: var(--peso-medio);
+  overflow-wrap: anywhere;
+}
+
+.tb-dialogo__botao--perigo:disabled {
+  opacity: 0.4;
+}
+
+.tb-eq-ficha {
+  display: flex;
+  flex-direction: column;
+  max-width: 380px;
+  padding: 4px 13px 16px;
+}
+
+.tb-eq-ficha__acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.tb-eq-falha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px;
+  font-size: 14px;
+}
+
+.tb-eq-vazia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 44px 24px;
+  text-align: center;
+}
+
+.tb-eq-vazia strong {
+  font-size: 16px;
+  font-weight: var(--peso-forte);
+}
+
+.tb-eq-vazia p {
+  max-width: 340px;
+  margin: 6px 0 18px;
+  color: var(--texto-secundario);
+  font-size: 14px;
+  line-height: 20px;
+  text-wrap: pretty;
+}
+
+.tb-eq-convite {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+}
+
+.tb-eq-convite__topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tb-eq-convite__frase {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tb-eq-convite__frase strong {
+  font-size: 14.5px;
+  font-weight: var(--peso-medio);
+}
+
+.tb-eq-convite__frase span {
+  color: var(--texto-secundario);
+  font-size: 13px;
+}
+
+.tb-eq-convite__pe {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tb-eq-convite__papel {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--texto-secundario);
+  font-size: 13.5px;
+}
+
+.tb-eq-convite__email {
+  display: grid;
+  margin-bottom: -14px;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 8px;
+}
+
+/* 13 px do rótulo e 6 de respiro ficam em cima do campo: o botão desce para a mesma linha. */
+.tb-eq-convite__email .tb-botao {
+  height: 44px;
+  margin-top: 24px;
+}
+
+.tb-eq-medida,
+.tb-eq-andamento {
+  display: block;
+  height: 5px;
+  overflow: hidden;
+  border-radius: var(--raio-pilula);
+  background: var(--fundo-ativo);
+}
+
+.tb-eq-medida {
+  width: 96px;
+}
+
+.tb-eq-medida i,
+.tb-eq-andamento i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--texto-secundario);
+}
+
+.tb-eq-medida--apertada i {
+  background: var(--ambar);
+}
+
+.tb-eq-andamento {
+  margin: 0 13px 14px;
+}
+
+.tb-eq-andamento i {
+  background: var(--texto);
+  transition: width var(--tempo-painel) var(--curva-padrao);
+}
+
+.tb-eq-link {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 0 13px 14px 61px;
+}
+
+.tb-eq-link > span {
+  color: var(--texto-secundario);
+  font-size: 13px;
+}
+
+.tb-eq-nada {
+  margin: 0;
+  padding: 18px 13px;
+  color: var(--texto-secundario);
+  font-size: 14px;
+}
+
+.tb-eq-historico {
+  margin: 0;
+  padding: 4px 13px 10px;
+  list-style: none;
+}
+
+.tb-eq-historico__dia {
+  padding: 12px 0 4px;
+  color: var(--texto-secundario);
+  font-size: 12.5px;
+}
+
+.tb-eq-historico__linha {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 5px 0;
+  font-size: 13.5px;
+  line-height: 19px;
+}
+
+.tb-eq-historico__linha > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tb-eq-historico__linha strong {
+  font-weight: var(--peso-medio);
+}
+
+.tb-eq-historico__espaco,
+.tb-eq-historico__linha time {
+  color: var(--texto-secundario);
+}
+
+.tb-eq-historico__linha time {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.tb-eq-mais {
+  align-self: center;
+}
+
+.tb-eq-osso {
+  display: block;
+  height: 10px;
+  margin: 4px 0;
+  border-radius: 5px;
+  background: var(--fundo-esqueleto);
+  animation: eq-respirar 1.4s ease-in-out infinite alternate;
+}
+
+.tb-eq-osso--bola {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  border-radius: 50%;
+}
+
+@keyframes eq-respirar {
+  to {
+    opacity: 0.5;
+  }
+}
+
+@media (max-width: 560px) {
+  .tb-eq-perfil {
+    flex-direction: column;
+  }
+
+  .tb-eq-perfil__campos {
+    width: 100%;
+  }
+
+  /* Sem lugar para a palavra do lado: ela desce, alinhada com o nome. */
+  .tb-eq-linha:has(.tb-eq-papel) {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .tb-eq-linha:has(.tb-eq-papel) .tb-eq-linha__textos {
+    flex-basis: calc(100% - 48px);
+  }
+
+  .tb-eq-papel {
+    height: 36px;
+    margin-left: 37px;
+  }
+
+  .tb-eq-link {
+    padding-left: 13px;
+  }
+
+  .tb-eq-convite__email {
+    grid-template-columns: 1fr;
+    margin-bottom: 0;
+  }
+
+  .tb-eq-convite__email .tb-botao {
+    margin-top: 0;
+  }
+
+  .tb-eq-medida {
+    width: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-eq-osso {
+    animation: none;
+  }
+
+  .tb-eq-andamento i {
+    transition: none;
+  }
+}

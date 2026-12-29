@@ -1,0 +1,27 @@
+#raiz { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+.tb-barra {
+  app-region: drag;
+  background: var(--fundo-lateral);
+  padding-inline: var(--esp-2) 144px;
+  height: 36px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  overflow: hidden;
+  white-space: nowrap;
+  font-weight: var(--peso-medio);
+  user-select: none;
+}
+/* No Mac os três botões ficam à esquerda; no Windows e no Linux, à direita. */
+:root[data-sistema="mac"] .tb-barra { padding-inline: 84px var(--esp-2); }
+.tb-barra span { overflow: hidden; text-overflow: ellipsis; }
+.tb-barra button { app-region: no-drag; border: 0; background: none; color: inherit; cursor: pointer; border-radius: var(--raio-xs); padding: var(--esp-1) var(--esp-2); }
+.tb-barra button:hover { background: var(--fundo-hover); }
+/* A entrada foi feita para a janela inteira; aqui sobra o que está abaixo da barra. */
+#raiz > .tb-ent { flex: 1; min-height: 0; height: auto; }
+.tb-ent__form p { text-align: center; overflow-wrap: anywhere; }
+.tb-ent__form p:empty { display: none; }
+.tb-inicio__erro { color: var(--vermelho); }
+.tb-inicio__aviso { color: var(--texto-secundario); }
+.tb-ent__form .tb-ent__rodape { flex-direction: column; }

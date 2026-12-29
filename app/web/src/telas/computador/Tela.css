@@ -1,0 +1,135 @@
+.tb-pc-tela {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.tb-pc-tela__mesa {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.tb-pc-tela__alvo {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-pc-tela__alvo--pronta {
+  opacity: 1;
+}
+
+.tb-pc-tela__parada,
+.tb-pc-tela__fundo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.tb-pc-tela__fundo {
+  opacity: 0.45;
+  filter: saturate(0.6);
+}
+
+/* Com um texto por cima, a última imagem vira só uma lembrança de cor. */
+.tb-pc-tela:has(.tb-pc-tela__caiu) .tb-pc-tela__fundo {
+  opacity: 0.22;
+  filter: saturate(0.8) blur(10px);
+  transform: scale(1.06);
+}
+
+.tb-pc-tela__esqueleto {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--fundo-elevado) 55%, transparent) 50%, transparent 70%);
+  background-size: 220% 100%;
+  animation: tb-pc-reflexo 1.6s linear infinite;
+}
+
+.tb-pc-tela__aviso {
+  position: absolute;
+  z-index: 4;
+  bottom: 14px;
+  left: 50%;
+  padding: 6px 12px;
+  border-radius: var(--raio-pilula);
+  background: var(--fundo-elevado);
+  box-shadow: var(--sombra-pilula);
+  color: var(--texto-secundario);
+  font-size: 12.5px;
+  transform: translateX(-50%);
+  /* Conexão boa leva menos que isto, e aí o aviso nem aparece. */
+  animation: surgir-opacidade var(--tempo-rapido) var(--curva-padrao) 700ms backwards;
+}
+
+.tb-pc-tela__caiu {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+}
+
+.tb-pc-tela__caiu p {
+  max-width: 340px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.tb-pc-tela__flutuantes {
+  position: absolute;
+  z-index: 7;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  display: flex;
+  gap: 10px;
+}
+
+.tb-pc-tela__redondo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fundo-elevado);
+  box-shadow: var(--sombra-md);
+  color: var(--texto);
+}
+
+.tb-pc-tela__redondo[aria-pressed="true"] {
+  background: var(--texto);
+  color: var(--texto-inverso);
+}
+
+@keyframes tb-pc-reflexo {
+  from {
+    background-position: 160% 0;
+  }
+
+  to {
+    background-position: -60% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-pc-tela__esqueleto {
+    background: none;
+    animation: none;
+  }
+}

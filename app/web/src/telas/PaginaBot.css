@@ -1,0 +1,216 @@
+.tb-pagina-bot {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow-y: auto;
+  background: var(--fundo);
+  container-type: inline-size;
+}
+
+.tb-saber, .tb-saber__modal {
+  --alvo: calc(2 * var(--esp-5));
+  --letra: calc(var(--esp-4) - var(--esp-1) / 2);
+  --miuda: calc(var(--esp-3) + var(--esp-1) / 4);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.tb-saber {
+  width: min(100%, var(--largura-coluna));
+  margin-inline: auto;
+  padding: var(--esp-5) var(--esp-6) var(--altura-topo);
+  font-size: var(--letra);
+}
+
+.tb-saber__linha, .tb-saber__identidade, .tb-saber__item, .tb-saber__revisao, .tb-saber__guia, .tb-saber__rodape {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.tb-saber__linha > :first-child, .tb-saber__item > :first-child, .tb-saber__revisao > div, .tb-saber__guia > span {
+  min-width: 0;
+}
+
+.tb-saber > .tb-saber__linha { margin-inline-start: calc(-1 * var(--esp-3)); }
+.tb-saber .tb-btn-compartilhar { box-shadow: none; }
+.tb-saber__identidade {
+  justify-content: start;
+  gap: var(--esp-5);
+  margin-block: var(--esp-8) var(--esp-6);
+}
+.tb-saber__identidade > div { min-width: 0; }
+.tb-saber__identidade h1 {
+  margin: 0;
+  font: var(--titulo-pagina);
+  letter-spacing: var(--aperto-titulo);
+  text-wrap: balance;
+}
+
+.tb-saber__identidade small {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  margin-top: var(--esp-2);
+}
+
+.tb-saber__abas { display: flex; }
+.tb-saber .tb-segmentado__item { height: var(--esp-8); font-weight: var(--peso-medio); }
+.tb-saber__conteudo, .tb-saber__campos, .tb-saber__bloco, .tb-saber__form, .tb-saber__campos label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.tb-saber__conteudo {
+  gap: var(--esp-5);
+  margin-top: var(--esp-6);
+  animation: surgir-opacidade var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-saber__bloco { gap: var(--esp-2); }
+.tb-saber__bloco > .tb-saber__linha { padding-inline-start: var(--esp-1); }
+.tb-saber h2, .tb-saber__modal h2 {
+  font-size: var(--esp-4);
+  letter-spacing: var(--aperto-titulo);
+  font-weight: var(--peso-forte);
+  margin: 0;
+}
+.tb-saber__modal h2 { font-size: var(--esp-5); margin-bottom: var(--esp-2); }
+.tb-saber__bloco .tb-botao--fantasma, .tb-saber small, .tb-saber__modal small, .tb-saber__vazio {
+  color: var(--texto-secundario);
+  font-size: var(--miuda);
+}
+.tb-saber small, .tb-saber__modal small { line-height: 1.45; }
+.tb-saber__item small, .tb-saber__revisao small { display: block; margin-top: var(--esp-1); }
+.tb-saber__item, .tb-saber__vazio, .tb-saber__revisao, .tb-saber .tb-ajuste {
+  padding: var(--esp-4);
+}
+.tb-saber__item { padding-inline-end: var(--esp-2); }
+.tb-saber__item > div:first-child { flex: 1; }
+.tb-saber__fixada { flex: none; color: var(--texto-secundario); }
+.tb-saber__item p, .tb-saber__guia span, .tb-saber__revisao p, .tb-saber__modal p, .tb-saber__vazio {
+  margin: 0;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+.tb-saber__item p > svg, .tb-saber__guia span > svg {
+  color: var(--texto-secundario);
+  margin-inline-end: var(--esp-2);
+  vertical-align: text-bottom;
+}
+.tb-saber__guia, .tb-saber__mais {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: start;
+  color: var(--texto);
+  padding: 0;
+}
+.tb-saber__guia span { flex: 1; }
+.tb-saber__guia svg { flex: none; color: var(--texto-secundario); }
+.tb-saber__guia:hover > span, .tb-saber summary:hover { text-decoration: underline; text-underline-offset: var(--esp-1); }
+.tb-saber__mais {
+  text-align: center;
+  min-height: var(--alvo);
+  font-size: var(--miuda);
+  color: var(--texto-secundario);
+}
+.tb-saber__mais:hover { background: var(--fundo-hover); }
+.tb-saber__revisao { align-items: start; }
+.tb-saber__revisao small:first-child { margin: 0 0 var(--esp-1); }
+.tb-saber__campos { gap: var(--esp-4); overflow-y: auto; }
+.tb-saber__campos label { gap: var(--esp-2); font-size: var(--miuda); }
+.tb-saber__rosto { display: flex; flex-direction: column; gap: var(--esp-2); font-size: var(--miuda); }
+.tb-saber__formas, .tb-saber__cores { display: flex; flex-wrap: wrap; gap: var(--esp-2); align-items: center; }
+.tb-saber__forma-btn {
+  display: grid; place-items: center; padding: 3px; border: 0; background: transparent;
+  border-radius: var(--raio-md); cursor: pointer;
+}
+.tb-saber__forma-btn:hover { background: var(--fundo-hover); }
+.tb-saber__cor-btn {
+  display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 1.5px solid transparent;
+  border-radius: 50%; background: transparent; cursor: pointer;
+}
+.tb-saber__cor-btn--ativa { border-color: var(--texto); }
+.tb-saber__cor-bola { width: 18px; height: 18px; border-radius: 50%; display: block; }
+.tb-saber__campos .tb-campo-wrap { flex: 1; }
+.tb-saber details .tb-saber__campos { padding: 0 var(--esp-4) var(--esp-4); }
+.tb-saber summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--esp-4);
+  cursor: pointer;
+}
+.tb-saber summary::-webkit-details-marker { display: none; }
+.tb-saber details[open] summary svg { transform: rotate(180deg); }
+.tb-saber__rodape { justify-content: end; gap: var(--esp-2); }
+.tb-saber__form { min-height: 0; }
+.tb-saber__erro { min-height: var(--esp-6); color: var(--vermelho); font-size: var(--miuda); }
+.tb-saber__passos {
+  display: grid;
+  gap: var(--esp-4);
+  padding: 0;
+  margin: var(--esp-2) 0;
+  list-style: none;
+  counter-reset: passos;
+  line-height: 1.55;
+}
+.tb-saber__passos li {
+  display: grid;
+  grid-template-columns: var(--esp-6) minmax(0, 1fr);
+  gap: var(--esp-3);
+  counter-increment: passos;
+}
+.tb-saber__passos li::before {
+  content: counter(passos);
+  display: grid;
+  place-items: center;
+  height: var(--esp-6);
+  background: var(--fundo-balao-bot);
+  border-radius: var(--raio-pilula);
+  font-size: var(--miuda);
+}
+.tb-saber__esqueleto { display: grid; gap: var(--esp-6); }
+.tb-saber__esqueleto i {
+  display: block;
+  height: calc(var(--esp-8) * 2);
+  border-radius: var(--raio-lg);
+  background: var(--fundo-esqueleto);
+}
+.tb-saber__esqueleto i:nth-child(3) { height: calc(var(--altura-topo) * 3); }
+.tb-saber .tb-chave::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--esp-2) * -1) 0;
+}
+.tb-saber :is(.tb-icone-btn,.tb-botao,.tb-btn-compartilhar), .tb-saber__modal :is(.tb-botao,.tb-icone-btn) {
+  flex-shrink: 0;
+}
+@container (max-width: 36rem) {
+  .tb-saber { padding: var(--esp-3) var(--esp-4) var(--esp-8); }
+  .tb-saber__identidade { gap: var(--esp-3); margin-block: var(--esp-5); }
+  .tb-saber__identidade h1 { font-size: var(--esp-5); }
+  .tb-saber__abas { margin: 0; }
+  .tb-saber .tb-segmentado { width: 100%; justify-content: start; gap: var(--esp-3); flex-wrap: wrap; }
+  .tb-saber .tb-segmentado__item { padding: 0 var(--esp-2); }
+  .tb-saber :is(.tb-botao,.tb-segmentado__item,.tb-btn-compartilhar,.tb-icone-btn) { min-height: var(--alvo); min-width: var(--alvo); }
+  .tb-saber__conteudo { margin-top: var(--esp-4); gap: var(--esp-4); }
+  .tb-saber__item { gap: var(--esp-1); padding: var(--esp-3) var(--esp-1) var(--esp-3) var(--esp-3); }
+  .tb-saber__revisao { flex-direction: column; }
+  .tb-saber__revisao > :last-child:not(:first-child) { align-self: end; }
+  .tb-saber .tb-ajuste { padding: var(--esp-3); }
+  .tb-saber .tb-ajuste__controle { max-width: 55%; min-width: 0; }
+  .tb-saber .tb-ajuste:has(.tb-escolher-ia) { flex-direction: column; align-items: stretch; gap: var(--esp-2); }
+  .tb-saber .tb-ajuste__controle:has(.tb-escolher-ia) { max-width: 100%; }
+  .tb-saber .tb-escolher-ia { width: 100%; min-height: var(--alvo); }
+  .tb-saber .tb-ajuste__controle button:not(.tb-chave) { min-height: var(--alvo); }
+  .tb-saber__item:has(.tb-saber__fixada) { position: relative; }
+  .tb-saber__fixada { position: absolute; right: var(--esp-4); top: var(--esp-2); }
+  .tb-saber__item:has(.tb-saber__fixada) > button { align-self: end; }
+}
+@media (max-width: 36rem) {
+  .tb-saber__modal :is(.tb-botao,.tb-icone-btn) { min-height: var(--alvo); min-width: var(--alvo); }
+}

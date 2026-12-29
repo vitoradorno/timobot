@@ -1,0 +1,82 @@
+.tb-atalhos {
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0 calc(var(--esp-2) * -1);
+  padding: 0 var(--esp-2);
+}
+
+.tb-atalhos__colunas {
+  columns: 2 280px;
+  column-gap: var(--esp-8);
+}
+
+.tb-atalhos section {
+  break-inside: avoid;
+  padding-bottom: var(--esp-5);
+}
+
+.tb-atalhos h3 {
+  margin: 0 0 var(--esp-1);
+  font-size: 13px;
+  font-weight: var(--peso-forte);
+  color: var(--texto-secundario);
+}
+
+.tb-atalhos dl {
+  margin: 0;
+}
+
+.tb-atalhos dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  min-height: 36px;
+  border-bottom: 1px solid var(--divisor);
+}
+
+.tb-atalhos dl > div:last-child {
+  border-bottom: 0;
+}
+
+.tb-atalhos dt {
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.tb-atalhos dd {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--esp-1);
+  margin: 0;
+  font-size: 12px;
+  color: var(--texto-terciario);
+}
+
+.tb-tecla {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--borda-forte);
+  border-bottom-width: 2px;
+  border-radius: var(--raio-xs);
+  background: var(--fundo-elevado);
+  font: 500 12px/1 var(--fonte);
+  color: var(--texto);
+  white-space: nowrap;
+}
+
+/* O único botão da janela de "a ajuda não abriu", que não pode depender do estilo dela. */
+.tb-ajuda-falhou {
+  height: 36px;
+  padding: 0 var(--esp-4);
+  border: 0;
+  border-radius: var(--raio-pilula);
+  background: var(--fundo-botao-suave);
+  font-weight: var(--peso-medio);
+  color: var(--texto);
+}

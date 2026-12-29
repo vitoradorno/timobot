@@ -1,0 +1,174 @@
+/* Ações da mensagem ao passar o mouse ou chegar pelo teclado */
+.tb-acoes-msg {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--tempo-instantaneo) var(--curva-padrao);
+}
+
+.tb-acoes-msg--embaixo {
+  align-self: flex-start;
+  margin: 0 0 0 -6px;
+}
+
+.tb-linha-msg:hover .tb-acoes-msg,
+.tb-linha-msg:focus-within .tb-acoes-msg,
+.tb-acoes-msg--visivel {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.tb-acoes-msg button {
+  color: var(--texto-terciario);
+}
+
+.tb-acoes-msg button:hover,
+.tb-acoes-msg button[data-state="open"] {
+  color: var(--texto);
+}
+
+.tb-acoes-msg__emojis {
+  z-index: 60;
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  background: var(--fundo-elevado);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pilula);
+  box-shadow: var(--sombra-md);
+}
+
+.tb-acoes-msg__emoji {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 16px;
+  transition:
+    transform var(--tempo-instantaneo) var(--curva-padrao),
+    background-color var(--tempo-instantaneo) var(--curva-padrao);
+}
+
+.tb-acoes-msg__emoji:hover,
+.tb-acoes-msg__emoji[aria-pressed="true"] {
+  background: var(--fundo-hover);
+}
+
+.tb-acoes-msg__emoji:hover {
+  transform: scale(1.14);
+}
+
+/* Folha de baixo, aberta pelo toque longo */
+.tb-folha-acoes__fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--fundo-backdrop);
+  animation: surgir-opacidade var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-folha-acoes {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 61;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: var(--esp-5) var(--esp-3) max(var(--esp-4), env(safe-area-inset-bottom));
+  background: var(--fundo-elevado);
+  border-radius: var(--raio-modal) var(--raio-modal) 0 0;
+  box-shadow: var(--sombra-lg);
+  outline: none;
+  animation: tb-folha-acoes-subir var(--tempo-medio) var(--curva-padrao);
+}
+
+@keyframes tb-folha-acoes-subir {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.tb-folha-acoes__previa {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin: 0 var(--esp-8) var(--esp-3) var(--esp-2);
+  overflow: hidden;
+  color: var(--texto-secundario);
+  font-size: 13.5px;
+  overflow-wrap: anywhere;
+}
+
+.tb-folha-acoes__emojis {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 var(--esp-2) var(--esp-3);
+  border-bottom: 1px solid var(--divisor);
+}
+
+.tb-folha-acoes__emojis .tb-acoes-msg__emoji {
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
+}
+
+.tb-folha-acoes__lista {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--esp-2);
+}
+
+.tb-folha-acoes__item {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  min-height: 48px;
+  padding: 0 var(--esp-2);
+  border: 0;
+  border-radius: var(--raio-md);
+  background: transparent;
+  color: var(--texto);
+  font-size: 15px;
+  text-align: left;
+}
+
+.tb-folha-acoes__item:active {
+  background: var(--fundo-hover);
+}
+
+.tb-folha-acoes__fechar {
+  position: absolute;
+  top: var(--esp-2);
+  right: var(--esp-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--texto-secundario);
+}
+
+/* Telas de toque: as ações vivem na folha, e a seleção nativa não briga com o toque longo. */
+@media (pointer: coarse) {
+  .tb-acoes-msg--lado {
+    display: none;
+  }
+
+  .tb-balao {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .tb-acoes-msg--embaixo button {
+    width: 40px !important;
+    height: 40px !important;
+  }
+}

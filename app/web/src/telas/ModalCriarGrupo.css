@@ -1,0 +1,430 @@
+.tb-grupo-modal {
+  max-height: calc(100dvh - 32px);
+}
+
+.tb-grupo {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.tb-grupo__corpo {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  /* o anel de foco não pode ser cortado pela rolagem */
+  margin: 0 -4px;
+  padding: 2px 4px 4px;
+}
+
+.tb-grupo__corpo > * {
+  flex: none;
+}
+
+.tb-grupo__rotulo {
+  padding: 0;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: var(--peso-medio);
+  color: var(--texto);
+}
+
+.tb-grupo__nome {
+  height: 44px;
+  margin-bottom: var(--esp-5);
+}
+
+.tb-grupo__linha {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--esp-3);
+}
+
+.tb-grupo__contagem {
+  font-size: 12.5px;
+  color: var(--texto-terciario);
+}
+
+.tb-grupo__busca {
+  margin-bottom: var(--esp-1);
+}
+
+.tb-grupo__bots {
+  /* Cinco linhas e meia: a metade cortada mostra que a lista continua. */
+  max-height: min(286px, 32vh);
+  overflow-y: auto;
+  margin: 0 -8px var(--esp-5);
+}
+
+.tb-grupo__vazio {
+  margin: 0;
+  padding: var(--esp-4) var(--esp-2);
+  font-size: 13.5px;
+  color: var(--texto-secundario);
+  overflow-wrap: anywhere;
+}
+
+.tb-grupo__bot {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  min-height: 52px;
+  padding: var(--esp-1) var(--esp-2);
+  border-radius: var(--raio-md);
+  cursor: pointer;
+}
+
+.tb-grupo__bot:hover {
+  background: var(--fundo-hover);
+}
+
+.tb-grupo__bot-textos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tb-grupo__bot-nome,
+.tb-grupo__bot-resumo {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb-grupo__bot-nome {
+  font-size: 14px;
+  font-weight: var(--peso-medio);
+}
+
+.tb-grupo__bot-resumo {
+  font-size: 12.5px;
+  color: var(--texto-secundario);
+}
+
+.tb-grupo__marca {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--borda-forte);
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: var(--peso-forte);
+  font-variant-numeric: tabular-nums;
+}
+
+.tb-grupo__bot input:checked ~ .tb-grupo__marca {
+  border-color: var(--texto);
+  background: var(--texto);
+  color: var(--texto-inverso);
+}
+
+.tb-grupo__bot:has(input:focus-visible),
+.tb-grupo__modo:has(input:focus-visible),
+.tb-grupo__chip:has(input:focus-visible) {
+  outline: 2px solid var(--azul);
+  outline-offset: -2px;
+}
+
+.tb-grupo__modos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--esp-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tb-grupo__modos legend {
+  float: left;
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.tb-grupo__modo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  padding: var(--esp-2) var(--esp-2) var(--esp-3);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-lg);
+  cursor: pointer;
+  transition: border-color var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-grupo__modo:hover {
+  border-color: var(--borda-forte);
+}
+
+.tb-grupo__modo:has(input:checked) {
+  border-color: var(--texto);
+  box-shadow: inset 0 0 0 1px var(--texto);
+}
+
+.tb-grupo__modo-textos {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 var(--esp-1);
+}
+
+.tb-grupo__modo-nome {
+  font-size: 13.5px;
+  font-weight: var(--peso-forte);
+  line-height: 18px;
+}
+
+.tb-grupo__modo-explica {
+  font-size: 12.5px;
+  line-height: 17px;
+  color: var(--texto-secundario);
+  text-wrap: pretty;
+}
+
+.tb-grupo__lider {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  margin: var(--esp-4) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.tb-grupo__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  height: 32px;
+  padding: 0 var(--esp-3) 0 6px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pilula);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.tb-grupo__chip span:nth-of-type(2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb-grupo__chip:has(input:checked) {
+  border-color: var(--texto);
+}
+
+.tb-grupo__chip svg {
+  flex: none;
+}
+
+.tb-grupo__pe {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--esp-2);
+  flex: none;
+  padding-top: var(--esp-4);
+}
+
+.tb-grupo__falta {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  color: var(--texto-terciario);
+  text-wrap: balance;
+}
+
+/* Largura fixa: trocar o rótulo não mexe no rodapé. */
+.tb-grupo__salvar {
+  min-width: 112px;
+}
+
+/* ---------- prévia de cada jeito ---------- */
+
+.tb-cena {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-1);
+  height: 80px;
+  padding: var(--esp-2);
+  border-radius: var(--raio-md);
+  background: var(--fundo-palco);
+  overflow: hidden;
+}
+
+.tb-cena__pergunta {
+  display: grid;
+  place-items: center;
+  align-self: flex-end;
+  width: 32px;
+  height: 12px;
+  border-radius: var(--raio-pilula);
+  background: var(--fundo-balao-voce);
+  color: var(--texto-inverso);
+  font-size: 9px;
+  line-height: 1;
+}
+
+.tb-cena__bots {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--esp-3);
+}
+
+.tb-cena__bot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-1);
+}
+
+.tb-cena__fala {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 24px;
+  height: 13px;
+  border-radius: var(--raio-pilula);
+  background: var(--fundo-elevado);
+  box-shadow: var(--sombra-xs);
+  opacity: 0;
+  animation: cena-fala 3.6s var(--curva-padrao) infinite;
+}
+
+.tb-cena__fala i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--texto-terciario);
+}
+
+.tb-cena--todos [data-lugar="1"] .tb-cena__fala {
+  animation-delay: 0.6s;
+}
+
+.tb-cena--todos [data-lugar="2"] .tb-cena__fala {
+  animation-delay: 1.2s;
+}
+
+/* O do meio decide, e chama um colega. */
+.tb-cena--lider [data-lugar="0"] {
+  order: 1;
+}
+
+.tb-cena--lider [data-lugar="1"] {
+  order: 2;
+}
+
+.tb-cena--lider [data-lugar="2"] {
+  order: 0;
+}
+
+.tb-cena--lider [data-lugar="0"] .tb-cena__fala {
+  animation-name: cena-decide;
+}
+
+.tb-cena--lider [data-lugar="1"] .tb-cena__fala {
+  animation-delay: 1s;
+}
+
+.tb-cena--lider [data-lugar="2"] .tb-cena__fala,
+.tb-cena--mencao [data-lugar="0"] .tb-cena__fala,
+.tb-cena--mencao [data-lugar="2"] .tb-cena__fala {
+  animation: none;
+}
+
+.tb-cena--mencao [data-lugar="1"] .tb-cena__fala {
+  animation-delay: 0.6s;
+}
+
+@keyframes cena-fala {
+  0% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  8%,
+  72% {
+    opacity: 1;
+    transform: none;
+  }
+  82%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes cena-decide {
+  0% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  8%,
+  26% {
+    opacity: 1;
+    transform: none;
+  }
+  32%,
+  52% {
+    opacity: 0;
+  }
+  58%,
+  82% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Parado, a prévia mostra quem fala. */
+@media (prefers-reduced-motion: reduce) {
+  .tb-cena--todos .tb-cena__fala,
+  .tb-cena--lider [data-lugar="0"] .tb-cena__fala,
+  .tb-cena--mencao [data-lugar="1"] .tb-cena__fala {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .tb-grupo-modal {
+    padding: var(--esp-4);
+  }
+
+  .tb-grupo__modos {
+    grid-template-columns: 1fr;
+  }
+
+  .tb-grupo__modo {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--esp-3);
+    padding: var(--esp-2);
+  }
+
+  .tb-grupo__modo .tb-cena {
+    flex: none;
+    width: 112px;
+  }
+
+  .tb-grupo__chip {
+    height: 40px;
+  }
+
+  .tb-grupo__pe .tb-botao {
+    height: 40px;
+  }
+
+  .tb-grupo__falta {
+    font-size: 12px;
+  }
+}

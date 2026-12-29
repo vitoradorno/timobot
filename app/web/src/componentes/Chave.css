@@ -1,0 +1,48 @@
+.tb-chave {
+  position: relative;
+  width: 40px;
+  height: 24px;
+  padding: 2px;
+  border: 0;
+  border-radius: var(--raio-pilula);
+  background: var(--chave-desligada);
+  transition: background-color var(--tempo-rapido) var(--curva-padrao);
+  flex: none;
+}
+
+.tb-chave[data-state="checked"] {
+  background: var(--chave-ligada);
+}
+
+.tb-chave:disabled {
+  opacity: 0.45;
+}
+
+.tb-chave__bolinha {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform var(--tempo-rapido) var(--curva-padrao);
+  transform: translateX(0);
+}
+
+.tb-chave__bolinha[data-state="checked"] {
+  transform: translateX(16px);
+}
+
+.tb-chave--pequena {
+  width: 32px;
+  height: 20px;
+}
+
+.tb-chave--pequena .tb-chave__bolinha {
+  width: 16px;
+  height: 16px;
+}
+
+.tb-chave--pequena .tb-chave__bolinha[data-state="checked"] {
+  transform: translateX(12px);
+}

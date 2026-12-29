@@ -1,0 +1,137 @@
+.tb-cartao-arquivos {
+  width: min(560px, 100%);
+}
+
+.tb-cartao-arquivos ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tb-cartao-arquivos > .tb-botao {
+  margin-top: 8px;
+}
+
+.tb-arquivo {
+  overflow: hidden;
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  background: var(--fundo-elevado);
+  animation: surgir-opacidade var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-arquivo--sozinho {
+  width: min(400px, 100%);
+  border-radius: 18px;
+}
+
+/* A primeira página espia por cima do pé, como papel saindo de uma gaveta. */
+.tb-arquivo__miniatura {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 128px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-bottom: 1px solid var(--divisor);
+  background: var(--fundo-palco);
+}
+
+.tb-arquivo--sozinho .tb-arquivo__miniatura {
+  height: 212px;
+}
+
+.tb-arquivo__miniatura img {
+  align-self: flex-start;
+  width: calc(100% - 32px);
+  margin-top: 16px;
+  border-radius: 6px 6px 0 0;
+  box-shadow: var(--sombra-sm);
+  transition: transform var(--tempo-medio) var(--curva-padrao);
+}
+
+.tb-arquivo__miniatura:hover img {
+  transform: translateY(-4px);
+}
+
+/* Imagem aparece inteira: não é uma folha que espia. */
+.tb-arquivo__miniatura--imagem img {
+  align-self: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: scale-down;
+}
+
+.tb-arquivo__miniatura--imagem:hover img {
+  transform: none;
+}
+
+.tb-arquivo__miniatura:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: -2px;
+}
+
+.tb-arquivo__pe {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 9px 14px;
+}
+
+.tb-arquivo--sozinho .tb-arquivo__pe {
+  gap: 10px;
+  padding: 10px 10px 11px;
+}
+
+.tb-arquivo__tipo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+}
+
+.tb-arquivo__textos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tb-arquivo__nome {
+  overflow: hidden;
+  font-size: 13.5px;
+  font-weight: var(--peso-medio);
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb-arquivo__tamanho {
+  color: var(--texto-secundario);
+  font-size: 12.5px;
+  line-height: 16px;
+}
+
+.tb-arquivo__acoes {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+
+.tb-arquivo__acoes .tb-botao {
+  height: 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-arquivo__miniatura:hover img {
+    transform: none;
+  }
+}

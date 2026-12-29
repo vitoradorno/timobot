@@ -1,0 +1,20 @@
+# OPCIONAL, e desligado por padrão: computador completo para cada bot, com o Timobot dentro do Docker.
+#
+# LEIA ANTES. Para criar os computadores, o Timobot precisa do socket do Docker, e quem tem o socket manda na
+# máquina inteira: se alguém achar uma falha no Timobot, leva o servidor junto, e não só o contêiner. O Timobot
+# instalado direto na máquina (../instalar.sh) com o Caddy na frente (../caddy) é o caminho recomendado para isso.
+#
+# Para ligar mesmo assim: preencha TIMOBOT_PASTA e GRUPO_DO_DOCKER no .env, crie a pasta e rode com os dois arquivos:
+#   sudo mkdir -p /srv/timobot && sudo chown 1000:1000 /srv/timobot
+#   docker compose -f docker-compose.yml -f docker-compose.computador.yml up -d --build
+services:
+  timobot:
+    environment:
+      TIMOBOT_COMPUTADOR: completo
+      # O Docker monta pastas pelo caminho da máquina: dentro e fora precisam ser o mesmo.
+      TIMOBOT_DADOS: ${TIMOBOT_PASTA:?diga no .env a pasta dos dados, como /srv/timobot}/timobot
+    volumes:
+      - ${TIMOBOT_PASTA}:${TIMOBOT_PASTA}
+      - /var/run/docker.sock:/var/run/docker.sock
+    group_add:
+      - "${GRUPO_DO_DOCKER:?diga no .env o número do grupo, do comando: getent group docker | cut -d: -f3}"

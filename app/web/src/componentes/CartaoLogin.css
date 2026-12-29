@@ -1,0 +1,60 @@
+.tb-login__campos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tb-login__senha {
+  position: relative;
+}
+
+.tb-login__senha .tb-campo {
+  padding-right: 28px;
+}
+
+.tb-login__senha .tb-icone-btn {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+}
+
+.tb-login__erro {
+  margin: 0;
+  color: var(--vermelho);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.tb-login__guardar {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+
+.tb-login__guardar small {
+  display: block;
+  margin-top: 1px;
+  color: var(--texto-secundario);
+  font-size: 12.5px;
+  text-wrap: balance;
+}
+
+/* "Entrar" e "Entrando…" ocupam o mesmo espaço: os botões ao lado não andam. */
+.tb-login__entrar {
+  min-width: 98px;
+}
+
+@media (max-width: 480px) {
+  /* As três saídas cabem numa linha só. */
+  .tb-login .tb-aprovacao__acoes .tb-botao {
+    padding: 0 12px;
+  }
+
+  .tb-login__entrar {
+    min-width: 94px;
+  }
+}

@@ -1,0 +1,414 @@
+/* Histórico */
+.tb-rot-hist-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+}
+
+.tb-rot-hist-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--raio-md);
+  border: 1px solid var(--borda);
+  background: var(--fundo-elevado);
+}
+
+.tb-rot-hist-item__topo {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  flex-wrap: wrap;
+}
+
+.tb-rot-hist-item__data {
+  font-size: 12.5px;
+  color: var(--texto-secundario);
+}
+
+.tb-rot-hist-item__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: var(--azul);
+  font-size: 12.5px;
+  font-weight: var(--peso-medio);
+  padding: 2px var(--esp-1);
+}
+
+.tb-rot-hist-item__link:hover {
+  text-decoration: underline;
+}
+
+.tb-rot-hist-item__texto {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--texto);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.tb-rot-selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px var(--esp-2);
+  border-radius: var(--raio-pilula);
+  font-size: 12px;
+  font-weight: var(--peso-medio);
+  background: var(--fundo-botao-suave);
+  color: var(--texto);
+}
+
+.tb-rot-selo__ponto {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--raio-pilula);
+  background: var(--texto-terciario);
+}
+
+.tb-rot-selo--concluida {
+  background: var(--verde-suave);
+}
+
+.tb-rot-selo--concluida .tb-rot-selo__ponto {
+  background: var(--verde);
+}
+
+.tb-rot-selo--erro {
+  background: var(--vermelho-suave);
+}
+
+.tb-rot-selo--erro .tb-rot-selo__ponto {
+  background: var(--vermelho);
+}
+
+.tb-rot-selo--adiada {
+  background: var(--ambar-suave);
+}
+
+.tb-rot-selo--adiada .tb-rot-selo__ponto {
+  background: var(--ambar);
+}
+
+/* Esqueleto e vazio */
+.tb-rot-skel-linha {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 84px;
+  gap: var(--esp-3);
+  align-items: center;
+  height: 58px;
+  padding: 0 var(--esp-4);
+  border-radius: var(--raio-md);
+  border: 1px solid var(--borda);
+  background: var(--fundo-elevado);
+}
+
+.tb-rot-skel {
+  height: 14px;
+  border-radius: var(--raio-xs);
+  background: var(--fundo-esqueleto);
+  animation: esqueleto-pulso 1.4s ease-in-out infinite;
+}
+
+.tb-rot-skel--pill {
+  height: 20px;
+  border-radius: var(--raio-pilula);
+}
+
+.tb-rot-vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-3);
+  padding: var(--esp-8) var(--esp-4);
+  text-align: center;
+}
+
+.tb-rot-vazio__titulo {
+  font-size: 15px;
+  font-weight: var(--peso-forte);
+  color: var(--texto);
+}
+
+.tb-rot-vazio__texto {
+  margin: 0;
+  max-width: 380px;
+  font-size: 13.5px;
+  color: var(--texto-secundario);
+  line-height: 1.5;
+}
+
+/* Lista de rotinas do bot: colunas alinhadas ao pixel com o cabeçalho */
+.tb-rot-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+}
+
+.tb-rot-lista__cabecalho {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px 96px 104px 48px;
+  gap: var(--esp-2);
+  padding: 0 var(--esp-3);
+  font-size: 12px;
+  font-weight: var(--peso-medio);
+  color: var(--texto-terciario);
+}
+
+.tb-rot-lista__itens {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+}
+
+.tb-rot-lista__item {
+  display: flex;
+  align-items: center;
+  border-radius: var(--raio-md);
+  border: 1px solid var(--borda);
+  background: var(--fundo-elevado);
+  transition: background-color var(--tempo-rapido) var(--curva-padrao), border-color var(--tempo-rapido) var(--curva-padrao);
+}
+
+.tb-rot-lista__item:hover {
+  background: var(--fundo-hover);
+  border-color: var(--borda-forte);
+}
+
+.tb-rot-lista__item--pausada {
+  border-color: var(--vermelho);
+}
+
+.tb-rot-lista__abrir {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px 96px 104px;
+  gap: var(--esp-2);
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding: var(--esp-3) 0 var(--esp-3) var(--esp-3);
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.tb-rot-lista__col-principal {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-width: 0;
+}
+
+.tb-rot-lista__ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--raio-sm);
+  background: var(--fundo-lateral);
+  color: var(--texto-secundario);
+  flex: none;
+}
+
+.tb-rot-lista__item--pausada .tb-rot-lista__ic {
+  background: var(--vermelho-suave);
+  color: var(--vermelho);
+}
+
+.tb-rot-lista__textos {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.tb-rot-lista__nome {
+  display: block;
+  font-size: 13.5px;
+  font-weight: var(--peso-forte);
+  color: var(--texto);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb-rot-lista__quando {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--texto-secundario);
+}
+
+.tb-rot-lista__quando-texto {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb-rot-lista__tag-conf {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: var(--raio-pilula);
+  background: var(--fundo-botao-suave);
+  font-size: 11px;
+  color: var(--texto-secundario);
+  flex: none;
+}
+
+.tb-rot-lista__meta {
+  font-size: 12px;
+  color: var(--texto-secundario);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb-rot-lista__meta--apagado {
+  color: var(--texto-terciario);
+}
+
+.tb-rot-lista__res {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  padding: 2px var(--esp-2);
+  border-radius: var(--raio-pilula);
+  font-size: 11.5px;
+  font-weight: var(--peso-medio);
+  white-space: nowrap;
+}
+
+.tb-rot-lista__res--ok {
+  background: var(--verde-suave);
+  color: var(--texto);
+}
+
+.tb-rot-lista__res--erro {
+  background: var(--vermelho-suave);
+  color: var(--vermelho);
+}
+
+.tb-rot-lista__res--aviso {
+  background: var(--ambar-suave);
+  color: var(--texto);
+}
+
+.tb-rot-lista__res--neutro {
+  background: var(--fundo-botao-suave);
+  color: var(--texto-secundario);
+}
+
+.tb-rot-lista__chave {
+  display: flex;
+  justify-content: flex-end;
+  width: 56px;
+  padding: 0 var(--esp-3) 0 var(--esp-2);
+  flex: none;
+}
+
+/* Responsivo: celular 390px sem rolagem horizontal e alvos de toque >= 40px */
+@media (max-width: 640px) {
+  .tb-rot-topo {
+    padding: var(--esp-3) var(--esp-4);
+  }
+
+  .tb-rot-corpo {
+    padding: var(--esp-4);
+  }
+
+  .tb-rot-gatilho-grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tb-rot-atalho {
+    min-height: 40px;
+  }
+
+  .tb-rot-dia {
+    width: 40px;
+    height: 40px;
+  }
+
+  .tb-rot-detalhes__linha {
+    grid-template-columns: 1fr;
+  }
+
+  .tb-rot-conf__entrada {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tb-rot-lista__cabecalho {
+    display: none;
+  }
+
+  /* Em 390px cada rotina vira um cartão com nome/horário + chave no topo e resultado/meta embaixo */
+  .tb-rot-lista__item {
+    position: relative;
+    align-items: flex-start;
+  }
+
+  .tb-rot-lista__abrir {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--esp-2);
+    padding: var(--esp-3);
+    padding-right: 60px;
+  }
+
+  .tb-rot-lista__col-principal {
+    flex: 1 0 100%;
+    padding-right: var(--esp-1);
+  }
+
+  .tb-rot-lista__res {
+    order: 2;
+  }
+
+  .tb-rot-lista__meta {
+    order: 3;
+    font-size: 12px;
+  }
+
+  .tb-rot-lista__meta::before {
+    content: attr(data-rotulo) ": ";
+    color: var(--texto-terciario);
+  }
+
+  /* Quem nunca rodou já diz isso no resultado. */
+  .tb-rot-lista__meta--nunca {
+    display: none;
+  }
+
+  .tb-rot-lista__chave {
+    position: absolute;
+    top: var(--esp-3);
+    right: var(--esp-3);
+    width: auto;
+    padding: 0;
+  }
+
+  .tb-rot-rodape {
+    padding: var(--esp-3) var(--esp-4);
+    flex-wrap: wrap;
+  }
+
+  .tb-rot-rodape button {
+    min-height: 40px;
+  }
+}

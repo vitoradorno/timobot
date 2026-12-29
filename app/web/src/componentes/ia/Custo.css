@@ -1,0 +1,16 @@
+.tb-custo {
+  flex: none;
+  min-width: 36px;
+  color: var(--texto-secundario);
+  font-size: 12.5px;
+  text-align: right;
+}
+
+.tb-custo i {
+  color: var(--texto-desabilitado);
+  font-style: normal;
+}
+
+.tb-custo .tb-custo__aceso {
+  color: var(--texto);
+}

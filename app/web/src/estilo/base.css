@@ -1,0 +1,477 @@
+/* Sistema de design do Timobot: medidas reais em px, tema claro e escuro. */
+
+:root {
+  color-scheme: light;
+
+  /* Superfícies */
+  --fundo: #fcfcfc;
+  --fundo-elevado: #ffffff;
+  --fundo-campo: #ffffff;
+  --fundo-lateral: #f5f5f5;
+  --fundo-hover: #ececec;
+  --fundo-ativo: #e4e4e4;
+  --fundo-botao-suave: #ebebeb;
+  --fundo-botao-suave-hover: #e0e0e0;
+  --fundo-balao-bot: #f0f0f0;
+  --fundo-balao-bot-topo: #f2f2f2;
+  --fundo-balao-bot-base: #ededed;
+  --fundo-balao-voce: #242424;
+  --fundo-balao-voce-topo: #2c2c2c;
+  --fundo-balao-voce-base: #1a1a1a;
+  --fundo-codigo: rgba(0, 0, 0, 0.06);
+  --fundo-backdrop: rgba(0, 0, 0, 0.5);
+  --fundo-esqueleto: #e6e6e6;
+
+  /* Bordas */
+  --borda: #e6e6e6;
+  --borda-lateral: #e3e3e3;
+  --borda-forte: #d4d4d4;
+  --borda-campo: #dcdcdc;
+  --borda-suave-campo: #dedede;
+  --borda-foco: #9e9e9e;
+  --divisor: #ededed;
+
+  /* Texto */
+  --texto: #1c1c1c;
+  --texto-secundario: #636363;
+  --texto-terciario: #757575;
+  --texto-desabilitado: #b2b2b2;
+  --texto-inverso: #ffffff;
+  --olho: #ffffff;
+
+  /* Acentos */
+  --cor-bot: #1a1a1a;
+  --azul: #016ee4;
+  --chave-ligada: #1780f3;
+  --chave-desligada: #dedede;
+  --azul-hover: #015fc6;
+  --azul-suave: rgba(1, 110, 228, 0.12);
+  --laranja: #fe9301;
+  --verde: #16a34a;
+  --verde-suave: rgba(22, 163, 74, 0.12);
+  --vermelho: #dc2626;
+  --vermelho-suave: rgba(220, 38, 38, 0.1);
+  --ambar: #d97706;
+  --ambar-suave: rgba(217, 119, 6, 0.12);
+
+  /* Rolagem */
+  --rolagem: rgba(0, 0, 0, 0.14);
+  --rolagem-hover: rgba(0, 0, 0, 0.28);
+
+  /* Espaço */
+  --esp-1: 4px;
+  --esp-2: 8px;
+  --esp-3: 12px;
+  --esp-4: 16px;
+  --esp-5: 20px;
+  --esp-6: 24px;
+  --esp-8: 32px;
+
+  /* Raios */
+  --raio-xs: 6px;
+  --raio-sm: 8px;
+  --raio-md: 12px;
+  --raio-lg: 16px;
+  --raio-xl: 20px;
+  --raio-modal: 24px;
+  --raio-pilula: 9999px;
+
+  /* Sombras */
+  --sombra-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --sombra-sm: 0 2px 8px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.03);
+  --sombra-md: 0 6px 24px rgba(0, 0, 0, 0.09), 0 1px 3px rgba(0, 0, 0, 0.05);
+  --sombra-lg: 0 16px 48px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.06);
+  --sombra-paleta: 0 20px 60px rgba(0, 0, 0, 0.18), 0 2px 10px rgba(0, 0, 0, 0.08);
+  --sombra-pilula: 0 4px 14px rgba(0, 0, 0, 0.07), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  /* o computador do bot, visto de fora */
+  --sombra-janela: 0 1px 2px rgba(0, 0, 0, 0.05), 0 12px 32px -8px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.07);
+  --fundo-palco: #f3f3f2;
+  --fundo-terminal: #f6f6f5;
+
+  /* Tempos e curvas */
+  --tempo-instantaneo: 90ms;
+  --tempo-rapido: 150ms;
+  --tempo-medio: 230ms;
+  --tempo-painel: 300ms;
+  --curva-padrao: cubic-bezier(0.22, 1, 0.36, 1);
+  --curva-painel: cubic-bezier(0.2, 0, 0, 1);
+  /* Molas: só para personagem e para o que nasce junto com ele. A duração faz parte da curva. */
+  --tempo-mola: 620ms;
+  --mola: linear(0, 0.046, 0.155, 0.299, 0.45, 0.597, 0.725, 0.832, 0.918, 0.98, 1.023, 1.048, 1.062, 1.065, 1.062, 1.054, 1.045, 1.035, 1.026, 1.018, 1.011, 1.005, 1.001, 0.998, 1);
+  --tempo-mola-suave: 520ms;
+  --mola-suave: linear(0, 0.038, 0.125, 0.233, 0.348, 0.456, 0.555, 0.642, 0.715, 0.776, 0.826, 0.866, 0.898, 0.923, 0.942, 0.957, 0.969, 0.977, 0.984, 0.989, 0.992, 0.995, 0.996, 0.998, 1);
+
+  /* Tipografia */
+  --fonte: "Geist Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --peso-medio: 440;
+  --peso-forte: 540;
+  /* Telas de entrada, boas-vindas e páginas inteiras. O corpo do app continua em 13 a 15 px. */
+  --titulo-grande: var(--peso-forte) 32px/1.14 var(--fonte);
+  --titulo-pagina: var(--peso-forte) 24px/1.2 var(--fonte);
+  --aperto-titulo: -0.022em;
+  --fonte-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Dimensões da casca */
+  --largura-trilho: 88px;
+  --largura-lateral: 280px;
+  --largura-painel: 320px;
+  --largura-coluna: 768px;
+  --altura-topo: 60px;
+}
+
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+
+  --fundo: #121212;
+  --fundo-elevado: #1b1b1b;
+  --fundo-campo: #1e1e1e;
+  --fundo-lateral: #171717;
+  --fundo-hover: #262626;
+  --fundo-ativo: #2e2e2e;
+  --fundo-botao-suave: #272727;
+  --fundo-botao-suave-hover: #333333;
+  --fundo-balao-bot: #222222;
+  --fundo-balao-bot-topo: #252525;
+  --fundo-balao-bot-base: #1f1f1f;
+  --fundo-balao-voce: #eaeaea;
+  --fundo-balao-voce-topo: #f2f2f2;
+  --fundo-balao-voce-base: #e2e2e2;
+  --fundo-codigo: rgba(255, 255, 255, 0.09);
+  --fundo-backdrop: rgba(0, 0, 0, 0.68);
+  --fundo-esqueleto: #292929;
+
+  --borda: #2a2a2a;
+  --borda-lateral: #262626;
+  --borda-forte: #3a3a3a;
+  --borda-campo: #353535;
+  --borda-suave-campo: #333333;
+  --borda-foco: #666666;
+  --divisor: #262626;
+
+  --texto: #f2f2f2;
+  --texto-secundario: #a3a3a3;
+  --texto-terciario: #868686;
+  --texto-desabilitado: #525252;
+  --texto-inverso: #121212;
+  --olho: #ffffff;
+
+  --cor-bot: #f2f2f2;
+  --azul: #3b93f7;
+  --chave-ligada: #1780f3;
+  --chave-desligada: #3d3d3d;
+  --azul-hover: #53a2f9;
+  --azul-suave: rgba(59, 147, 247, 0.16);
+  --laranja: #fe9301;
+  --verde: #22c55e;
+  --verde-suave: rgba(34, 197, 94, 0.16);
+  --vermelho: #f87171;
+  --vermelho-suave: rgba(248, 113, 113, 0.15);
+  --ambar: #fbbf24;
+  --ambar-suave: rgba(251, 191, 36, 0.15);
+
+  --rolagem: rgba(255, 255, 255, 0.16);
+  --rolagem-hover: rgba(255, 255, 255, 0.3);
+
+  --sombra-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --sombra-sm: 0 2px 10px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --sombra-md: 0 8px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --sombra-lg: 0 20px 54px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --sombra-paleta: 0 24px 68px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --sombra-pilula: 0 4px 16px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.07);
+  --sombra-janela: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.09);
+  --fundo-palco: #1a1a1a;
+  --fundo-terminal: #171717;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#raiz {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: var(--azul);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+::selection {
+  background: var(--azul);
+  color: #ffffff;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 2px;
+}
+
+/* Barra de rolagem discreta */
+.rolavel {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.rolavel:hover,
+.rolavel:focus-within,
+.rolavel.rolando {
+  scrollbar-color: var(--rolagem) transparent;
+}
+
+.rolavel::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.rolavel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.rolavel::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 9999px;
+}
+
+.rolavel:hover::-webkit-scrollbar-thumb,
+.rolavel.rolando::-webkit-scrollbar-thumb {
+  background: var(--rolagem);
+}
+
+.rolavel::-webkit-scrollbar-thumb:hover {
+  background: var(--rolagem-hover);
+}
+
+/* Teclas de atalho */
+.tecla {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: var(--fundo-botao-suave);
+  border: 1px solid var(--borda-forte);
+  color: var(--texto-secundario);
+  font-family: var(--fonte);
+  font-size: 11px;
+  font-weight: var(--peso-medio);
+  line-height: 1;
+}
+
+/* Animações reutilizáveis */
+@keyframes surgir-opacidade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-entrar {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes modal-sair {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.98);
+  }
+}
+
+@keyframes menu-entrar {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes balao-subir {
+  from {
+    opacity: 0.92;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pagina-subir {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes brilho-texto {
+  0% {
+    background-position: 160% 0;
+  }
+  100% {
+    background-position: -60% 0;
+  }
+}
+
+@keyframes esqueleto-pulso {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes deslizar-direita {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes deslizar-esquerda {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.texto-brilho {
+  background: linear-gradient(
+    90deg,
+    var(--texto-terciario) 0%,
+    var(--texto-terciario) 38%,
+    var(--texto) 50%,
+    var(--texto-terciario) 62%,
+    var(--texto-terciario) 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: brilho-texto 1.9s linear infinite;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* A tela inteira quebrou: o que sobra precisa funcionar sem o resto do app. */
+.tb-quebrou {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 100dvh;
+  padding: 24px;
+  text-align: center;
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+.tb-quebrou h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: var(--peso-forte);
+  letter-spacing: var(--aperto-titulo);
+}
+
+.tb-quebrou p {
+  margin: 0 0 8px;
+  max-width: 380px;
+  color: var(--texto-secundario);
+}

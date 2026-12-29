@@ -1,0 +1,22 @@
+.tb-dica {
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 5px 10px;
+  background: var(--fundo-elevado);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  box-shadow: var(--sombra-sm);
+  color: var(--texto);
+  font-size: 12.5px;
+  font-weight: var(--peso-medio);
+  line-height: 1.25;
+  animation: surgir-opacidade 100ms var(--curva-padrao);
+}
+
+.tb-dica__teclas {
+  display: inline-flex;
+  gap: 3px;
+}
